@@ -4,6 +4,7 @@ import { cameFromRecoveryLink, supabase } from './supabase';
 import type { Household } from './types';
 import { getLang, t } from '../i18n';
 import { bijOpstarten } from './push';
+import { volg } from './traag';
 
 interface AuthState {
   loading: boolean;
@@ -42,11 +43,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       return;
     }
-    const { data, error } = await supabase
-      .from('household_members')
-      .select('display_name, household:households(id,name,invite_code)')
-      .eq('user_id', s.user.id)
-      .maybeSingle();
+    const { data, error } = await volg(
+      Promise.resolve(
+        supabase
+          .from('household_members')
+          .select('display_name, household:households(id,name,invite_code)')
+          .eq('user_id', s.user.id)
+          .maybeSingle(),
+      ),
+    );
     setError(error ? t('Huishouden kon niet geladen worden: {error}', { error: error.message }) : null);
     setHousehold((data?.household as unknown as Household) ?? null);
     setDisplayName(data?.display_name ?? null);
@@ -54,7 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    volg(supabase.auth.getSession()).then(({ data }) => {
       setSession(data.session);
       loadHousehold(data.session);
       // Pushmeldingen: laatst actief bijwerken, of dit toestel afmelden als de sessie weg is

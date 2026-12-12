@@ -500,4 +500,9 @@ export const brabants: Record<string, string> = {
   "Kies wat je onderin wilt zien (hooguit {n}). De rest staat hierboven.": "Kies wa ge onderin wilt zien (hooguit {n}). De rest staat hierboven.",
   "Siri": "Siri",
   "Onderin is vol. Haal er eerst één weg om een andere te kiezen.": "Onderin is ’t vol. Haal er eerst ene weg om unne andere te kiezen.",
+  "Het laden duurt wel erg lang.": "Het laden duurt wel hél lang.",
+  "Start de app opnieuw: tik op de knop hieronder. Helpt dat niet, veeg de app dan helemaal weg en open hem weer.": "Start de app opnieuw: tik op de knop hieronder. Helpt da nie, veeg de app dan helemaal weg en open ’m weer.",
+  "Laad de pagina opnieuw met de knop hieronder.": "Laad de pagina opnieuw mee de knop hieronder.",
+  "Opnieuw starten": "Opnieuw starten",
+  "Wachten": "Efkes wachten",
 };

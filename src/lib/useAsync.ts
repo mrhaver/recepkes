@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { volg } from './traag';
 
 /** Laadt data bij mount en geeft reload() terug. */
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[] = []) {
@@ -10,7 +11,7 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[] = []) {
   const reload = useCallback(async () => {
     try {
       setError(null);
-      setData(await run());
+      setData(await volg(run()));
     } catch (e) {
       setError((e as Error).message);
     } finally {

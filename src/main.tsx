@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
 import { AuthProvider } from './lib/auth';
 import App from './App';
+import { TraagMelding } from './components/TraagMelding';
 import { registerSW } from 'virtual:pwa-register';
 import './styles.css';
 import './lib/install'; // vangt het installatie-event van de browser vroeg op
@@ -63,6 +64,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <HashRouter>
       <AuthProvider>
         <App />
+        <TraagMelding />
       </AuthProvider>
     </HashRouter>
   </React.StrictMode>,
