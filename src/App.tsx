@@ -24,6 +24,9 @@ import Admin from './pages/Admin';
 import Chef from './pages/Chef';
 import Koppelingen from './pages/Koppelingen';
 import Subscription from './pages/Subscription';
+import Kaarten from './pages/Kaarten';
+import KaartDetail from './pages/KaartDetail';
+import KaartForm from './pages/KaartForm';
 import { useNav } from './lib/nav';
 import { loadCatalog } from './lib/catalog';
 import { t } from './i18n';
@@ -146,6 +149,10 @@ function Shell() {
           <Route path="/beheer" element={<Admin />} />
           <Route path="/koppelingen" element={<Koppelingen />} />
           <Route path="/abonnement" element={<Subscription />} />
+          <Route path="/kaarten" element={<Kaarten />} />
+          <Route path="/kaarten/nieuw" element={<KaartForm />} />
+          <Route path="/kaarten/:id" element={<KaartDetail />} />
+          <Route path="/kaarten/:id/bewerken" element={<KaartForm />} />
           <Route path="*" element={<Navigate to="/chef" replace />} />
         </Routes>
       </div>

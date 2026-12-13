@@ -59,6 +59,13 @@ Antwoord de gebruiker in het **Nederlands**.
   ze één keer op met `take_household_notices` (`src/components/HuishoudenBericht.tsx`). App-beheer kan een huishouden
   verwijderen met `admin_delete_household` (pagina Beheer).
 
+- **Kaarten** (klantenkaarten en cadeaukaarten): tabel `cards`; gedeeld = `household_id` gezet, alleen voor jezelf =
+  `household_id` leeg (alleen `owner_id` ziet hem). Delen aanpassen mag alleen de eigenaar (trigger `cards_guard`).
+  Bekende kaarten (naam + kleur, geen logo's) en hulpfuncties (EAN-controle, soort code, saldo) in `src/lib/kaarten.ts`;
+  pagina's `src/pages/Kaarten.tsx`, `KaartDetail.tsx`, `KaartForm.tsx`; code tekenen `src/components/Streepjescode.tsx`
+  (jsbarcode/qrcode), scannen `src/components/Scanner.tsx` (BarcodeDetector, anders @zxing/browser). Bibliotheken pas laden
+  als ze nodig zijn (dynamische import).
+
 ## Regels
 - **Vertalingen:** Nederlandse tekst is de sleutel (`t('...')`, `plural(...)`). Elke sleutel moet in
   `src/i18n/brabants.ts` én `src/i18n/zeeuws.ts` (Zeeuws-Vlaams) staan (Brabants is de standaardtaal);

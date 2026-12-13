@@ -1,9 +1,9 @@
 // Instelbaar menu onderaan. "Meer" staat er altijd in; de rest kies je zelf (onder Meer → Menu).
 import { useSyncExternalStore } from 'react';
-import { BookOpen, CalendarDays, Carrot, ChefHat, ShoppingCart, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarDays, Carrot, ChefHat, ShoppingCart, WalletCards, type LucideIcon } from 'lucide-react';
 import { t } from '../i18n';
 
-export type NavId = 'chef' | 'recepten' | 'weekmenu' | 'boodschappen' | 'ingredienten';
+export type NavId = 'chef' | 'recepten' | 'weekmenu' | 'boodschappen' | 'ingredienten' | 'kaarten';
 
 export interface NavItem {
   id: NavId;
@@ -18,6 +18,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'weekmenu', path: '/weekmenu', icon: CalendarDays, label: () => t('Weekmenu') },
   { id: 'boodschappen', path: '/boodschappen', icon: ShoppingCart, label: () => t('Boodschappen') },
   { id: 'ingredienten', path: '/ingredienten', icon: Carrot, label: () => t('Ingrediënten') },
+  { id: 'kaarten', path: '/kaarten', icon: WalletCards, label: () => t('Kaarten') },
 ];
 
 export const DEFAULT_NAV: NavId[] = ['chef', 'recepten', 'boodschappen'];
