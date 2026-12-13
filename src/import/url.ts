@@ -57,7 +57,7 @@ function fallbackToDraft(f: Fallback): RecipeDraft {
 export const urlImporter: RecipeImporter = {
   id: 'url',
   label: t('Van link'),
-  description: t('Plak een link naar een recept op een website of Instagram. De AI haalt het recept op.'),
+  description: t('Plak een link naar een recept op een website of Instagram. Chefke haalt het recept op.'),
   icon: Link,
   input: 'url',
   async run(input, onProgress) {
@@ -69,11 +69,11 @@ export const urlImporter: RecipeImporter = {
       const { recipe, quota } = await invokeAi('recipe-from-url', { url }, t('Recept ophalen en lezen…'), onProgress);
       draft = aiRecipeToDraft(recipe);
       const left = quota?.url_remaining != null ? ' ' + plural(quota.url_remaining, 'Je huishouden kan vandaag nog {n} link laten lezen.', 'Je huishouden kan vandaag nog {n} links laten lezen.') : '';
-      notice = t('Ingelezen door AI. Controleer alles even voor je opslaat.') + left;
+      notice = t('Ingelezen door Chefke. Controleer alles even voor je opslaat.') + left;
     } catch (e) {
       if (e instanceof AiImportError && e.code === 'limit' && e.body.fallback) {
         draft = fallbackToDraft(e.body.fallback as Fallback);
-        notice = `${e.message} ${t('Het recept is daarom zonder AI overgenomen van de website. Controleer de ingrediënten even.')}`;
+        notice = `${e.message} ${t('Het recept is daarom zonder Chefke overgenomen van de website. Controleer de ingrediënten even.')}`;
       } else {
         throw e;
       }

@@ -160,7 +160,7 @@ function Households() {
             <div className="grow">
               <strong>{h.name}</strong>
               <div className="muted small">
-                {t('{members} leden · {recipes} recepten · {ai} AI-imports vandaag', { members: h.members, recipes: h.recipes, ai: h.ai_today })}
+                {t('{members} leden · {recipes} recepten · {ai} keer ingelezen door Chefke vandaag', { members: h.members, recipes: h.recipes, ai: h.ai_today })}
               </div>
             </div>
             <select className="small" value={h.plan} onChange={(e) => changePlan(h, e.target.value)} aria-label={t('Abonnement')}>

@@ -94,7 +94,7 @@ async function ocrRecipe(files: File[], onProgress?: (fraction: number, label: s
 export const photoImporter: RecipeImporter = {
   id: 'photo',
   label: t('Van foto'),
-  description: t('Maak of kies een foto of screenshot van een recept. De AI leest het uit en koppelt de ingrediënten aan je lijst.'),
+  description: t('Maak of kies een foto of screenshot van een recept. Chefke leest het uit en koppelt de ingrediënten aan je lijst.'),
   icon: Camera,
   input: 'image',
   async run(input, onProgress) {
@@ -110,12 +110,12 @@ export const photoImporter: RecipeImporter = {
       const known = await listIngredients().catch(() => []);
       draft.ingredients = matchExisting(draft.ingredients, known).map((i, n) => ({ ...i, existing: i.existing || draft.ingredients[n].existing }));
       const left = quota?.remaining != null ? ' ' + plural(quota.remaining, 'Je huishouden kan vandaag nog {n} foto laten lezen.', "Je huishouden kan vandaag nog {n} foto's laten lezen.") : '';
-      return { ...draft, notice: t('Ingelezen door AI. Controleer alles even voor je opslaat.') + left };
+      return { ...draft, notice: t('Ingelezen door Chefke. Controleer alles even voor je opslaat.') + left };
     } catch (e) {
       if (e instanceof AiImportError && e.code === 'no_recipe') throw e;
       const reason = e instanceof AiImportError && e.code === 'limit'
         ? `${e.message} ${t('Daarom is de tekst nu op je telefoon gelezen.')}`
-        : t('De AI was niet beschikbaar, daarom is de tekst op je telefoon gelezen.');
+        : t('Chefke was niet beschikbaar, daarom is de tekst op je telefoon gelezen.');
       console.warn('AI-import mislukt, terugval op tekstherkenning', e);
       const draft = await ocrRecipe(files, onProgress);
       return { ...draft, notice: `${reason} ${t('Controleer alles even: tekstherkenning maakt soms foutjes.')}` };

@@ -84,9 +84,9 @@ export async function sendChat(history: ChatMessage[]): Promise<{ reply: string;
     if (error instanceof FunctionsHttpError) {
       if (error.context.status === 404) throw new ChatError(t('De chat is nog niet ingesteld in Supabase.'), 'unavailable');
       const res = (await error.context.json().catch(() => null)) as Record<string, unknown> | null;
-      throw new ChatError(typeof res?.error === 'string' ? res.error : t('De AI gaf een fout.'), typeof res?.code === 'string' ? res.code : 'ai_error');
+      throw new ChatError(typeof res?.error === 'string' ? res.error : t('Chefke gaf een fout.'), typeof res?.code === 'string' ? res.code : 'ai_error');
     }
-    throw new ChatError(t('De AI-functie is niet bereikbaar. Controleer je internetverbinding.'), 'unavailable');
+    throw new ChatError(t('Chefke is niet bereikbaar. Controleer je internetverbinding.'), 'unavailable');
   }
   return { reply: data?.reply ?? '', actions: Array.isArray(data?.actions) ? data.actions : [], quota: data?.quota ?? null, reported: data?.reported === true };
 }

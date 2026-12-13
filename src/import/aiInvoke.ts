@@ -55,14 +55,14 @@ export async function invokeAi(
       if (error instanceof FunctionsHttpError) {
         const res = (await error.context.json().catch(() => null)) as Record<string, unknown> | null;
         if (error.context.status === 404) { // onze functies geven zelf nooit 404
-          throw new AiImportError(t('Deze AI-functie is nog niet ingesteld in Supabase.'), 'unavailable');
+          throw new AiImportError(t('Chefke is hiervoor nog niet ingesteld in Supabase.'), 'unavailable');
         }
         const code = (typeof res?.code === 'string' ? res.code : 'ai_error') as AiErrorCode;
-        throw new AiImportError(typeof res?.error === 'string' ? res.error : t('De AI gaf een fout.'), code, res ?? {});
+        throw new AiImportError(typeof res?.error === 'string' ? res.error : t('Chefke gaf een fout.'), code, res ?? {});
       }
-      throw new AiImportError(t('De AI-functie is niet bereikbaar. Controleer je internetverbinding.'), 'unavailable');
+      throw new AiImportError(t('Chefke is niet bereikbaar. Controleer je internetverbinding.'), 'unavailable');
     }
-    if (!data?.recipe) throw new AiImportError(t('Leeg antwoord van de AI.'), 'ai_error');
+    if (!data?.recipe) throw new AiImportError(t('Chefke gaf geen antwoord.'), 'ai_error');
     onProgress?.(1, 'Klaar');
     return data;
   } finally {

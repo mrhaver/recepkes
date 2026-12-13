@@ -19,7 +19,7 @@ export function kenmerken(p: Plan): string[] {
   const uit: string[] = [];
   uit.push(p.max_recipes == null ? t('Onbeperkt recepten') : t('Tot {n} recepten', { n: p.max_recipes }));
   if (p.daily_ai_imports !== undefined)
-    uit.push(p.daily_ai_imports == null ? t('Onbeperkt recepten importeren met AI') : t('Recepten importeren met AI (foto of link): {aantal}', { aantal: per(p.daily_ai_imports) }));
+    uit.push(p.daily_ai_imports == null ? t('Chefke leest onbeperkt recepten voor je in') : t('Chefke leest recepten voor je in (foto of link): {aantal}', { aantal: per(p.daily_ai_imports) }));
   if (p.daily_ai_chats !== undefined && p.daily_ai_chats !== 0)
     uit.push(p.daily_ai_chats == null ? t('Onbeperkt chatten met Chefke') : (week ? t('Chatten met Chefke: {n} berichten per week', { n: p.daily_ai_chats }) : t('Chatten met Chefke: {n} berichten per dag', { n: p.daily_ai_chats })));
   if (p.daily_ai_shopping !== undefined && p.daily_ai_shopping !== 0)

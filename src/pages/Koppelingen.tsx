@@ -93,7 +93,7 @@ export default function Koppelingen() {
           {t('Zie je een recept op Instagram of een website? Tik op Delen en kies "Naar Recepkes". Het recept wordt ingelezen en staat meteen bij je recepten.')}
         </p>
         {isIOS() ? (
-          <p className="muted small">{t('Op de iPhone gaat dit met een opdracht en een koppelcode. Maak hierboven een koppelcode: je krijgt dan ook de uitleg voor deze opdracht. Het inlezen telt als AI-import.')}</p>
+          <p className="muted small">{t('Op de iPhone gaat dit met een opdracht en een koppelcode. Maak hierboven een koppelcode: je krijgt dan ook de uitleg voor deze opdracht. Het inlezen door Chefke telt mee voor je daglimiet.')}</p>
         ) : (
           <p className="muted small">{t('Op Android staat Recepkes vanzelf in het deelmenu als de app op je beginscherm staat. Delen opent Nieuw recept en leest de link meteen in.')}</p>
         )}

@@ -89,14 +89,14 @@ export default function NewRecipe() {
   const importOver = quota ? (quota.import_remaining !== undefined ? quota.import_remaining : quota.remaining) : undefined;
   const quotaText = () =>
     importLimit == null
-      ? t('Onbeperkt AI-imports')
+      ? t('Chefke leest onbeperkt recepten in')
       : importOver
         ? week
-          ? t('Nog {n} van {limit} AI-imports deze week (foto en link samen)', { n: importOver, limit: importLimit })
-          : t('Nog {n} van {limit} AI-imports vandaag (foto en link samen)', { n: importOver, limit: importLimit })
+          ? t('Chefke leest deze week nog {n} van {limit} recepten in (foto en link samen)', { n: importOver, limit: importLimit })
+          : t('Chefke leest vandaag nog {n} van {limit} recepten in (foto en link samen)', { n: importOver, limit: importLimit })
         : week
-          ? t('Je AI-imports voor deze week zijn op')
-          : t('Je AI-imports voor vandaag zijn op');
+          ? t('Chefke heeft deze week al genoeg recepten voor je ingelezen')
+          : t('Chefke heeft vandaag al genoeg recepten voor je ingelezen');
   // Recepten vol: niets nieuws meer toevoegen
   const vol = !!quota && quota.max_recipes != null && (quota.recipes ?? 0) >= quota.max_recipes;
   // Limiet op: foto en link kunnen niet (later: knop naar abonnementen)

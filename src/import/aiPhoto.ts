@@ -23,6 +23,6 @@ export async function aiRecipeFromPhotos(
 ): Promise<{ draft: RecipeDraft; quota: AiQuota | null }> {
   onProgress?.(0.1, t("Foto's voorbereiden…"));
   const images = await Promise.all(files.slice(0, 4).map(async (f) => ({ media_type: 'image/jpeg', data: await toJpegBase64(f) })));
-  const { recipe, quota } = await invokeAi('recipe-from-photo', { images }, t('AI leest het recept…'), onProgress);
+  const { recipe, quota } = await invokeAi('recipe-from-photo', { images }, t('Chefke leest het recept…'), onProgress);
   return { draft: aiRecipeToDraft(recipe), quota };
 }

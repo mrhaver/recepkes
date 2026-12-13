@@ -15,8 +15,9 @@ const VAST: Record<string, string> = {
   'Ongeldige aanvraag': 'Daar klopt iets nie aan dit verzoek',
   "Geen foto's ontvangen": "Er zijn gin foto's binnengekomen",
   'Ongeldig fotoformaat': 'Dit soort foto kunnen we nie lezen',
-  'De AI kon deze foto niet verwerken.': 'De AI kon mee deze foto niks beginnen.',
-  'De AI kon deze pagina niet verwerken.': 'De AI kon mee deze pagina niks beginnen.',
+  'Chefke kon deze foto niet lezen.': 'Chefke kon mee deze foto niks beginnen.',
+  'Chefke kon deze pagina niet lezen.': 'Chefke kon mee deze pagina niks beginnen.',
+  'Chefke gaf geen antwoord.': 'Chefke gaf gin antwoord.',
   'Het recept was te lang om in één keer te lezen.': 'Het recepke was te lang om in één keer te lezen.',
   'Er is geen recept op de foto gevonden.': 'Er staat gin recepke op deze foto.',
   'Vul een link in.': 'Vul efkes een link in.',
@@ -49,7 +50,7 @@ const VAST: Record<string, string> = {
   'Op deze pagina is geen recept gevonden. Klopt de link?': 'Op deze pagina staat gin recepke. Klopt de link wel?',
   'Er ging iets mis bij het lezen van de link. Probeer het nog eens.':
     'Er ging iets mis bij het lezen van de link. Probeer het nog ’s.',
-  'AI-fout': 'De AI deed moeilijk',
+  'Chefke gaf een fout.': 'Chefke deed efkes moeilijk.',
   'Daar kan ik je niet mee helpen.': 'Daar kan ik oe nie mee helpen.',
   'Ik kreeg er even geen goed antwoord op. Probeer het anders te vragen.': 'Ik kreeg er efkes gin goed antwoord op. Vraag het eens op een andere manier.',
   'Er ging iets mis bij de chat. Probeer het nog eens.': 'Er ging iets mis bij het kletsen. Probeer het nog ’s.',
@@ -72,7 +73,10 @@ const ZEEUWS: Record<string, string> = {
   'Er is geen recept op de foto gevonden.': 'Er staot gin recept op deze foto.',
   'Op deze pagina is geen recept gevonden. Klopt de link?': 'Op deze pagina staot gin recept. Klopt de link wel?',
   'Er ging iets mis bij het lezen van de link. Probeer het nog eens.': 'Er gieng iets mis bie ’t lezen van de link. Probeer ’t nog ’s.',
-  'AI-fout': 'De AI deed moeilijk',
+  'Chefke gaf een fout.': 'Chefke deed effen moeilijk.',
+  'Chefke kon deze foto niet lezen.': 'Chefke kon mee deze foto niks beginnen.',
+  'Chefke kon deze pagina niet lezen.': 'Chefke kon mee deze pagina niks beginnen.',
+  'Chefke gaf geen antwoord.': 'Chefke gaf gin antwoord.',
   'Daar kan ik je niet mee helpen.': 'Daor kan ’k joe nie mee ’elpen.',
   'Er ging iets mis bij de chat. Probeer het nog eens.': 'Er gieng iets mis bie ’t klappen. Probeer ’t nog ’s.',
   'Betalen is nog niet ingesteld.': 'Betalen is nog nie ingesteld.',
@@ -86,6 +90,8 @@ const ZEEUWS: Record<string, string> = {
 };
 
 const PATRONEN: [RegExp, string][] = [
+  [/^Chefke heeft vandaag al (\d+) recepten voor je ingelezen \(limiet (\d+)\)\.$/, 'Chefke heeft vandaag al $1 recepkes veur oe ingelezen (limiet $2). Morgen kan het weer!'],
+  [/^Chefke heeft deze week al (\d+) recepten voor je ingelezen \(limiet (\d+)\)\.$/, 'Chefke heeft deze week al $1 recepkes veur oe ingelezen (limiet $2). Volgende week kan het weer!'],
   [/^"(.+)" is geen geldig websiteadres\.$/, '"$1" is gin goei websiteadres.'],
   [/^De website gaf een fout \((\d+)\)\. Probeer het later nog eens\.$/, 'De website gaf een fout ($1). Probeer het straks nog ’s.'],
   [/^Je hebt vandaag al (\d+) (.+) gebruikt \(limiet (\d+)\)\.$/, 'Ge hebt vandaag al $1 $2 gebruikt (limiet $3). Morgen kan het weer!'],
@@ -94,6 +100,8 @@ const PATRONEN: [RegExp, string][] = [
 ];
 
 const PATRONEN_ZEEUWS: [RegExp, string][] = [
+  [/^Chefke heeft vandaag al (\d+) recepten voor je ingelezen \(limiet (\d+)\)\.$/, 'Chefke ’eit vandaege al $1 recepten vo joe ingelezen (limiet $2). Morgen kan ’t weer!'],
+  [/^Chefke heeft deze week al (\d+) recepten voor je ingelezen \(limiet (\d+)\)\.$/, 'Chefke ’eit deze weke al $1 recepten vo joe ingelezen (limiet $2). Volgende weke kan ’t weer!'],
   [/^Je hebt vandaag al (\d+) (.+) gebruikt \(limiet (\d+)\)\.$/, 'Ge ’ei vandaege al $1 $2 gebruukt (limiet $3). Morgen kan ’t weer!'],
   [/^Je hebt deze week al (\d+) (.+) gebruikt \(limiet (\d+)\)\.$/, 'Ge ’ei deze week al $1 $2 gebruukt (limiet $3). Volgende week kan ’t weer, of neem Hulpkok voor €1,50 per maand!'],
   [/^Dit zit niet in het abonnement (.+)\.$/, 'Da zit nie in je abonnement $1.'],

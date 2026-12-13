@@ -136,7 +136,7 @@ export default function ShoppingBulk({ householdId, onAdded }: { householdId: st
                   <Camera size={18} /> {files.length ? plural(files.length, '{n} foto gekozen', "{n} foto's gekozen") : t('Foto van een briefje')}
                 </button>
                 <button className="primary grow" disabled={busy || (!text.trim() && !files.length)} onClick={read}>
-                  {busy ? t('AI leest mee…') : t('Lezen')}
+                  {busy ? t('Chefke leest mee…') : t('Lezen')}
                 </button>
               </div>
               {left != null && (

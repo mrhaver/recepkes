@@ -18,11 +18,11 @@ export async function readShopping(text: string, files: File[]): Promise<{ items
   const { data, error } = await supabase.functions.invoke('shopping-from-input', { body: { text, images, lang: getLang() } });
   if (error) {
     if (error instanceof FunctionsHttpError) {
-      if (error.context.status === 404) throw new Error(t('Deze AI-functie is nog niet ingesteld in Supabase.'));
+      if (error.context.status === 404) throw new Error(t('Chefke is hiervoor nog niet ingesteld in Supabase.'));
       const res = (await error.context.json().catch(() => null)) as Record<string, unknown> | null;
-      throw new Error(typeof res?.error === 'string' ? res.error : t('De AI gaf een fout.'));
+      throw new Error(typeof res?.error === 'string' ? res.error : t('Chefke gaf een fout.'));
     }
-    throw new Error(t('De AI-functie is niet bereikbaar. Controleer je internetverbinding.'));
+    throw new Error(t('Chefke is niet bereikbaar. Controleer je internetverbinding.'));
   }
   return { items: Array.isArray(data?.items) ? data.items : [], quota: data?.quota ?? null };
 }

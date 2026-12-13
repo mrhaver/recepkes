@@ -197,10 +197,10 @@ async function handle(req: Request): Promise<Response> {
       }],
     });
 
-    if (message.stop_reason === 'refusal') throw new Error('De AI kon deze foto niet verwerken.');
+    if (message.stop_reason === 'refusal') throw new Error('Chefke kon deze foto niet lezen.');
     if (message.stop_reason === 'max_tokens') throw new Error('Het recept was te lang om in één keer te lezen.');
     const text = message.content.find((b) => b.type === 'text');
-    if (!text || text.type !== 'text') throw new Error('Geen antwoord van de AI.');
+    if (!text || text.type !== 'text') throw new Error('Chefke gaf geen antwoord.');
     const recipe = JSON.parse(text.text);
 
     // Alleen echte id's uit dit huishouden doorlaten
@@ -222,7 +222,7 @@ async function handle(req: Request): Promise<Response> {
   } catch (e) {
     await cancel();
     console.error(e);
-    return json({ error: (e as Error).message || 'AI-fout', code: 'ai_error' }, 502);
+    return json({ error: (e as Error).message || 'Chefke gaf een fout.', code: 'ai_error' }, 502);
   }
 }
 

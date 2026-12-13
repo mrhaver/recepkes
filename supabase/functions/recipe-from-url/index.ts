@@ -435,10 +435,10 @@ async function leesLink(rawUrl: string, lezer: Lezer, apiKey: string, admin: Db)
           `Link: ${finalUrl}\n\n<pagina>\n${source}\n</pagina>`,
       }],
     });
-    if (message.stop_reason === 'refusal') throw new UserError('De AI kon deze pagina niet verwerken.', 'ai_error', 502);
+    if (message.stop_reason === 'refusal') throw new UserError('Chefke kon deze pagina niet lezen.', 'ai_error', 502);
     if (message.stop_reason === 'max_tokens') throw new UserError('Het recept was te lang om in één keer te lezen.', 'ai_error', 502);
     const text = message.content.find((b) => b.type === 'text');
-    if (!text || text.type !== 'text') throw new Error('Geen antwoord van de AI.');
+    if (!text || text.type !== 'text') throw new Error('Chefke gaf geen antwoord.');
     const recipe = JSON.parse(text.text);
 
     if (!recipe.is_recipe || !recipe.ingredients?.length) {

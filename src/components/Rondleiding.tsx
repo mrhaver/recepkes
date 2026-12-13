@@ -59,7 +59,7 @@ function stappen(q: AiQuota | null): Stap[] {
       limiet: q
         ? [
             q.max_recipes == null ? t('Onbeperkt recepten') : t('Tot {n} recepten', { n: q.max_recipes }),
-            importLimiet == null ? t('onbeperkt importeren met AI') : t('{aantal} importeren met AI (foto of link)', { aantal: per(q, importLimiet) }),
+            importLimiet == null ? t('Chefke leest onbeperkt recepten in') : t('Chefke leest recepten in (foto of link): {aantal}', { aantal: per(q, importLimiet) }),
           ].join(' · ')
         : null,
     },
@@ -71,7 +71,7 @@ function stappen(q: AiQuota | null): Stap[] {
     {
       icoon: <ShoppingCart size={36} />,
       titel: t('Boodschappenlijst'),
-      tekst: t('Eén lijst voor het hele huis, netjes per afdeling. Vink af in de winkel en zie per recept hoeveel er al in het mandje ligt. Plak een briefje of foto en de AI zet het op de lijst.'),
+      tekst: t('Eén lijst voor het hele huis, netjes per afdeling. Vink af in de winkel en zie per recept hoeveel er al in het mandje ligt. Plak een briefje of foto en Chefke zet het op de lijst.'),
       limiet:
         q?.shopping_limit === 0 ? null : q?.shopping_limit == null ? null : t('Boodschappen uit tekst of foto: {aantal}', { aantal: per(q, q.shopping_limit) }),
     },
