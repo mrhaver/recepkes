@@ -27,6 +27,7 @@ import Subscription from './pages/Subscription';
 import { useNav } from './lib/nav';
 import { loadCatalog } from './lib/catalog';
 import { t } from './i18n';
+import { naarBoven } from './lib/scroll';
 
 export default function App() {
   const { loading, session, household, recovery } = useAuth();
@@ -114,7 +115,7 @@ function Shell() {
   const nav = useNav();
   const tabbar = useTabIndicator(pathname, nav.length);
   useEffect(() => {
-    window.scrollTo(0, 0);
+    naarBoven();
   }, [pathname]);
   // Uitgenodigd terwijl je al in een huishouden zit (bv. ingelogd met een bestaand account): eerst laten kiezen
   const { household } = useAuth();

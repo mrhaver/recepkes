@@ -6,6 +6,7 @@ import App from './App';
 import { TraagMelding } from './components/TraagMelding';
 import { registerSW } from 'virtual:pwa-register';
 import './styles.css';
+import { naarBoven } from './lib/scroll';
 import './lib/install'; // vangt het installatie-event van de browser vroeg op
 import { luisterNaarMeldingen } from './lib/push';
 
@@ -36,7 +37,7 @@ function laadNieuweVersie(apply: () => void) {
       setTimeout(probeer, 2000);
       return;
     }
-    window.scrollTo(0, 0);
+    naarBoven();
     // Zodra de nieuwe versie de pagina overneemt: herladen (ook als workbox-window dat zelf niet doet)
     navigator.serviceWorker?.addEventListener('controllerchange', () => location.reload(), { once: true });
     requestAnimationFrame(apply);
