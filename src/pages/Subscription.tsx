@@ -48,6 +48,9 @@ export default function Subscription() {
     <main className="page">
       <Link to="/instellingen" className="back-link"><ArrowLeft size={18} /> {t('Meer')}</Link>
       <h1>{t('Abonnement')}</h1>
+      <p className="goed-doel">
+        <Heart size={16} /> {t('{procent}% van elk abonnement gaat naar de Voedselbank en Stichting Armoedefonds.', { procent: GOED_DOEL_PROCENT })}
+      </p>
       {paid && <p className="notice">{hasSub ? t('Bedankt! Je abonnement is bijgewerkt.') : t('Bedankt! Je betaling wordt verwerkt, dat duurt meestal maar een paar tellen.')}</p>}
       {quota?.stripe_status === 'past_due' && <p className="error">{t('De laatste betaling is mislukt. Werk je betaalgegevens bij, anders stopt je abonnement.')}</p>}
       {error && <p className="error">{error}</p>}
@@ -82,10 +85,6 @@ export default function Subscription() {
           </section>
         );
       })}
-
-      <p className="goed-doel">
-        <Heart size={16} /> {t('{procent}% van elk abonnement gaat naar de Voedselbank en Stichting Armoedefonds.', { procent: GOED_DOEL_PROCENT })}
-      </p>
 
       {enabled && hasSub && (
         <section className="card stack">

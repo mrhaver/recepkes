@@ -869,7 +869,11 @@ svg.streepjescode.klein { max-height: 90px; }
 /* Rondleiding */
 .rondleiding { max-height: 88vh; overflow-y: auto; }
 .rondleiding .rl-icoon { color: var(--green); }
-.rl-stap { display: flex; flex-direction: column; gap: 8px; animation: fade-in 0.25s ease-out; }
+.rl-stap { display: flex; flex-direction: column; gap: 8px; animation: rl-in 0.28s ease-out; }
+.rl-stap.terug { animation-name: rl-terug; }
+@keyframes rl-in { from { opacity: 0; transform: translateX(28px); } }
+@keyframes rl-terug { from { opacity: 0; transform: translateX(-28px); } }
+.rondleiding { touch-action: pan-y; }
 .rl-stap h2 { margin: 4px 0 0; }
 .rl-stap p { margin: 0; }
 .rl-limiet { background: var(--green-soft); color: var(--green-dark); border-radius: 10px; padding: 6px 10px; align-self: flex-start; }

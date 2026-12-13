@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { BookOpen, CalendarDays, Check, ChefHat, Heart, Languages, ShoppingCart, Sparkles, Users, X } from 'lucide-react';
 import { useAuth } from '../lib/auth';
@@ -101,6 +101,9 @@ export function Rondleiding() {
   const [quota, setQuota] = useState<AiQuota | null>(null);
   const [plans, setPlans] = useState<Plan[] | null>(null);
   const userId = session?.user.id;
+  // Vegen: naar links = volgende stap, naar rechts = vorige
+  const veeg = useRef<{ x: number; y: number } | null>(null);
+  const [terug, setTerug] = useState(false); // schuift de nieuwe stap van links in
 
   // Eerste keer op de startpagina: even wachten (andere berichten gaan voor), dan vragen
   useEffect(() => {
@@ -153,18 +156,35 @@ export function Rondleiding() {
   const lijst = stappen(quota);
   const totaal = lijst.length + 1;
   const laatste = stap >= lijst.length;
+  const naar = (n: number) => {
+    setTerug(n < stap);
+    setStap(n);
+  };
   const betaald = (plans ?? []).filter((p) => p.price_cents > 0);
   const huidig = quota?.plan_name;
 
   return (
     <div className="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="rl-titel">
-      <div className="sheet rondleiding">
+      <div
+        className="sheet rondleiding"
+        onTouchStart={(e: TouchEvent) => { veeg.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
+        onTouchEnd={(e: TouchEvent) => {
+          const start = veeg.current;
+          veeg.current = null;
+          if (!start) return;
+          const dx = e.changedTouches[0].clientX - start.x;
+          const dy = e.changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // geen duidelijke veeg opzij (bv. scrollen)
+          if (dx < 0 && !laatste) naar(stap + 1);
+          else if (dx > 0 && stap > 0) naar(stap - 1);
+        }}
+      >
         <div className="row between">
           <span className="muted small">{t('Stap {n} van {totaal}', { n: stap + 1, totaal })}</span>
           <button className="icon" onClick={sluit} aria-label={t('Sluiten')}><X size={20} /></button>
         </div>
         {!laatste ? (
-          <div className="rl-stap" key={stap}>
+          <div className={`rl-stap${terug ? ' terug' : ''}`} key={stap}>
             <span className="rl-icoon">{lijst[stap].icoon}</span>
             <h2 id="rl-titel">{lijst[stap].titel}</h2>
             <p>{lijst[stap].tekst}</p>
@@ -203,14 +223,14 @@ export function Rondleiding() {
           {Array.from({ length: totaal }, (_, i) => <span key={i} className={i === stap ? 'actief' : ''} />)}
         </div>
         <div className="row between">
-          {stap > 0 ? <button onClick={() => setStap(stap - 1)}>{t('Vorige')}</button> : <span />}
+          {stap > 0 ? <button onClick={() => naar(stap - 1)}>{t('Vorige')}</button> : <span />}
           {laatste ? (
             <div className="row">
               <button onClick={() => { sluit(); navigate('/abonnement'); }}>{t('Abonnementen')}</button>
               <button className="primary" onClick={sluit}>{t('Klaar')}</button>
             </div>
           ) : (
-            <button className="primary" onClick={() => setStap(stap + 1)}>{t('Volgende')}</button>
+            <button className="primary" onClick={() => naar(stap + 1)}>{t('Volgende')}</button>
           )}
         </div>
       </div>
