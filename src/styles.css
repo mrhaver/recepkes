@@ -664,3 +664,10 @@ select.inline-select { width: auto; }
 }
 .traag-melding p { margin: 0; }
 .traag-melding .row button { flex: 1; white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+.leden { list-style: none; margin: 0; padding: 0; }
+.leden li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.leden li + li { border-top: 1px solid var(--border); }
+.lid-naam { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.lid-acties { display: flex; flex: none; }
+.badge { font-size: 0.75rem; font-weight: 600; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 2px 8px; }
+button.icon.danger { color: var(--danger); }

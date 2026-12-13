@@ -45,6 +45,10 @@ Antwoord de gebruiker in het **Nederlands**.
   Toestellen in `push_subscriptions` (met `session_id`: uitgelogd of sessie verlopen = niets meer), voorkeuren in `push_prefs`.
   App: `src/lib/push.ts`, `src/components/Meldingen.tsx`, service worker `public/push-sw.js`. VAPID-sleutels maakt
   `supabase/meldingen-instellen.sh` één keer aan in Supabase (nooit vervangen).
+- **Beheerders van een huishouden:** `household_members.role` (`beheerder`/`lid`); de eerste in een huishouden is beheerder
+  (trigger). RPC's `household_set_role` en `household_remove_member`; de laatste beheerder kan niet weg of terug naar lid,
+  valt hij toch weg (account verwijderd) dan wordt het langst zittende lid beheerder. Leden mogen alleen `display_name` wijzigen.
+  App: `src/components/Leden.tsx`. (Los hiervan: `app_admins` = beheerders van de hele app.)
 
 ## Regels
 - **Vertalingen:** Nederlandse tekst is de sleutel (`t('...')`, `plural(...)`). Elke sleutel moet in

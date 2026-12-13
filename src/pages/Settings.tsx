@@ -4,12 +4,11 @@ import { Kaart } from '../components/Kaart';
 import { Link } from 'react-router-dom';
 import { useCatalog } from '../lib/catalog';
 import { MAX_NAV, NAV_ITEMS, setNav, useNav } from '../lib/nav';
-import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/auth';
 import { useAsync } from '../lib/useAsync';
 import { getAiQuota } from '../lib/api';
 import { inviteUrl } from '../lib/links';
-import type { Member } from '../lib/types';
+import { Leden } from '../components/Leden';
 import { getLang, LANGUAGES, setLang, t, type Lang } from '../i18n';
 import { isStandalone, platform } from '../lib/install';
 import { InstallButton } from '../components/Install';
@@ -25,11 +24,6 @@ export default function Settings() {
   const inNav = (id: string) => nav.some((n) => n.id === id);
   const toggleNav = (id: (typeof NAV_ITEMS)[number]['id']) =>
     setNav(inNav(id) ? nav.map((n) => n.id).filter((x) => x !== id) : [...nav.map((n) => n.id), id]);
-  const { data: members } = useAsync<Member[]>(async () => {
-    const { data, error } = await supabase.from('household_members').select('user_id,display_name');
-    if (error) throw error;
-    return data;
-  });
 
   async function shareInvite() {
     const url = inviteUrl(household!.invite_code);
@@ -76,13 +70,7 @@ export default function Settings() {
         </div>
         <button onClick={shareInvite}><UserPlus size={18} /> {t('Iemand uitnodigen')}</button>
         <h3>{t('Leden')}</h3>
-        <ul className="plain">
-          {members?.map((m) => (
-            <li key={m.user_id}>
-              {m.display_name || t('Naamloos')} {m.user_id === session?.user.id && <span className="muted">{t('(jij)')}</span>}
-            </li>
-          ))}
-        </ul>
+        <Leden mijnId={session?.user.id} />
         <LinkRijen links={[{ to: '/abonnement', icon: CreditCard, label: t('Abonnement'), extra: quota?.plan_name }]} />
       </Kaart>
       <Kaart id="taal" titel={<><Languages size={18} /> {t('Taal')}</>} extra={LANGUAGES.find((l) => l.id === getLang())?.label}>

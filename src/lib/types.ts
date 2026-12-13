@@ -22,6 +22,8 @@ export interface Household {
 export interface Member {
   user_id: string;
   display_name: string | null;
+  /** Rol binnen het huishouden; de maker is beheerder */
+  role?: 'beheerder' | 'lid';
 }
 
 export interface Ingredient {
