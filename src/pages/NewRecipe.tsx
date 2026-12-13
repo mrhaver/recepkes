@@ -102,6 +102,14 @@ export default function NewRecipe() {
   // Limiet op: foto en link kunnen niet (later: knop naar abonnementen)
   const op = (imp: RecipeImporter) =>
     vol || (!!quota && importLimit != null && !importOver && (imp.input === 'image' || imp.input === 'url'));
+  // Gedeeld vanuit een andere app (auto=1): meteen inlezen, zodra we weten dat het mag
+  const autoGestart = useRef(false);
+  useEffect(() => {
+    if (autoGestart.current || params.get('auto') !== '1' || !quota || !urlMode || !url.trim() || op(urlMode)) return;
+    autoGestart.current = true;
+    start(urlMode, url);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quota, urlMode]);
   useEffect(() => {
     if (urlMode && op(urlMode) && !progress) setUrlMode(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps

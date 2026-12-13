@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Check, Copy, KeyRound, Mic, Trash2 } from 'lucide-react';
+import { ArrowLeft, Check, Copy, KeyRound, Mic, Share, Trash2 } from 'lucide-react';
 import { useAsync } from '../lib/useAsync';
-import { BOODSCHAP_URL, createLinkToken, listLinkTokens, revokeLinkToken } from '../lib/koppelingen';
+import { BOODSCHAP_URL, RECEPT_URL, createLinkToken, listLinkTokens, revokeLinkToken } from '../lib/koppelingen';
 import { GroupedListSkeleton } from '../components/Loading';
 import { t } from '../i18n';
 import { isIOS } from '../lib/install';
@@ -87,6 +87,18 @@ export default function Koppelingen() {
         {fout && <p className="error">{fout}</p>}
       </section>
 
+      <section className="card stack">
+        <h2 className="row"><Share size={20} /> {t('Recepten delen vanuit andere apps')}</h2>
+        <p className="muted">
+          {t('Zie je een recept op Instagram of een website? Tik op Delen en kies "Naar Recepkes". Het recept wordt ingelezen en staat meteen bij je recepten.')}
+        </p>
+        {isIOS() ? (
+          <p className="muted small">{t('Op de iPhone gaat dit met een opdracht en een koppelcode. Maak hierboven een koppelcode: je krijgt dan ook de uitleg voor deze opdracht. Het inlezen telt als AI-import.')}</p>
+        ) : (
+          <p className="muted small">{t('Op Android staat Recepkes vanzelf in het deelmenu als de app op je beginscherm staat. Delen opent Nieuw recept en leest de link meteen in.')}</p>
+        )}
+      </section>
+
       {newCode && (
         <section className="card stack koppel-nieuw">
           <h3>{t('Je koppelcode')}</h3>
@@ -102,6 +114,17 @@ export default function Koppelingen() {
             <li>{t('Voeg twee tekstvelden toe: "code" met je koppelcode, en "text" met de variabele "Gevraagde invoer".')}</li>
             <li>{t('Voeg "Toon resultaat" toe, zodat Siri vertelt wat er op de lijst is gezet.')}</li>
             <li>{t('Noem de opdracht "Zet op Recepkes". Klaar: zeg "Hé Siri, zet op Recepkes".')}</li>
+          </ol>
+          <h3>{t('Recepten delen: zo maak je de opdracht')}</h3>
+          <CopyField label={t('Adres voor recepten (URL)')} value={RECEPT_URL} />
+          <ol className="install-steps">
+            <li>{t('Open de app Opdrachten en tik op + voor een nieuwe opdracht.')}</li>
+            <li>{t('Tik bovenaan op de naam, kies "Info" en zet "Toon in deelmenu" aan.')}</li>
+            <li>{t('Voeg "Haal inhoud van URL op" toe en plak het adres voor recepten als URL.')}</li>
+            <li>{t('Tik op de pijl bij die actie: zet Methode op POST en Hoofdtekst verzoek op JSON.')}</li>
+            <li>{t('Voeg twee tekstvelden toe: "code" met je koppelcode, en "url" met de variabele "Opdrachtinvoer" (wat je deelt).')}</li>
+            <li>{t('Voeg "Toon melding" toe met de variabele "Inhoud van URL", zodat je ziet welk recept er is bewaard.')}</li>
+            <li>{t('Noem de opdracht "Naar Recepkes". Deel nu een recept, bv. op Instagram: Delen, dan "Naar Recepkes".')}</li>
           </ol>
           <button onClick={() => setNewCode(null)}>{t('Klaar')}</button>
         </section>

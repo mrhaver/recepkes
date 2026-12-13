@@ -23,6 +23,9 @@ Antwoord de gebruiker in het **Nederlands**.
 - Supabase: Postgres met RLS, RPC's (`admin_*`, `reserve_ai`, `ai_quota`, `report_chat`), Edge Functions (Deno)
   `chef-chat`, `recipe-from-photo`, `recipe-from-url` met `npm:@anthropic-ai/sdk`, en `boodschap`
   (boodschappen via een koppelcode, voor Siri/iPhone-opdrachten; tabel `link_tokens`, alleen de hash wordt bewaard).
+  **Recept delen vanuit andere apps:** iPhone via een opdracht in het deelmenu: POST `{code, url}` naar `recipe-from-url`
+  (met koppelcode = meteen bewaren via RPC's `link_resolve` en `link_save_recipe`, antwoord platte tekst). Android via
+  `share_target` in het manifest: de app opent met `?url=…` → `src/lib/gedeeld.ts` → Nieuw recept van link (`auto=1`).
   Chefke zoekt foto's bij Pexels (tool `propose_recipe_image`); sleutel `PEXELS_API_KEY` staat in GitHub-secrets en wordt
   door `supabase/plaatjes-sleutels.sh` in Supabase gezet (beta en productie). Bij een link-import (`recipe-from-url`) neemt
   hij de foto van de site (schema.org/Open Graph), anders Pexels (Hulpkok en Chef-kok). Instagram-fotolinks verlopen: die niet.

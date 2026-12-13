@@ -1,8 +1,8 @@
 // Supabase Edge Function: recept uit een link (website of Instagram) halen met Claude Haiku 5.5.
 // Geheimen (Supabase > Edge Functions > Secrets): ANTHROPIC_API_KEY (dezelfde als bij recipe-from-photo).
 import Anthropic from 'npm:@anthropic-ai/sdk';
-import { createClient } from 'npm:@supabase/supabase-js@2';
-import { taalVan, vertaalAntwoord } from '../_shared/taal.ts';
+import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { kiesTaal, melding, taalVan, vertaalAntwoord, type Lang } from '../_shared/taal.ts';
 import { laadCatalogus, type Catalogus } from '../_shared/catalogus.ts';
 import { siteAfbeelding, zoekPexels, type PexelsFoto } from '../_shared/plaatjes.ts';
 
@@ -337,45 +337,36 @@ Regels:
 // ---------------------------------------------------------------
 // Plaatje bij het ingelezen recept
 // ---------------------------------------------------------------
-type Db = ReturnType<typeof createClient>;
+// deno-lint-ignore no-explicit-any
+type Db = SupabaseClient<any, any, any>;
 
-async function kiesPlaatje(userDb: Db, imageUrl: string | null, title: string, query: unknown):
+async function kiesPlaatje(plaatjesMag: boolean, imageUrl: string | null, title: string, query: unknown):
   Promise<{ image_url: string | null; image_credit: string | null; image_options: PexelsFoto[] }> {
   const none = { image_url: imageUrl, image_credit: null, image_options: [] };
-  if (imageUrl) return none;
-  // Pexels alleen als plaatjes in het abonnement zitten (Hulpkok en Chef-kok)
-  const { data: q } = await userDb.rpc('ai_quota');
-  const limit = (q as { image_limit?: number | null } | null)?.image_limit;
-  if (limit === 0 || limit === undefined) return none;
+  if (imageUrl || !plaatjesMag) return none;
+  // Pexels alleen als plaatjes in het abonnement zitten
   const options = await zoekPexels(typeof query === 'string' && query.trim() ? query : title, Deno.env.get('PEXELS_API_KEY'));
   if (!options.length) return none;
   return { image_url: options[0].url, image_credit: `${options[0].photographer} / Pexels`, image_options: options };
 }
 
-// ---------------------------------------------------------------
-async function handle(req: Request): Promise<Response> {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
-  if (req.method !== 'POST') return json({ error: 'Alleen POST' }, 405);
+/** Wie leest er in: huishouden, gebruiker en een databaseclient die de ingrediënten en labels mag lezen. */
+interface Lezer {
+  householdId: string;
+  userId: string;
+  db: Db;
+  plaatjesMag: boolean;
+}
 
-  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
-  const supaUrl = Deno.env.get('SUPABASE_URL')!;
-  const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-  if (!apiKey) return json({ error: 'ANTHROPIC_API_KEY ontbreekt in de Edge Function secrets.' }, 500);
-
-  const authHeader = req.headers.get('Authorization') ?? '';
-  const userDb = createClient(supaUrl, anonKey, { global: { headers: { Authorization: authHeader } } });
-  const { data: { user } } = await userDb.auth.getUser(authHeader.replace(/^Bearer\s+/i, ''));
-  if (!user) return json({ error: 'Niet ingelogd' }, 401);
-  const { data: member } = await userDb.from('household_members').select('household_id').eq('user_id', user.id).maybeSingle();
-  if (!member) return json({ error: 'Je hoort nog niet bij een huishouden' }, 403);
-  const householdId = member.household_id as string;
-  const admin = createClient(supaUrl, serviceKey);
-
+/**
+ * Link ophalen, binnen de AI-limiet laten lezen en een recept teruggeven (nog niet bewaard).
+ * Gooit een UserError bij een fout; het AI-gebruik wordt dan weer vrijgegeven.
+ */
+async function leesLink(rawUrl: string, lezer: Lezer, apiKey: string, admin: Db) {
+  const { householdId, userId, db } = lezer;
   let usageId: number | null = null;
   try {
-    const body = await req.json().catch(() => ({}));
-    const url = checkUrl(String(body.url ?? ''));
+    const url = checkUrl(rawUrl);
 
     // 1. Pagina ophalen en de recepttekst eruit halen
     const isInstagram = /(^|\.)instagram\.com$/.test(url.hostname) || url.hostname === 'instagr.am';
@@ -405,7 +396,7 @@ async function handle(req: Request): Promise<Response> {
     }
 
     // 2. Plek binnen de daglimiet reserveren
-    const { data: id, error: quotaError } = await admin.rpc('reserve_ai', { p_household: householdId, p_user: user.id, p_kind: 'recipe_url' });
+    const { data: id, error: quotaError } = await admin.rpc('reserve_ai', { p_household: householdId, p_user: userId, p_kind: 'recipe_url' });
     if (quotaError) {
       if (/DAGLIMIET|GEENTOEGANG/.test(quotaError.message)) {
         // Zonder AI terugvallen op de receptgegevens van de site zelf, als die er zijn
@@ -418,8 +409,8 @@ async function handle(req: Request): Promise<Response> {
 
     // 3. AI laten lezen
     const [{ data: ingredients }, { data: recipes }] = await Promise.all([
-      userDb.from('ingredients').select('id,name,category,default_unit').order('name'),
-      userDb.from('recipes').select('tags'),
+      db.from('ingredients').select('id,name,category,default_unit').eq('household_id', householdId).order('name'),
+      db.from('recipes').select('tags').eq('household_id', householdId),
     ]);
     const tags = [...new Set((recipes ?? []).flatMap((r: { tags: string[] }) => r.tags ?? []))];
     const list = ((ingredients ?? []) as KnownIngredient[])
@@ -463,20 +454,138 @@ async function handle(req: Request): Promise<Response> {
     }).eq('id', usageId);
 
     // 4. Een foto erbij: die van de site, anders een van Pexels (alleen links, we bewaren zelf geen plaatjes)
-    const plaatje = await kiesPlaatje(userDb, imageUrl, recipe.title, recipe.image_query);
+    const plaatje = await kiesPlaatje(lezer.plaatjesMag, imageUrl, recipe.title, recipe.image_query);
     delete recipe.image_query;
-
-    const { data: quota } = await userDb.rpc('ai_quota');
-    return json({ recipe: { ...recipe, ...plaatje, source: finalUrl.toString() }, quota });
+    return { recipe: { ...recipe, ...plaatje, source: finalUrl.toString() }, usageId };
   } catch (e) {
     if (usageId != null) await admin.from('ai_usage').delete().eq('id', usageId);
+    throw e;
+  }
+}
+
+// ---------------------------------------------------------------
+async function handle(req: Request): Promise<Response> {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  if (req.method !== 'POST') return json({ error: 'Alleen POST' }, 405);
+
+  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
+  const supaUrl = Deno.env.get('SUPABASE_URL')!;
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+  if (!apiKey) return json({ error: 'ANTHROPIC_API_KEY ontbreekt in de Edge Function secrets.' }, 500);
+
+  const authHeader = req.headers.get('Authorization') ?? '';
+  const userDb = createClient(supaUrl, anonKey, { global: { headers: { Authorization: authHeader } } });
+  const { data: { user } } = await userDb.auth.getUser(authHeader.replace(/^Bearer\s+/i, ''));
+  if (!user) return json({ error: 'Niet ingelogd' }, 401);
+  const { data: member } = await userDb.from('household_members').select('household_id').eq('user_id', user.id).maybeSingle();
+  if (!member) return json({ error: 'Je hoort nog niet bij een huishouden' }, 403);
+  const householdId = member.household_id as string;
+  const admin = createClient(supaUrl, serviceKey);
+
+  try {
+    const body = await req.json().catch(() => ({}));
+    const { data: q } = await userDb.rpc('ai_quota');
+    const imageLimit = (q as { image_limit?: number | null } | null)?.image_limit;
+    const { recipe } = await leesLink(String(body.url ?? ''), {
+      householdId, userId: user.id, db: userDb, plaatjesMag: imageLimit !== 0 && imageLimit !== undefined,
+    }, apiKey, admin);
+    const { data: quota } = await userDb.rpc('ai_quota');
+    return json({ recipe, quota });
+  } catch (e) {
     if (e instanceof UserError) return json({ error: e.message, code: e.code, ...e.extra }, e.status);
     console.error(e);
     return json({ error: 'Er ging iets mis bij het lezen van de link. Probeer het nog eens.', code: 'ai_error' }, 502);
   }
 }
 
+// ---------------------------------------------------------------
+// Delen vanuit een andere app (iPhone-deelmenu via een opdracht): met een koppelcode, zonder in te loggen.
+// POST { "code": "rk_…", "url": "https://…" } → het recept wordt meteen bewaard; antwoord is platte tekst.
+// ---------------------------------------------------------------
+const DELEN: Record<string, Record<Lang, string>> = {
+  ok: {
+    nl: 'Recept "{titel}" staat in Recepkes.',
+    brabants: 'Recept "{titel}" staat in Recepkes. Smakelijk!',
+    zeeuws: 'Recept "{titel}" staet in Recepkes. Smakelijk!',
+  },
+  ongeldig: {
+    nl: 'Deze koppelcode werkt niet (meer). Maak een nieuwe in Recepkes onder Meer, Koppelingen.',
+    brabants: 'Deze koppelcode werkt nie (meer). Maak een nieuwe in Recepkes onder Meer, Koppelingen.',
+    zeeuws: 'Deze koppelcode doe ’t nie (meer). Maak e nieuwe in Recepkes onder Meer, Koppelingen.',
+  },
+  abonnement: {
+    nl: 'Recepten delen zit niet in jullie abonnement. Met Hulpkok, voor anderhalve euro per maand, kan het wel.',
+    brabants: 'Recepkes delen zit nie in oew abonnement. Mee Hulpkok, voor anderhalve euro per maand, kan het wel.',
+    zeeuws: 'Recepten delen zit nie in julder abonnement. Mee Hulpkok, voor anderhalve euro per maand, kan ’t wel.',
+  },
+  limiet: {
+    nl: 'Je hebt vandaag al heel vaak iets gedeeld. Morgen kan het weer.',
+    brabants: 'Ge hebt vandaag al heel vaak iets gedeeld. Morgen kan het weer.',
+    zeeuws: 'Ge ’ei vandaege al dikkels iets gedeeld. Morgen kan ’t weer.',
+  },
+  vol: {
+    nl: 'Je recepten zitten vol voor je abonnement. Verwijder er een in Recepkes of kies een groter abonnement.',
+    brabants: 'Oew recepkes zitten vol veur oew abonnement. Gooi er ene weg in Recepkes of kies e groter abonnement.',
+    zeeuws: 'Je recepten zitten vol vo je abonnement. Gooi d’r eên weg in Recepkes of kies e groter abonnement.',
+  },
+  fout: {
+    nl: 'Er ging iets mis bij Recepkes. Probeer het nog eens.',
+    brabants: 'Er ging iets mis bij Recepkes. Probeer het nog ’s.',
+    zeeuws: 'Er gieng iets mis bie Recepkes. Probeer ’t nog ’s.',
+  },
+};
+
+const tekst = (body: string, status = 200) =>
+  new Response(body, { status, headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' } });
+
+async function handleDelen(code: string, rawUrl: string): Promise<Response> {
+  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+  let lang: Lang = 'brabants';
+  try {
+    const { data: r, error } = await admin.rpc('link_resolve', { p_token: code });
+    if (error) throw new Error(error.message);
+    const res = r as { error?: string; lang?: string; user_id?: string; household_id?: string };
+    lang = kiesTaal(res.lang);
+    if (res.error) return tekst(DELEN[res.error]?.[lang] ?? DELEN.fout[lang], res.error === 'limiet' ? 429 : 403);
+    if (!apiKey) return tekst(DELEN.fout[lang], 500);
+
+    // Mogen er nog recepten bij? Dan pas de AI aan het werk zetten.
+    const { data: plan } = await admin.from('households').select('plan:plans(max_recipes,daily_ai_images)').eq('id', res.household_id!).single();
+    const p = (plan as { plan: { max_recipes: number | null; daily_ai_images: number | null } } | null)?.plan;
+    if (p?.max_recipes != null) {
+      const { count } = await admin.from('recipes').select('id', { count: 'exact', head: true }).eq('household_id', res.household_id!);
+      if ((count ?? 0) >= p.max_recipes) return tekst(DELEN.vol[lang], 409);
+    }
+
+    const { recipe } = await leesLink(rawUrl, {
+      householdId: res.household_id!, userId: res.user_id!, db: admin, plaatjesMag: p?.daily_ai_images !== 0,
+    }, apiKey, admin);
+    const { data: saved, error: saveError } = await admin.rpc('link_save_recipe', { p_token: code, p_recipe: recipe });
+    if (saveError) {
+      if (/RECEPTLIMIET/.test(saveError.message)) return tekst(DELEN.vol[lang], 409);
+      throw new Error(saveError.message);
+    }
+    return tekst(DELEN.ok[lang].replace('{titel}', (saved as { title: string }).title));
+  } catch (e) {
+    if (e instanceof UserError) return tekst(melding(e.message, lang), e.status);
+    console.error(e);
+    return tekst(DELEN.fout[lang], 502);
+  }
+}
+
 Deno.serve(async (req) => {
+  // Met een koppelcode (opdracht in het iPhone-deelmenu): meteen bewaren en een korte tekst terug
+  if (req.method === 'POST') {
+    const body = await req.clone().json().catch(() => null) as Record<string, unknown> | null;
+    const bearer = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+    const code = String(body?.code ?? (bearer.startsWith('rk_') ? bearer : '')).trim();
+    if (code.startsWith('rk_')) {
+      if (!/^rk_[0-9a-f]{48}$/.test(code)) return tekst(DELEN.ongeldig[kiesTaal(body?.lang)], 401);
+      return handleDelen(code, String(body?.url ?? body?.text ?? ''));
+    }
+  }
   const lang = await taalVan(req); // vóór handle(), die de body leest
   return vertaalAntwoord(await handle(req), lang);
 });

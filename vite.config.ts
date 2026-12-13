@@ -39,6 +39,8 @@ export default defineConfig({
         // Android/Chrome: links binnen de app (ook deellinks) openen in de geïnstalleerde app
         handle_links: 'preferred',
         launch_handler: { client_mode: ['navigate-existing', 'auto'] },
+        // Android/Chrome: Recepkes in het deelmenu. Gedeelde link → Nieuw recept van link (zie src/lib/gedeeld.ts)
+        share_target: { action: './', method: 'GET', params: { title: 'title', text: 'text', url: 'url' } },
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

@@ -12,6 +12,8 @@ export interface LinkToken {
 }
 
 export const BOODSCHAP_URL = `${(import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? ''}/functions/v1/boodschap`;
+/** Recept bewaren vanuit het deelmenu (opdracht met koppelcode), zie recipe-from-url */
+export const RECEPT_URL = `${(import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? ''}/functions/v1/recipe-from-url`;
 
 export async function listLinkTokens(): Promise<LinkToken[]> {
   const { data, error } = await supabase
