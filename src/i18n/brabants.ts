@@ -581,4 +581,5 @@ export const brabants: Record<string, string> = {
   "Je kunt nu nog niet zelf van abonnement wisselen. Daar wordt aan gewerkt: binnenkort kies en betaal je hier zelf een abonnement.": "Ge kunt nu nog nie zelf van abonnement wisselen. Daar wordt aan gewerkt: binnenkort kiesde en betaalde hier zelf unne abonnement.",
   "Wil je nu al een ander abonnement? Vraag het aan de beheerder van Recepkes.": "Wilde nu al unne ander abonnement? Vraag ’t aan de beheerder van Recepkes.",
   "Binnenkort te kiezen": "Binnenkort te kiezen",
+  "Je scherm blijft aan zolang je dit recept open hebt.": "Oew scherm blijft aan zolang ge dit recept open hebt.",
 };
