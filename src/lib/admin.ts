@@ -68,6 +68,18 @@ export async function setPlan(householdId: string, plan: string) {
   await rpc('admin_set_plan', { p_household: householdId, p_plan: plan });
 }
 
+/** Heel huishouden verwijderen, met alles erin. De leden krijgen een bericht als ze de app weer openen. */
+export async function deleteHousehold(householdId: string) {
+  try {
+    await rpc('admin_delete_household', { p_household: householdId });
+  } catch (e) {
+    if ((e as Error).message.includes('ABONNEMENT_LOOPT')) {
+      throw new Error(t('Dit huishouden heeft nog een lopend betaald abonnement. Zeg dat eerst op in Stripe.'));
+    }
+    throw e;
+  }
+}
+
 // ---------- Chat-meldingen en lessen voor Chef ----------
 export interface ChatReport {
   id: number;

@@ -4,7 +4,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import { getLang } from '../i18n';
 
-export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering'] as const;
+export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering', 'aanvraag'] as const;
 export type Soort = (typeof SOORTEN)[number];
 
 export interface Voorkeuren {

@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Check, Copy, Plus, RotateCcw, Trash2 } from 'lucide
 import { useCatalog } from '../lib/catalog';
 import { useAsync } from '../lib/useAsync';
 import {
-  addItem, deleteCategory, deleteLesson, deleteUnit, listHouseholds, listLessons, listPlans, listReports, renameItem, reorder,
+  addItem, deleteCategory, deleteHousehold, deleteLesson, deleteUnit, listHouseholds, listLessons, listPlans, listReports, renameItem, reorder,
   reportsAsText, saveLesson, setPlan, setReportStatus,
   type AdminHousehold, type CatalogList, type ChatReport, type ChefLesson, type Plan,
 } from '../lib/admin';
@@ -135,6 +135,19 @@ function Households() {
     }
   }
 
+  async function remove(h: AdminHousehold) {
+    const vraag = t('Huishouden "{name}" helemaal verwijderen? Dat gaat niet terug: {members} leden raken het kwijt, met {recipes} recepten, de boodschappen en het weekmenu. De leden krijgen een bericht als ze de app weer openen.',
+      { name: h.name, members: h.members, recipes: h.recipes });
+    if (!confirm(vraag)) return;
+    setMsg(null);
+    try {
+      await deleteHousehold(h.id);
+      reload();
+    } catch (e) {
+      setMsg((e as Error).message);
+    }
+  }
+
   return (
     <section className="card stack">
       <h2>{t('Huishoudens en abonnementen')}</h2>
@@ -153,6 +166,10 @@ function Households() {
             <select className="small" value={h.plan} onChange={(e) => changePlan(h, e.target.value)} aria-label={t('Abonnement')}>
               {data[1].map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
+            <button className="icon danger" title={t('Huishouden verwijderen')} aria-label={t('Huishouden "{name}" verwijderen', { name: h.name })}
+              onClick={() => remove(h)}>
+              <Trash2 size={18} />
+            </button>
           </li>
         ))}
       </ul>

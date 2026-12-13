@@ -91,6 +91,11 @@ describe('meldingteksten', () => {
     expect(maakMelding('weekmenu', 'nl', { naam: 'Anne', items: [{ text: 'Soep', extra: { day: '2026-12-13' } }], vandaag: '2026-12-12' }).body)
       .toBe('Anne zette “Soep” op het weekmenu (morgen).');
     expect(maakMelding('huisgenoot', 'zeeuws', { huishouden: 'Vijverweg', items: [{ text: 'Kees' }] }).body).toBe('Kees doe nu ok mee in Vijverweg.');
+    expect(maakMelding('aanvraag', 'nl', { huishouden: 'Vijverweg', items: [{ text: 'Kees' }] })).toMatchObject({
+      body: 'Kees vraagt of die mee mag doen in Vijverweg. Laat diegene toe onder Meer.', url: '#/instellingen',
+    });
+    expect(maakMelding('aanvraag', 'brabants', { huishouden: 'Vijverweg', items: [{ text: 'Kees' }, { text: 'Eva' }] }).body)
+      .toBe('2 mensen vragen of ze mee mogen doen in Vijverweg: Kees en Eva. Laat ze toe onder Meer.');
     expect(maakMelding('vandaag', 'brabants', { titels: ['Stamppot'] }).body).toBe('Stamppot. Smakelijk eten!');
     expect(maakMelding('herinnering', 'brabants', { suggestie: 'Lasagne' }).body).toContain('Misschien “Lasagne”?');
     expect(maakMelding('herinnering', 'nl', {}).url).toBe('#/chef');

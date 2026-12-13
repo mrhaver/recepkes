@@ -1,7 +1,9 @@
 import { LoadingScreen } from './components/Loading';
 import { InstallBanner } from './components/Install';
+import { HuishoudenBericht } from './components/HuishoudenBericht';
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { clearPendingInvite, pendingInvite } from './lib/invite';
 import { Menu } from 'lucide-react';
 import { useAuth } from './lib/auth';
 import { isConfigured } from './lib/supabase';
@@ -39,10 +41,13 @@ export default function App() {
   }
 
   return (
+    <>
+    {session && !recovery && <HuishoudenBericht />}
     <Routes>
       {/* Gedeelde recepten zijn ook zonder account te bekijken */}
       <Route path="/gedeeld/:token" element={<SharedRecipe />} />
       <Route path="/meedoen/:code" element={<JoinInvite />} />
+      <Route path="/meedoen" element={<JoinInvite />} />
       <Route
         path="*"
         element={
@@ -60,6 +65,7 @@ export default function App() {
         }
       />
     </Routes>
+    </>
   );
 }
 
@@ -110,6 +116,15 @@ function Shell() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  // Uitgenodigd terwijl je al in een huishouden zit (bv. ingelogd met een bestaand account): eerst laten kiezen
+  const { household } = useAuth();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const code = pendingInvite();
+    if (!code) return;
+    if (code === household?.invite_code) clearPendingInvite();
+    else navigate(`/meedoen/${code}`, { replace: true });
+  }, [household, navigate]);
   useEffect(() => {
     loadCatalog().catch(() => {}); // lukt het niet, dan blijft de laatst bekende lijst staan
   }, []);

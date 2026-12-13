@@ -671,3 +671,33 @@ select.inline-select { width: auto; }
 .lid-acties { display: flex; flex: none; }
 .badge { font-size: 0.75rem; font-weight: 600; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 2px 8px; }
 button.icon.danger { color: var(--danger); }
+.waarschuwing { border-color: #f0c9c6; background: #fdf3f2; }
+.waarschuwing p { margin: 0; }
+button.danger-fill:not(:disabled) { background: var(--danger); border-color: var(--danger); color: #fff; font-weight: 600; }
+/* Bericht over je huishouden bij het openen (components/HuishoudenBericht.tsx) */
+.bericht-achter {
+  position: fixed; inset: 0; z-index: 70; background: rgba(30, 25, 20, 0.45);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  animation: fade-in 0.2s ease-out;
+}
+.bericht { max-width: 420px; width: 100%; box-shadow: 0 16px 40px rgba(30, 25, 20, 0.25); }
+.bericht h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.bericht p { margin: 0; }
+/* Welkomstscherm (pages/HouseholdSetup.tsx): uitnodiging voorop, de rest op de achtergrond */
+.uitnodiging { border: 2px solid var(--green); }
+.uitnodiging h2 { display: flex; align-items: center; gap: 8px; }
+.uitnodiging > p.muted.small:first-child { margin: 0; }
+.uitnodiging-naam { margin: 0; font-size: 1.6rem; }
+.ander-huishouden { background: transparent; box-shadow: none; }
+.ander-huishouden summary { cursor: pointer; color: var(--muted); }
+.ander-huishouden[open] summary { margin-bottom: 12px; }
+.ander-huishouden h2.klein { font-size: 1.05rem; margin: 0; }
+.code-huishouden { display: flex; align-items: center; gap: 6px; margin: 0; }
+/* Leden: aanvragen en toegang (components/Leden.tsx) */
+.aanvragen { background: var(--green-soft); border-radius: 10px; padding: 4px 12px 6px; margin-bottom: 10px; }
+.aanvragen h3 { margin: 8px 0 2px; }
+.aanvragen .leden li + li { border-top-color: rgba(0, 0, 0, 0.08); }
+label.toegang-keuze { align-items: flex-start; margin-top: 10px; }
+label.toegang-keuze input { margin-top: 2px; }
+.muted.block, .block { display: block; }
+.aanvragen button.icon:not(.danger) { color: var(--green); }

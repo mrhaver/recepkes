@@ -2,7 +2,7 @@
 // Elke soort kan de gebruiker apart uitzetten (push_prefs.off). Zie de Edge Function 'meldingen'.
 import type { Lang } from './taal.ts';
 
-export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering'] as const;
+export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering', 'aanvraag'] as const;
 export type Soort = (typeof SOORTEN)[number] | 'test';
 
 export interface Item {
@@ -60,6 +60,18 @@ const T = {
     brabants: '{naam} doet nu ook mee in {huishouden}.',
     zeeuws: '{naam} doe nu ok mee in {huishouden}.',
     nl: '{naam} doet nu ook mee in {huishouden}.',
+  },
+
+  aanvraagTitel: { brabants: 'Iemand wil meedoen', zeeuws: 'Iemand wil meedoen', nl: 'Iemand wil meedoen' },
+  aanvraag: {
+    brabants: '{naam} vraagt of ie mee mag doen in {huishouden}. Laat ’m toe onder Meer.',
+    zeeuws: '{naam} vraegt of ie mee mag doen in {huishouden}. Laet ’m toe onder Meer.',
+    nl: '{naam} vraagt of die mee mag doen in {huishouden}. Laat diegene toe onder Meer.',
+  },
+  aanvraagN: {
+    brabants: '{n} mensen vragen of ze mee mogen doen in {huishouden}: {lijst}. Laat ze toe onder Meer.',
+    zeeuws: '{n} mensen vraegen of ze mee mogen doen in {huishouden}: {lijst}. Laet ze toe onder Meer.',
+    nl: '{n} mensen vragen of ze mee mogen doen in {huishouden}: {lijst}. Laat ze toe onder Meer.',
   },
 
   vandaagTitel: { brabants: 'Vandaag op ’t menu', zeeuws: 'Vandaeg op ’t menu', nl: 'Vandaag op het menu' },
@@ -166,6 +178,15 @@ export function maakMelding(
         body: vul(T.huisgenoot, lang, { naam: teksten[0] || naam, huishouden: data.huishouden ?? '' }),
         url: '#/instellingen',
         tag: 'huisgenoot',
+      };
+    case 'aanvraag':
+      return {
+        title: vul(T.aanvraagTitel, lang),
+        body: items.length > 1
+          ? vul(T.aanvraagN, lang, { n: items.length, lijst: opsomming(teksten, lang), huishouden: data.huishouden ?? '' })
+          : vul(T.aanvraag, lang, { naam: teksten[0] || naam, huishouden: data.huishouden ?? '' }),
+        url: '#/instellingen',
+        tag: 'aanvraag',
       };
     case 'vandaag':
       return {

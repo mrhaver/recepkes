@@ -49,6 +49,15 @@ Antwoord de gebruiker in het **Nederlands**.
   (trigger). RPC's `household_set_role` en `household_remove_member`; de laatste beheerder kan niet weg of terug naar lid,
   valt hij toch weg (account verwijderd) dan wordt het langst zittende lid beheerder. Leden mogen alleen `display_name` wijzigen.
   App: `src/components/Leden.tsx`. (Los hiervan: `app_admins` = beheerders van de hele app.)
+- **Eén huishouden per gebruiker:** overstappen via `household_switch_info`/`switch_household` (scherm `src/pages/JoinInvite.tsx`,
+  route `#/meedoen/<code>`); de gedeelde vertrek-logica staat in `household_leave` (laatste beheerder wijst opvolger aan,
+  alleen over = huishouden weg, niet bij lopend abonnement). Welkomstscherm zonder huishouden: `src/pages/HouseholdSetup.tsx`
+  (naam bij code via `invite_info`, aansluiten via `household_join`).
+- **Toegang:** `households.toegang` = `open` of `goedkeuren`. Bij `goedkeuren` worden aansluiten en overstappen een rij in
+  `household_join_requests`; elke beheerder beslist met `household_decide_request` (pushsoort `aanvraag`, alleen beheerders).
+- **Berichten bij openen:** `household_notices` (eruit gehaald, huishouden verwijderd, toegelaten, geweigerd); de app haalt
+  ze één keer op met `take_household_notices` (`src/components/HuishoudenBericht.tsx`). App-beheer kan een huishouden
+  verwijderen met `admin_delete_household` (pagina Beheer).
 
 ## Regels
 - **Vertalingen:** Nederlandse tekst is de sleutel (`t('...')`, `plural(...)`). Elke sleutel moet in
