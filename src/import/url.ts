@@ -1,8 +1,7 @@
 import { Link } from 'lucide-react';
-import type { DraftIngredient, RecipeDraft, RecipeImporter } from './types';
+import type { RecipeDraft, RecipeImporter } from './types';
 import { aiRecipeToDraft, AiImportError, invokeAi } from './aiInvoke';
 import { matchExisting } from './matchIngredients';
-import { parseIngredientLine } from './parseRecipeText';
 import { listIngredients } from '../lib/api';
 import { plural, t } from '../i18n';
 
@@ -29,30 +28,6 @@ export function cleanUrlInput(raw: string): string {
   return url.toString();
 }
 
-interface Fallback {
-  title: string;
-  description: string | null;
-  servings: number | null;
-  prep_minutes: number | null;
-  ingredients: string[];
-  steps: string[];
-  image_url: string | null;
-  source: string;
-}
-
-/** Receptgegevens van de site zelf (zonder AI) omzetten, voor als de daglimiet bereikt is. */
-function fallbackToDraft(f: Fallback): RecipeDraft {
-  return {
-    title: f.title,
-    description: f.description ?? undefined,
-    servings: f.servings ?? undefined,
-    prep_minutes: f.prep_minutes,
-    steps: f.steps,
-    source: f.source,
-    image_url: f.image_url ?? undefined,
-    ingredients: f.ingredients.map(parseIngredientLine).filter((i): i is DraftIngredient => Boolean(i)),
-  };
-}
 
 export const urlImporter: RecipeImporter = {
   id: 'url',
@@ -71,12 +46,9 @@ export const urlImporter: RecipeImporter = {
       const left = quota?.url_remaining != null ? ' ' + plural(quota.url_remaining, 'Je huishouden kan vandaag nog {n} link laten lezen.', 'Je huishouden kan vandaag nog {n} links laten lezen.') : '';
       notice = t('Ingelezen door Chefke. Controleer alles even voor je opslaat.') + left;
     } catch (e) {
-      if (e instanceof AiImportError && e.code === 'limit' && e.body.fallback) {
-        draft = fallbackToDraft(e.body.fallback as Fallback);
-        notice = `${e.message} ${t('Het recept is daarom zonder Chefke overgenomen van de website. Controleer de ingrediënten even.')}`;
-      } else {
-        throw e;
-      }
+      // Limiet bereikt: stoppen (niet de gegevens van de site zonder Chefke overnemen); met de hand kan wel
+      if (e instanceof AiImportError && e.code === 'limit') throw new AiImportError(`${e.message} ${t('Je kunt het recept wel zelf invoeren.')}`, 'limit');
+      throw e;
     }
     const known = await listIngredients().catch(() => []);
     draft.ingredients = matchExisting(draft.ingredients, known).map((i, n) => ({ ...i, existing: i.existing || draft.ingredients[n].existing }));

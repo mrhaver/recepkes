@@ -162,7 +162,6 @@ export const zeeuws: Record<string, string> = {
   'Geen foto gekozen': 'Gin foto gekozen',
   'Je bent offline, dus de tekst is op je telefoon gelezen. Controleer alles even: tekstherkenning maakt soms foutjes.':
     'Ge zit offline, dus de tekst is op je telefoon gelezen. Kiek alles effen na: tekst’erkenning maakt wel ’s e foutje.',
-  'Daarom is de tekst nu op je telefoon gelezen.': 'Daarom is de tekst noe op je telefoon gelezen.',
   'Controleer alles even: tekstherkenning maakt soms foutjes.': 'Kiek alles effen na: tekst’erkenning maakt wel ’s e foutje.',
   'Je huishouden kan vandaag nog {n} foto laten lezen.': 'Je ’uus’ouden kan vandaege nog {n} foto laoten lezen.',
   "Je huishouden kan vandaag nog {n} foto's laten lezen.": "Je ’uus’ouden kan vandaege nog {n} foto's laoten lezen.",
@@ -730,7 +729,6 @@ export const zeeuws: Record<string, string> = {
   "Chefke leest het recept…": "Chefke leest ’t recept…",
   "Ingelezen door Chefke. Controleer alles even voor je opslaat.": "Ingelezen deur Chefke. Kiek alles effen na vo je opslaet.",
   "Chefke was niet beschikbaar, daarom is de tekst op je telefoon gelezen.": "Chefke was d’r nie, daerom is de tekst op je telefoon gelezen.",
-  "Het recept is daarom zonder Chefke overgenomen van de website. Controleer de ingrediënten even.": "’t Recept is daerom zonder Chefke overgenomen van de website. Kiek de ingrediënten effen na.",
   "Chefke is hiervoor nog niet ingesteld in Supabase.": "Chefke is ’iervo nog nie ingesteld in Supabase.",
   "Chefke gaf een fout.": "Chefke gaf e fout.",
   "Chefke is niet bereikbaar. Controleer je internetverbinding.": "Chefke is nie bereikbaer. Kiek effen naer je internetverbinding.",
@@ -747,4 +745,5 @@ export const zeeuws: Record<string, string> = {
   "Chefke heeft deze week al genoeg recepten voor je ingelezen": "Chefke ’eit deze weke al genoeg recepten vo joe ingelezen",
   "Chefke heeft vandaag al genoeg recepten voor je ingelezen": "Chefke ’eit vandaege al genoeg recepten vo joe ingelezen",
   "Op de iPhone gaat dit met een opdracht en een koppelcode. Maak hierboven een koppelcode: je krijgt dan ook de uitleg voor deze opdracht. Het inlezen door Chefke telt mee voor je daglimiet.": "Op de iPhone gaet dit mee e opdracht en e koppelcode. Maek hierboven e koppelcode: dan krie je ook de uutleg vo deze opdracht. ’t Inlezen deur Chefke telt mee vo je daglimiet.",
+  "Je kunt het recept wel zelf invoeren.": "Je kun ’t recept wel zelf invoeren.",
 };

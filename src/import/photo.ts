@@ -113,9 +113,9 @@ export const photoImporter: RecipeImporter = {
       return { ...draft, notice: t('Ingelezen door Chefke. Controleer alles even voor je opslaat.') + left };
     } catch (e) {
       if (e instanceof AiImportError && e.code === 'no_recipe') throw e;
-      const reason = e instanceof AiImportError && e.code === 'limit'
-        ? `${e.message} ${t('Daarom is de tekst nu op je telefoon gelezen.')}`
-        : t('Chefke was niet beschikbaar, daarom is de tekst op je telefoon gelezen.');
+      // Limiet bereikt: stoppen. Geen tekstherkenning als vervanger; het recept kan wel met de hand.
+      if (e instanceof AiImportError && e.code === 'limit') throw new AiImportError(`${e.message} ${t('Je kunt het recept wel zelf invoeren.')}`, 'limit');
+      const reason = t('Chefke was niet beschikbaar, daarom is de tekst op je telefoon gelezen.');
       console.warn('AI-import mislukt, terugval op tekstherkenning', e);
       const draft = await ocrRecipe(files, onProgress);
       return { ...draft, notice: `${reason} ${t('Controleer alles even: tekstherkenning maakt soms foutjes.')}` };
