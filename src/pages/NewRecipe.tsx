@@ -49,6 +49,7 @@ export default function NewRecipe() {
   }, [via]);
 
   function choose(imp: RecipeImporter) {
+    if (op(imp)) return;
     if (imp.input === 'image') {
       pending.current = imp;
       fileInput.current?.click();
@@ -91,8 +92,18 @@ export default function NewRecipe() {
           ? kind === 'photo' ? t('Nog {n} van {limit} AI-foto’s deze week', { n: remaining, limit }) : t('Nog {n} van {limit} AI-links deze week', { n: remaining, limit })
           : kind === 'photo' ? t('Nog {n} van {limit} AI-foto’s vandaag', { n: remaining, limit }) : t('Nog {n} van {limit} AI-links vandaag', { n: remaining, limit })
         : week
-          ? kind === 'photo' ? t('AI-limiet voor deze week bereikt, de tekst wordt op je telefoon gelezen') : t('AI-limiet voor links bereikt voor deze week')
-          : kind === 'photo' ? t('AI-limiet voor vandaag bereikt, de tekst wordt op je telefoon gelezen') : t('AI-limiet voor links bereikt voor vandaag');
+          ? kind === 'photo' ? t('AI-limiet voor foto’s bereikt voor deze week') : t('AI-limiet voor links bereikt voor deze week')
+          : kind === 'photo' ? t('AI-limiet voor foto’s bereikt voor vandaag') : t('AI-limiet voor links bereikt voor vandaag');
+
+  // Limiet op: foto en link kunnen niet (later: knop naar abonnementen)
+  const op = (imp: RecipeImporter) =>
+    !!quota &&
+    ((imp.input === 'image' && quota.limit != null && !quota.remaining) ||
+      (imp.input === 'url' && 'url_limit' in quota && quota.url_limit != null && !quota.url_remaining));
+  useEffect(() => {
+    if (urlMode && op(urlMode) && !progress) setUrlMode(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quota, urlMode]);
 
   if (draft) return <RecipeForm initial={draft} recipeId={null} onSaved={(id) => navigate(`/recepten/${id}`, { replace: true })} />;
 
@@ -168,7 +179,7 @@ export default function NewRecipe() {
       ) : (
         <div className="stack">
           {importers.map((imp, idx) => (
-            <button key={imp.id} className="card option stagger" style={{ '--i': idx } as CSSProperties} onClick={() => choose(imp)}>
+            <button key={imp.id} className="card option stagger" style={{ '--i': idx } as CSSProperties} onClick={() => choose(imp)} disabled={op(imp)}>
               <imp.icon className="big" size={32} />
               <span>
                 <strong>{imp.label}</strong>

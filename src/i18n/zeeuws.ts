@@ -197,8 +197,6 @@ export const zeeuws: Record<string, string> = {
   'Onbeperkt AI-links': 'Onbeperkt AI-links',
   'Nog {n} van {limit} AI-foto’s vandaag': 'Nog {n} van {limit} AI-foto’s vandaege',
   'Nog {n} van {limit} AI-links vandaag': 'Nog {n} van {limit} AI-links vandaege',
-  'AI-limiet voor vandaag bereikt, de tekst wordt op je telefoon gelezen':
-    'AI-limiet voor vandaege is op, de tekst wordt op je telefoon gelezen',
   'AI-limiet voor links bereikt voor vandaag': 'AI-limiet voor links is op voor vandaege',
   'Dit duurt meestal 5 tot 15 seconden.': 'Dit duurt meestal 5 tot 15 seconden.',
   'De foto wordt alleen gelezen, niet bewaard.': 'De foto wordt alleen gelezen, nie bewaord.',
@@ -440,7 +438,6 @@ export const zeeuws: Record<string, string> = {
   "Weeklimiet; link of foto kan nog": "Weeklimiet; link of foto kan nog wel",
   "Nog {n} van {limit} AI-foto’s deze week": "Nog {n} van {limit} AI-foto’s deze week",
   "Nog {n} van {limit} AI-links deze week": "Nog {n} van {limit} AI-links deze week",
-  "AI-limiet voor deze week bereikt, de tekst wordt op je telefoon gelezen": "AI-limiet voor deze week is op, de tekst wordt op je telefoon gelezen",
   "AI-limiet voor links bereikt voor deze week": "AI-limiet voor links is op voor deze week",
   "Plaatje voor {titel}": "Plaatje vo {titel}",
   "Kies deze foto": "Kies deze foto",
@@ -692,4 +689,6 @@ export const zeeuws: Record<string, string> = {
   "Bewaar cadeaukaarten met hun tegoed, pincode en vervaldatum, zodat je ze niet vergeet te gebruiken.": "Bewaer cadeaukaerten mee under tegoed, pincode en vervaldatum, zodat je ze nie vergeet te gebruken.",
   "Op of verlopen": "Op of verlopen",
   "Je scherm blijft aan zolang je dit recept open hebt.": "Je scherm blieft an zolang je dit recept open ’ei.",
+  "AI-limiet voor foto’s bereikt voor deze week": "AI-limiet voor foto’s is op voor deze week",
+  "AI-limiet voor foto’s bereikt voor vandaag": "AI-limiet voor foto’s is op voor vandaege",
 };
