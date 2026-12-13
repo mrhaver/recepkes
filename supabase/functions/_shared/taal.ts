@@ -89,13 +89,13 @@ const PATRONEN: [RegExp, string][] = [
   [/^"(.+)" is geen geldig websiteadres\.$/, '"$1" is gin goei websiteadres.'],
   [/^De website gaf een fout \((\d+)\)\. Probeer het later nog eens\.$/, 'De website gaf een fout ($1). Probeer het straks nog ’s.'],
   [/^Je hebt vandaag al (\d+) (.+) gebruikt \(limiet (\d+)\)\.$/, 'Ge hebt vandaag al $1 $2 gebruikt (limiet $3). Morgen kan het weer!'],
-  [/^Je hebt deze week al (\d+) (.+) gebruikt \(limiet (\d+)\)\.$/, 'Ge hebt deze week al $1 $2 gebruikt (limiet $3). Volgende week kan het weer, of neem Hulpkok voor €1 per maand!'],
+  [/^Je hebt deze week al (\d+) (.+) gebruikt \(limiet (\d+)\)\.$/, 'Ge hebt deze week al $1 $2 gebruikt (limiet $3). Volgende week kan het weer, of neem Hulpkok voor €1,50 per maand!'],
   [/^Dit zit niet in het abonnement (.+)\.$/, 'Da zit nie in oew abonnement $1.'],
 ];
 
 const PATRONEN_ZEEUWS: [RegExp, string][] = [
   [/^Je hebt vandaag al (\d+) (.+) gebruikt \(limiet (\d+)\)\.$/, 'Ge ’ei vandaege al $1 $2 gebruukt (limiet $3). Morgen kan ’t weer!'],
-  [/^Je hebt deze week al (\d+) (.+) gebruikt \(limiet (\d+)\)\.$/, 'Ge ’ei deze week al $1 $2 gebruukt (limiet $3). Volgende week kan ’t weer, of neem Hulpkok voor €1 per maand!'],
+  [/^Je hebt deze week al (\d+) (.+) gebruikt \(limiet (\d+)\)\.$/, 'Ge ’ei deze week al $1 $2 gebruukt (limiet $3). Volgende week kan ’t weer, of neem Hulpkok voor €1,50 per maand!'],
   [/^Dit zit niet in het abonnement (.+)\.$/, 'Da zit nie in je abonnement $1.'],
 ];
 

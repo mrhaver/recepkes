@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Bell } from 'lucide-react';
+import { Bell, Lock } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { getAiQuota } from '../lib/api';
+import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
 import { Kaart } from './Kaart';
 import { isIOS, isStandalone } from '../lib/install';
@@ -29,6 +32,7 @@ export function Meldingen() {
   const [bezig, setBezig] = useState(false);
   const [melding, setMelding] = useState<string | null>(null);
   const [voorkeuren, setVoorkeuren] = useState<Voorkeuren | null>(null);
+  const { data: quota } = useAsync(getAiQuota);
 
   useEffect(() => {
     if (!ondersteund) return;
@@ -83,8 +87,12 @@ export function Meldingen() {
   }
 
   return (
-    <Kaart id="meldingen" titel={<><Bell size={18} /> {t('Meldingen')}</>} extra={aan === null ? undefined : aan ? t('Aan') : t('Uit')}>
-      {!ondersteund || iosZonderBeginscherm ? (
+    <Kaart id="meldingen" titel={<><Bell size={18} /> {t('Meldingen')}</>} extra={quota?.meldingen === false ? undefined : aan === null ? undefined : aan ? t('Aan') : t('Uit')}>
+      {quota?.meldingen === false ? (
+        <p className="muted small">
+          <Lock size={14} /> {t('Meldingen zitten in Hulpkok en Chef-kok.')} <Link to="/abonnement">{t('Bekijk abonnementen')}</Link>
+        </p>
+      ) : !ondersteund || iosZonderBeginscherm ? (
         <p className="muted small">
           {iosZonderBeginscherm
             ? t('Op de iPhone werken meldingen alleen als Recepkes op je beginscherm staat. Zet hem daar op en open hem vanaf daar.')

@@ -124,7 +124,16 @@ export default function KaartForm() {
       navigate(`/kaarten/${k.id}`, { replace: true });
     } catch (err) {
       setBezig(false);
-      setFout((err as Error).message.includes('ALLEEN_EIGENAAR') ? t('Alleen wie de kaart toevoegde kan het delen aanpassen.') : (err as Error).message);
+      const m = (err as Error).message;
+      setFout(
+        m.includes('ALLEEN_EIGENAAR')
+          ? t('Alleen wie de kaart toevoegde kan het delen aanpassen.')
+          : m.includes('KAARTEN:')
+            ? t('Kaarten zitten in Hulpkok en Chef-kok.')
+            : m.includes('KAARTLIMIET:')
+              ? t('Je hebt het maximum aantal kaarten voor je abonnement bereikt.')
+              : m,
+      );
     }
   }
 

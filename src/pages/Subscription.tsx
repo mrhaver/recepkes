@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Check, Clock, CreditCard } from 'lucide-react';
+import { ArrowLeft, Check, Clock, CreditCard, Heart } from 'lucide-react';
 import { getAiQuota, type AiQuota } from '../lib/api';
 import { listPlans, openPortal, paymentsEnabled, startCheckout } from '../lib/betalen';
 import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
-
-const euro = (cents: number) => (cents / 100).toLocaleString('nl-NL', { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 });
+import { GOED_DOEL_PROCENT, kenmerken, prijsTekst } from '../lib/abonnementen';
 
 /** Abonnement kiezen of beheren (Stripe). Zonder gekoppelde Stripe-sleutel: alleen het overzicht. */
 export default function Subscription() {
@@ -68,8 +67,10 @@ export default function Subscription() {
               <span>{p.name}</span>
               {current && <span className="plan-badge"><Check size={14} /> {t('Huidig')}</span>}
             </h2>
-            {p.description && <p className="muted">{p.description}</p>}
-            <strong>{p.price_cents === 0 ? t('Gratis') : t('€{bedrag} per maand', { bedrag: euro(p.price_cents) })}</strong>
+            <strong>{prijsTekst(p)}</strong>
+            <ul className="plan-kenmerken">
+              {kenmerken(p).map((k) => <li key={k}><Check size={14} /> {k}</li>)}
+            </ul>
             {enabled && p.price_cents > 0 && !current && (
               <button className={hasSub ? '' : 'primary'} disabled={busy != null} onClick={() => run(p.id, () => (hasSub ? openPortal() : startCheckout(p.id)))}>
                 {busy === p.id ? t('Even geduld…') : hasSub ? t('Wissel naar {naam}', { naam: p.name }) : t('Kies {naam}', { naam: p.name })}
@@ -81,6 +82,10 @@ export default function Subscription() {
           </section>
         );
       })}
+
+      <p className="goed-doel">
+        <Heart size={16} /> {t('{procent}% van elk abonnement gaat naar de Voedselbank en Stichting Armoedefonds.', { procent: GOED_DOEL_PROCENT })}
+      </p>
 
       {enabled && hasSub && (
         <section className="card stack">

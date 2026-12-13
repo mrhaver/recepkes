@@ -73,7 +73,7 @@ export default function Koppelingen() {
         </p>
         {!isIOS() && <p className="muted small">{t('Een koppelcode maken kan alleen op je iPhone. Open Recepkes daar onder Meer → Koppelingen.')}</p>}
         {!siriInPlan && (
-          <p className="notice">{t('Siri zit niet in het abonnement {plan}. Met Hulpkok (€1 per maand) of Chef-kok kan het wel.', { plan: quota!.plan_name })}</p>
+          <p className="notice">{t('Siri zit niet in het abonnement {plan}. Met Hulpkok (€1,50 per maand) of Chef-kok kan het wel.', { plan: quota!.plan_name })}</p>
         )}
         {!newCode && isIOS() && siriInPlan && (
           <form className="stack" onSubmit={create}>

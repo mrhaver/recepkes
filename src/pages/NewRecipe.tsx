@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ClipboardPaste, Link, ScanText } from 'lucide-react';
 import { importers, type RecipeDraft, type RecipeImporter } from '../import';
 import RecipeForm from '../components/RecipeForm';
@@ -83,23 +83,25 @@ export default function NewRecipe() {
     }
   }
 
+  // Foto en link delen één teller (AI-imports per dag)
   const week = quota?.period === 'week';
-  const quotaText = (limit: number | null | undefined, remaining: number | null | undefined, kind: 'photo' | 'url') =>
-    limit == null
-      ? kind === 'photo' ? t('Onbeperkt AI-foto’s') : t('Onbeperkt AI-links')
-      : remaining
+  const importLimit = quota ? (quota.import_limit !== undefined ? quota.import_limit : quota.limit) : undefined;
+  const importOver = quota ? (quota.import_remaining !== undefined ? quota.import_remaining : quota.remaining) : undefined;
+  const quotaText = () =>
+    importLimit == null
+      ? t('Onbeperkt AI-imports')
+      : importOver
         ? week
-          ? kind === 'photo' ? t('Nog {n} van {limit} AI-foto’s deze week', { n: remaining, limit }) : t('Nog {n} van {limit} AI-links deze week', { n: remaining, limit })
-          : kind === 'photo' ? t('Nog {n} van {limit} AI-foto’s vandaag', { n: remaining, limit }) : t('Nog {n} van {limit} AI-links vandaag', { n: remaining, limit })
+          ? t('Nog {n} van {limit} AI-imports deze week (foto en link samen)', { n: importOver, limit: importLimit })
+          : t('Nog {n} van {limit} AI-imports vandaag (foto en link samen)', { n: importOver, limit: importLimit })
         : week
-          ? kind === 'photo' ? t('AI-limiet voor foto’s bereikt voor deze week') : t('AI-limiet voor links bereikt voor deze week')
-          : kind === 'photo' ? t('AI-limiet voor foto’s bereikt voor vandaag') : t('AI-limiet voor links bereikt voor vandaag');
-
+          ? t('Je AI-imports voor deze week zijn op')
+          : t('Je AI-imports voor vandaag zijn op');
+  // Recepten vol: niets nieuws meer toevoegen
+  const vol = !!quota && quota.max_recipes != null && (quota.recipes ?? 0) >= quota.max_recipes;
   // Limiet op: foto en link kunnen niet (later: knop naar abonnementen)
   const op = (imp: RecipeImporter) =>
-    !!quota &&
-    ((imp.input === 'image' && quota.limit != null && !quota.remaining) ||
-      (imp.input === 'url' && 'url_limit' in quota && quota.url_limit != null && !quota.url_remaining));
+    vol || (!!quota && importLimit != null && !importOver && (imp.input === 'image' || imp.input === 'url'));
   useEffect(() => {
     if (urlMode && op(urlMode) && !progress) setUrlMode(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -169,7 +171,7 @@ export default function NewRecipe() {
           {urlError && <p className="error" role="alert">{urlError}</p>}
           <span id="url-help" className="muted small">
             {t('Werkt met de meeste receptensites en openbare Instagram-berichten (recept in het onderschrift).')}
-            {quota && <> <span className="quota">{quotaText(quota.url_limit, quota.url_remaining, 'url')}</span></>}
+            {quota && <> <span className="quota">{quotaText()}</span></>}
           </span>
           <div className="row between">
             <button type="button" className="link" onClick={() => { setUrlMode(null); setUrlError(null); }}>{t('Andere manier')}</button>
@@ -178,6 +180,12 @@ export default function NewRecipe() {
         </form>
       ) : (
         <div className="stack">
+          {vol && (
+            <p className="notice">
+              {t('Je hebt het maximum van {n} recepten voor {plan} bereikt. Verwijder een recept of kies een groter abonnement.', { n: quota!.max_recipes!, plan: quota!.plan_name })}{' '}
+              <RouterLink to="/abonnement">{t('Bekijk abonnementen')}</RouterLink>
+            </p>
+          )}
           {importers.map((imp, idx) => (
             <button key={imp.id} className="card option stagger" style={{ '--i': idx } as CSSProperties} onClick={() => choose(imp)} disabled={op(imp)}>
               <imp.icon className="big" size={32} />
@@ -185,18 +193,10 @@ export default function NewRecipe() {
                 <strong>{imp.label}</strong>
                 <br />
                 <span className="muted small">{imp.description}</span>
-                {imp.id === 'photo' && quota && (
+                {(imp.input === 'image' || imp.input === 'url') && quota && !vol && (
                   <>
                     <br />
-                    <span className="quota small">
-                      {quotaText(quota.limit, quota.remaining, 'photo')}
-                    </span>
-                  </>
-                )}
-                {imp.id === 'url' && quota && 'url_limit' in quota && (
-                  <>
-                    <br />
-                    <span className="quota small">{quotaText(quota.url_limit, quota.url_remaining, 'url')}</span>
+                    <span className="quota small">{quotaText()}</span>
                   </>
                 )}
               </span>

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Gift, Lock, Plus, Search, WalletCards } from 'lucide-react';
 import { useAsync } from '../lib/useAsync';
+import { getAiQuota } from '../lib/api';
 import {
   STANDAARDKLEUR, geldigheid, lijstKaarten, opgebruikt, sorteer, staart, tekstKleur, toonBedrag, vandaagISO,
   type Kaart, type KaartSoort,
@@ -37,6 +38,11 @@ export function KaartTegel({ kaart, vandaag }: { kaart: Kaart; vandaag: string }
 /** Kaarten: klantenkaarten en cadeaukaarten van jou en je huishouden. */
 export default function Kaarten() {
   const { data, error } = useAsync(lijstKaarten);
+  const { data: quota } = useAsync(getAiQuota);
+  // Kaarten pas vanaf Hulpkok, met een maximum (bestaande kaarten blijven bruikbaar)
+  const geenKaarten = quota?.max_cards === 0;
+  const vol = !geenKaarten && quota?.max_cards != null && (quota.cards ?? 0) >= quota.max_cards;
+  const toevoegen = !geenKaarten && !vol;
   const [tab, setTab] = useState<KaartSoort>(() => (localStorage.getItem(TAB_KEY) as KaartSoort) || 'klantenkaart');
   const [zoek, setZoek] = useState('');
   const vandaag = vandaagISO();
@@ -60,8 +66,24 @@ export default function Kaarten() {
     <main className="page kaarten-pagina">
       <header className="row between">
         <h1>{t('Kaarten')}</h1>
-        <Link className="button primary" to={`/kaarten/nieuw?soort=${tab}`}><Plus size={18} /> {t('Toevoegen')}</Link>
+        {toevoegen ? (
+          <Link className="button primary" to={`/kaarten/nieuw?soort=${tab}`}><Plus size={18} /> {t('Toevoegen')}</Link>
+        ) : (
+          <button className="primary" disabled><Plus size={18} /> {t('Toevoegen')}</button>
+        )}
       </header>
+      {geenKaarten && (
+        <p className="notice">
+          <Lock size={14} /> {t('Kaarten zitten in Hulpkok en Chef-kok. Kaarten die je al had, kun je gewoon blijven gebruiken.')}{' '}
+          <Link to="/abonnement">{t('Bekijk abonnementen')}</Link>
+        </p>
+      )}
+      {vol && (
+        <p className="notice">
+          {t('Je hebt het maximum van {n} kaarten voor {plan} bereikt.', { n: quota!.max_cards!, plan: quota!.plan_name })}{' '}
+          <Link to="/abonnement">{t('Bekijk abonnementen')}</Link>
+        </p>
+      )}
 
       <div className="segment" role="tablist">
         <button role="tab" aria-selected={tab === 'klantenkaart'} className={tab === 'klantenkaart' ? 'actief' : ''} onClick={() => kies('klantenkaart')}>
@@ -109,7 +131,7 @@ export default function Kaarten() {
               <p className="muted">{t('Bewaar cadeaukaarten met hun tegoed, pincode en vervaldatum, zodat je ze niet vergeet te gebruiken.')}</p>
             </>
           )}
-          <Link className="button primary" to={`/kaarten/nieuw?soort=${tab}`}><Plus size={18} /> {t('Kaart toevoegen')}</Link>
+          {toevoegen && <Link className="button primary" to={`/kaarten/nieuw?soort=${tab}`}><Plus size={18} /> {t('Kaart toevoegen')}</Link>}
         </div>
       )}
 

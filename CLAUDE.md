@@ -27,15 +27,22 @@ Antwoord de gebruiker in het **Nederlands**.
   door `supabase/plaatjes-sleutels.sh` in Supabase gezet (beta en productie). Bij een link-import (`recipe-from-url`) neemt
   hij de foto van de site (schema.org/Open Graph), anders Pexels (Hulpkok en Chef-kok). Instagram-fotolinks verlopen: die niet.
   Opgeheven functies haalt `supabase/functies-opruimen.sh` bij de uitrol weg uit Supabase.
-- Abonnementen (tabel `plans`): `afwasser` (gratis proefversie: limieten per week, tot 25 recepten, geen Siri),
-  `hulpkok` (€1 p/m, limieten per dag), `chef` (Chef-kok, €2 p/m, onbeperkt).
+- Abonnementen (tabel `plans`): `afwasser` (gratis: tot 10 recepten, 1 AI-import per dag, geen meldingen/kaarten/Siri),
+  `hulpkok` (€1,50 p/m: tot 100 recepten, 3 AI-imports per dag, meldingen, tot 10 kaarten, Siri), `chef` (Chef-kok, €3 p/m:
+  alles onbeperkt, 10 AI-imports per dag). AI-imports = foto + link samen (`plans.daily_ai_imports`); meldingen
+  (`plans.meldingen`, in `push_targets`) en kaarten (`plans.max_cards`, trigger `cards_limit`) per abonnement.
+  Meer recepten dan het abonnement toestaat: de oudste blijven open, de rest **op slot** (`recipe_op_slot`, in de app als
+  `op_slot`; aanpassen kan dan niet, verwijderen wel). Teksten "wat zit erin" komen uit `src/lib/abonnementen.ts`.
+  30% van elk abonnement gaat naar de Voedselbank en Stichting Armoedefonds (staat bij Abonnement en in de rondleiding).
+- **Rondleiding** (`src/components/Rondleiding.tsx`): eerste keer op de startpagina (`user_metadata.rondleiding_gezien`),
+  opnieuw via Meer. Taal kiezen bij account aanmaken (`src/pages/Login.tsx`).
 - **Betalen (Stripe):** Edge Functions `stripe` (status/checkout/portal) en `stripe-webhook` (zet `households.plan`,
   `plan_until`, `stripe_*`). Staat pas aan als GitHub-secret `STRIPE_SECRET_KEY` (productie, live) of
   `STRIPE_SECRET_KEY_BETA` (beta, testmodus) bestaat: `supabase/stripe-instellen.sh` zet die in Supabase en maakt de
   webhook in Stripe aan (`STRIPE_WEBHOOK_SECRET`). Prijzen (lookup_key `recepkes_<plan>_maand`, bedrag uit
   `plans.price_cents`) en het klantportaal maakt de functie zelf aan. Gedeelde code en tests: `_shared/stripe.ts`.
 - **Boodschappen uit tekst of foto:** Edge Function `shopping-from-input` (AI), limiet `plans.daily_ai_shopping`
-  (Afwasser 0, Hulpkok 20 per dag, Chef-kok onbeperkt).
+  (Afwasser 1, Hulpkok 20 per dag, Chef-kok onbeperkt).
 - **Afdeling raden / "Bedoel je…?":** `src/lib/suggest.ts` (koppelen aan ingrediënten, typfouten) en
   `_shared/categorie.ts` (woordenlijst per afdeling, ook gebruikt door `boodschap` voor Siri). Woorden toevoegen? Daar.
   Foto's zoeken bij recepten: alleen als `plans.daily_ai_images` niet 0 is (Hulpkok en Chef-kok).

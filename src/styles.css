@@ -843,3 +843,35 @@ svg.streepjescode.klein { max-height: 90px; }
 .scanner-onder label.button { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px; }
 /* Recept: scherm blijft aan (lib/schermAan.ts) */
 .scherm-aan { display: flex; align-items: center; gap: 6px; margin: -4px 0 8px; }
+
+/* Abonnementen: wat zit erin, en het goede doel */
+.plan-kenmerken { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
+.plan-kenmerken li { display: flex; gap: 6px; align-items: baseline; }
+.plan-kenmerken svg { color: var(--green); flex-shrink: 0; position: relative; top: 2px; }
+.goed-doel { display: flex; gap: 8px; align-items: flex-start; background: var(--green-soft); color: var(--green-dark); border-radius: var(--radius); padding: 10px 12px; font-size: 0.92rem; margin: 12px 0; }
+.goed-doel svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Recepten op slot (meer recepten dan het abonnement toestaat) */
+.recipe-card.op-slot { opacity: 0.55; }
+.recipe-card.op-slot strong svg { vertical-align: -2px; }
+.op-slot-kaart { align-items: flex-start; }
+.op-slot-kaart > svg { color: var(--muted); }
+
+/* Taal kiezen bij account aanmaken */
+.taal-kiezen { gap: 4px; }
+.taal-kiezen .segment { margin: 0; }
+.taal-kiezen .segment button { flex: 1; font-size: 0.85rem; padding: 6px 4px; }
+
+/* Rondleiding */
+.rondleiding { max-height: 88vh; overflow-y: auto; }
+.rondleiding .rl-icoon { color: var(--green); }
+.rl-stap { display: flex; flex-direction: column; gap: 8px; animation: fade-in 0.25s ease-out; }
+.rl-stap h2 { margin: 4px 0 0; }
+.rl-stap p { margin: 0; }
+.rl-limiet { background: var(--green-soft); color: var(--green-dark); border-radius: 10px; padding: 6px 10px; align-self: flex-start; }
+.rl-plan { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+.rl-plan h3 { margin: 0 0 6px; }
+.rl-prijs { color: var(--green); font-weight: 600; font-size: 0.92rem; }
+.rl-stippen { display: flex; gap: 6px; justify-content: center; }
+.rl-stippen span { width: 7px; height: 7px; border-radius: 50%; background: var(--border); transition: background 0.2s, width 0.2s; }
+.rl-stippen span.actief { background: var(--green); width: 18px; border-radius: 4px; }

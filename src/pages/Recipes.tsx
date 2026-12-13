@@ -1,10 +1,10 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ChefHat, Plus, Search } from 'lucide-react';
+import { ChefHat, Lock, Plus, Search } from 'lucide-react';
 import { listRecipes } from '../lib/api';
 import { useAsync } from '../lib/useAsync';
 import type { Recipe } from '../lib/types';
-import { t } from '../i18n';
+import { plural, t } from '../i18n';
 import { RecipeListSkeleton } from '../components/Loading';
 
 function haystack(r: Recipe): string {
@@ -18,6 +18,7 @@ export default function Recipes() {
   const [query, setQuery] = useState('');
   const [tag, setTag] = useState<string | null>(null);
 
+  const opSlot = (recipes ?? []).filter((r) => r.op_slot).length;
   const tags = useMemo(() => [...new Set((recipes ?? []).flatMap((r) => r.tags))].sort(), [recipes]);
 
   const filtered = useMemo(() => {
@@ -55,6 +56,12 @@ export default function Recipes() {
           ))}
         </div>
       )}
+      {opSlot > 0 && (
+        <p className="notice">
+          <Lock size={14} /> {plural(opSlot, '{n} recept zit op slot met je huidige abonnement. Je oudste recepten blijven open.', '{n} recepten zitten op slot met je huidige abonnement. Je oudste recepten blijven open.')}{' '}
+          <Link to="/abonnement">{t('Bekijk abonnementen')}</Link>
+        </p>
+      )}
       {loading && (
         <RecipeListSkeleton />
       )}
@@ -68,10 +75,10 @@ export default function Recipes() {
       <ul className="recipe-list">
         {filtered.map((r, idx) => (
           <li key={r.id} className="stagger" style={{ '--i': idx } as CSSProperties}>
-            <Link to={`/recepten/${r.id}`} className="recipe-card">
+            <Link to={`/recepten/${r.id}`} className={`recipe-card${r.op_slot ? ' op-slot' : ''}`}>
               {r.image_url ? <img src={r.image_url} alt="" loading="lazy" /> : <div className="thumb"><ChefHat size={28} /></div>}
               <div>
-                <strong>{r.title}</strong>
+                <strong>{r.op_slot && <Lock size={14} aria-label={t('Op slot')} />} {r.title}</strong>
                 <span className="muted small">
                   {t('{n} pers.', { n: r.servings })}{r.prep_minutes ? ` · ${t('{n} min', { n: r.prep_minutes })}` : ''}
                   {r.tags.length ? ` · ${r.tags.join(', ')}` : ''}

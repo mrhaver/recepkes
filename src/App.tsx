@@ -1,6 +1,7 @@
 import { LoadingScreen } from './components/Loading';
 import { InstallBanner } from './components/Install';
 import { HuishoudenBericht } from './components/HuishoudenBericht';
+import { Rondleiding } from './components/Rondleiding';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { clearPendingInvite, pendingInvite } from './lib/invite';
@@ -136,6 +137,7 @@ function Shell() {
     <div className="shell">
       <div className={`content ${transition}`} key={pathname}>
         {pathname === '/chef' && <InstallBanner />}
+        <Rondleiding />
         <Routes>
           <Route path="/" element={<Navigate to="/chef" replace />} />
           <Route path="/chef" element={<Chef />} />

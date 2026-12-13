@@ -56,6 +56,8 @@ export interface Recipe {
   /** Wie de foto maakte ("Naam / Pexels") */
   image_credit?: string | null;
   share_token: string | null;
+  /** Op slot: het abonnement heeft minder recepten dan er bewaard zijn (de oudste blijven open) */
+  op_slot?: boolean;
   recipe_ingredients?: RecipeIngredient[];
 }
 

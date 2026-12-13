@@ -2,7 +2,7 @@ import { RecipeDetailSkeleton } from '../components/Loading';
 import { shareText } from '../lib/share';
 import { useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { CalendarPlus, ChevronLeft, Link2Off, Pencil, Share2, ShoppingCart, Sun, Trash2 } from 'lucide-react';
+import { CalendarPlus, ChevronLeft, Link2Off, Lock, Pencil, Share2, ShoppingCart, Sun, Trash2 } from 'lucide-react';
 import Stepper from '../components/Stepper';
 import {
   addMeal,
@@ -30,10 +30,40 @@ export default function RecipeDetail() {
   const [planDay, setPlanDay] = useState(toISODate(new Date()));
   const [toast, setToast] = useState<string | null>(null);
   // Tijdens het koken mag het scherm niet uitgaan (handen vol, telefoon op het aanrecht)
-  const schermAan = useSchermAan(Boolean(recipe));
+  const schermAan = useSchermAan(Boolean(recipe && !recipe.op_slot));
 
   if (error) return <main className="page"><p className="error">{error}</p></main>;
   if (!recipe) return <RecipeDetailSkeleton />;
+
+  if (recipe.op_slot)
+    return (
+      <main className="page">
+        <header className="row between">
+          <button className="link" onClick={() => navigate(-1)}><ChevronLeft size={20} /> {t('Terug')}</button>
+        </header>
+        <h1>{recipe.title}</h1>
+        <section className="card stack op-slot-kaart">
+          <Lock size={32} />
+          <strong>{t('Dit recept zit op slot')}</strong>
+          <p className="muted">
+            {t('Je hebt meer recepten bewaard dan in je huidige abonnement passen. Je oudste recepten blijven open, de rest gaat op slot. Er gaat niets verloren: met een groter abonnement zijn ze weer open.')}
+          </p>
+          <p className="muted small">{t('Verwijder je een open recept, dan komt dit recept (of een ander) weer vrij.')}</p>
+          <Link className="button primary" to="/abonnement">{t('Bekijk abonnementen')}</Link>
+          <button
+            className="danger"
+            onClick={async () => {
+              if (confirm(t('"{name}" verwijderen?', { name: recipe.title }))) {
+                await deleteRecipe(recipe.id);
+                navigate('/recepten', { replace: true });
+              }
+            }}
+          >
+            <Trash2 size={16} /> {t('Verwijderen')}
+          </button>
+        </section>
+      </main>
+    );
 
   const people = servings ?? recipe.servings;
   const flash = (m: string) => {

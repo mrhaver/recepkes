@@ -16,9 +16,10 @@ function check(res: { data: any; error: { message: string } | null }): any {
 /** Meldingen uit de database (limieten van het abonnement) vertalen naar de taal van de app. */
 export function dbMelding(message: string): string {
   const recept = message.match(/RECEPTLIMIET: Met het abonnement (.+) kun je tot (\d+) recepten bewaren\./);
-  if (recept) return t('Met {plan} kun je tot {n} recepten bewaren. Met Hulpkok (€1 per maand) of Chef-kok mag je er onbeperkt bewaren.', { plan: recept[1], n: recept[2] });
+  if (recept) return t('Met {plan} kun je tot {n} recepten bewaren. Met een groter abonnement kun je er meer bewaren.', { plan: recept[1], n: recept[2] });
+  if (message.includes('OPSLOT:')) return t('Dit recept zit op slot met je huidige abonnement.');
   const siri = message.match(/Siri-koppelingen zitten niet in het abonnement (.+)\./);
-  if (siri) return t('Siri zit niet in het abonnement {plan}. Met Hulpkok (€1 per maand) of Chef-kok kan het wel.', { plan: siri[1] });
+  if (siri) return t('Siri zit niet in het abonnement {plan}. Met Hulpkok (€1,50 per maand) of Chef-kok kan het wel.', { plan: siri[1] });
   return message;
 }
 
@@ -69,7 +70,8 @@ export async function findOrCreateIngredient(householdId: string, all: Ingredien
 }
 
 // ---------- Recepten ----------
-const RECIPE_SELECT = '*, recipe_ingredients(id,ingredient_id,quantity,unit,note,position, ingredient:ingredients(id,name,category,default_unit))';
+// op_slot: berekend in de database (recipe_op_slot): meer recepten dan het abonnement toestaat en niet een van de oudste
+const RECIPE_SELECT = '*, op_slot:recipe_op_slot, recipe_ingredients(id,ingredient_id,quantity,unit,note,position, ingredient:ingredients(id,name,category,default_unit))';
 
 export async function listRecipes(): Promise<Recipe[]> {
   return check(await supabase.from('recipes').select(RECIPE_SELECT).order('title'));
@@ -259,6 +261,12 @@ export interface AiQuota {
   chat_remaining?: number | null;
   period?: 'dag' | 'week'; // limieten gelden per dag of per week
   max_recipes?: number | null; // null = onbeperkt
+  import_limit?: number | null; // AI-imports (foto en link samen) per dag; null = onbeperkt
+  import_used?: number;
+  import_remaining?: number | null;
+  meldingen?: boolean; // pushmeldingen in het abonnement
+  max_cards?: number | null; // 0 = geen kaarten, null = onbeperkt
+  cards?: number;
   recipes?: number;
   siri?: boolean;
   image_limit?: number | null; // AI-plaatjes; 0 = plaatjes niet in het abonnement, null = onbeperkt

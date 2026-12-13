@@ -32,9 +32,9 @@ const TEKST: Record<string, Record<Lang, string>> = {
     zeeuws: 'Er gieng iets mis bie Recepkes. Probeer ’t nog ’s.',
   },
   abonnement: {
-    nl: 'Siri zit niet in jullie abonnement. Met Hulpkok, voor 1 euro per maand, kan het wel.',
-    brabants: 'Siri zit nie in oew abonnement. Mee Hulpkok, voor 1 euro per maand, kan het wel.',
-    zeeuws: 'Siri zit nie in julder abonnement. Mee Hulpkok, voor 1 euro per maand, kan ’t wel.',
+    nl: 'Siri zit niet in jullie abonnement. Met Hulpkok, voor anderhalve euro per maand, kan het wel.',
+    brabants: 'Siri zit nie in oew abonnement. Mee Hulpkok, voor anderhalve euro per maand, kan het wel.',
+    zeeuws: 'Siri zit nie in julder abonnement. Mee Hulpkok, voor anderhalve euro per maand, kan ’t wel.',
   },
   methode: { nl: 'Gebruik POST.', brabants: 'Gebruik POST.', zeeuws: 'Gebruuk POST.' },
 };

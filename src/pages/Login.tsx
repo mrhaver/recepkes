@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { authLinkError, supabase } from "../lib/supabase";
 import { appRoot } from "../lib/links";
 import { pendingInvite } from "../lib/invite";
-import { getLang, t } from "../i18n";
+import { getLang, LANGUAGES, setLang, t, type Lang } from "../i18n";
 import { InstallButton } from "../components/Install";
 
 export default function Login() {
@@ -13,6 +13,12 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  // Taal kiezen bij het aanmaken: de app (en de bevestigingsmail) komt meteen in die taal
+  const [taal, setTaal] = useState<Lang>(getLang());
+  const kiesTaal = (l: Lang) => {
+    setLang(l, false);
+    setTaal(l);
+  };
   const [msg, setMsg] = useState<string | null>(() =>
     authLinkError === "otp_expired"
       ? t(
@@ -95,6 +101,26 @@ export default function Login() {
               "Vul je e-mailadres in. Je krijgt een mail met een link om een nieuw wachtwoord te kiezen.",
             )}
           </p>
+        )}
+        {mode === "up" && (
+          <div className="stack taal-kiezen">
+            <span>{t("Taal")}</span>
+            <div className="segment" role="radiogroup" aria-label={t("Taal")}>
+              {LANGUAGES.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={taal === l.id}
+                  className={taal === l.id ? "actief" : ""}
+                  onClick={() => kiesTaal(l.id)}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+            <span className="muted small">{t("Je kunt dit later altijd wijzigen onder Meer.")}</span>
+          </div>
         )}
         <label>
           {t("E-mail")}

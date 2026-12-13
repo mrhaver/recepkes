@@ -10,10 +10,18 @@ export interface Plan {
   description: string | null;
   price_cents: number;
   position: number;
+  quota_period?: 'dag' | 'week';
+  max_recipes?: number | null;
+  daily_ai_imports?: number | null;
+  daily_ai_chats?: number | null;
+  daily_ai_shopping?: number | null;
+  meldingen?: boolean;
+  max_cards?: number | null;
+  siri?: boolean;
 }
 
 export async function listPlans(): Promise<Plan[]> {
-  const { data, error } = await supabase.from('plans').select('id,name,description,price_cents,position').order('position');
+  const { data, error } = await supabase.from('plans').select('id,name,description,price_cents,position,quota_period,max_recipes,daily_ai_imports,daily_ai_chats,daily_ai_shopping,meldingen,max_cards,siri').order('position');
   if (error) throw new Error(error.message);
   return data as Plan[];
 }

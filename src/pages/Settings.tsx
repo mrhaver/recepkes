@@ -1,4 +1,5 @@
-import { ArrowRightLeft, ChevronRight, CreditCard, Download, Home, Languages, Link2, LayoutGrid, LogOut, Mic, ShieldCheck, UserPlus } from 'lucide-react';
+import { ArrowRightLeft, ChevronRight, CreditCard, Download, Home, Languages, Link2, LayoutGrid, LogOut, Mic, ShieldCheck, Sparkles, UserPlus } from 'lucide-react';
+import { RONDLEIDING_STARTEN } from '../components/Rondleiding';
 import type { LucideIcon } from 'lucide-react';
 import { Kaart } from '../components/Kaart';
 import { Link } from 'react-router-dom';
@@ -97,6 +98,9 @@ export default function Settings() {
           </li>
         </ul>
       )}
+      <section className="card stack">
+        <button onClick={() => window.dispatchEvent(new Event(RONDLEIDING_STARTEN))}><Sparkles size={18} /> {t('Rondleiding')}</button>
+      </section>
       <section className="card stack">
         <p className="muted">
           {t('Ingelogd als {name} ({email})', { name: displayName ?? '', email: session?.user.email ?? '' })}

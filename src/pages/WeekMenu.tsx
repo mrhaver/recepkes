@@ -86,7 +86,7 @@ export default function WeekMenu() {
               }}
             >
               <option value="">{t('+ Recept kiezen…')}</option>
-              {recipes?.map((r) => (
+              {recipes?.filter((r) => !r.op_slot).map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.title}
                 </option>
