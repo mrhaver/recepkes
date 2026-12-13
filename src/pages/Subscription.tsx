@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Check, CreditCard } from 'lucide-react';
+import { ArrowLeft, Check, Clock, CreditCard } from 'lucide-react';
 import { getAiQuota, type AiQuota } from '../lib/api';
 import { listPlans, openPortal, paymentsEnabled, startCheckout } from '../lib/betalen';
 import { useAsync } from '../lib/useAsync';
@@ -52,6 +52,13 @@ export default function Subscription() {
       {paid && <p className="notice">{hasSub ? t('Bedankt! Je abonnement is bijgewerkt.') : t('Bedankt! Je betaling wordt verwerkt, dat duurt meestal maar een paar tellen.')}</p>}
       {quota?.stripe_status === 'past_due' && <p className="error">{t('De laatste betaling is mislukt. Werk je betaalgegevens bij, anders stopt je abonnement.')}</p>}
       {error && <p className="error">{error}</p>}
+      {enabled === false && (
+        <section className="card stack binnenkort" role="note">
+          <h2><Clock size={20} /> {t('Wisselen kan nog niet')}</h2>
+          <p>{t('Je kunt nu nog niet zelf van abonnement wisselen. Daar wordt aan gewerkt: binnenkort kies en betaal je hier zelf een abonnement.')}</p>
+          <p className="muted small">{t('Wil je nu al een ander abonnement? Vraag het aan de beheerder van Recepkes.')}</p>
+        </section>
+      )}
 
       {plans?.map((p) => {
         const current = quota?.plan === p.id;
@@ -68,6 +75,9 @@ export default function Subscription() {
                 {busy === p.id ? t('Even geduld…') : hasSub ? t('Wissel naar {naam}', { naam: p.name }) : t('Kies {naam}', { naam: p.name })}
               </button>
             )}
+            {enabled === false && p.price_cents > 0 && !current && (
+              <button disabled>{t('Binnenkort te kiezen')}</button>
+            )}
           </section>
         );
       })}
@@ -81,7 +91,6 @@ export default function Subscription() {
           <p className="muted small">{t('Je regelt dit veilig bij Stripe: wisselen, opzeggen, betaalmethode en facturen.')}</p>
         </section>
       )}
-      {enabled === false && <p className="muted">{t('Online betalen komt binnenkort. Tot die tijd kan de beheerder je abonnement aanpassen.')}</p>}
       {actionError && <p className="error">{actionError}</p>}
     </main>
   );

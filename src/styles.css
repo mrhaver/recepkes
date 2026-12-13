@@ -701,3 +701,7 @@ label.toegang-keuze { align-items: flex-start; margin-top: 10px; }
 label.toegang-keuze input { margin-top: 2px; }
 .muted.block, .block { display: block; }
 .aanvragen button.icon:not(.danger) { color: var(--green); }
+/* Abonnement: wisselen kan nog niet (pages/Subscription.tsx) */
+.binnenkort { border: 2px dashed var(--green); background: var(--green-soft); }
+.binnenkort h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.binnenkort p { margin: 0; }

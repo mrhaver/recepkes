@@ -481,7 +481,6 @@ export const zeeuws: Record<string, string> = {
   "Loopt tot {datum}.": "Loopt tot {datum}.",
   "Abonnement beheren of opzeggen": "Abonnement beheren of opzeggen",
   "Je regelt dit veilig bij Stripe: wisselen, opzeggen, betaalmethode en facturen.": "Ge regelt dit veilig bie Stripe: wisselen, opzeggen, betaalmethode en facturen.",
-  "Online betalen komt binnenkort. Tot die tijd kan de beheerder je abonnement aanpassen.": "Online betalen komt seffens. Tot dan kan de beheerder je abonnement aanpassen.",
   "Bedoel je {naam}?": "Bedoel je gie {naam}?",
   "Ja, {naam}": "Ja, {naam}",
   "Nee, \"{tekst}\"": "Nee, \"{tekst}\"",
@@ -595,4 +594,8 @@ export const zeeuws: Record<string, string> = {
   "Daarna wordt \"{huidig}\" verwijderd, want er blijft niemand over.": "Daerna wordt \"{huidig}\" verwiederd, want d’r blieft niemand over.",
   "Zodra je wordt toegelaten, wordt \"{huidig}\" verwijderd, met alle recepten, boodschappen en het weekmenu. Weet je het zeker?": "Zodra je wordt toe’elaeten, wordt \"{huidig}\" verwiederd, mee alle recepten, commissies en ’t weekmenu. Weet je ’t zeker?",
   "Bij \"{doel}\" moet een beheerder je eerst toelaten. Tot die tijd blijf je in \"{huidig}\".": "Bie \"{doel}\" mot e be’eerder je eerst toelaeten. Tot die tied blief je in \"{huidig}\".",
+  "Wisselen kan nog niet": "Wisselen kan nog nie",
+  "Je kunt nu nog niet zelf van abonnement wisselen. Daar wordt aan gewerkt: binnenkort kies en betaal je hier zelf een abonnement.": "Je kan nu nog nie zelf van abonnement wisselen. Daer wordt an ’ewerkt: binnenkort kies en betael je ’ier zelf e abonnement.",
+  "Wil je nu al een ander abonnement? Vraag het aan de beheerder van Recepkes.": "Wil je nu al e ander abonnement? Vraeg ’t an de be’eerder van Recepkes.",
+  "Binnenkort te kiezen": "Binnenkort te kiezen",
 };

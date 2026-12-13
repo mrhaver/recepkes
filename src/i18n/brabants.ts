@@ -464,7 +464,6 @@ export const brabants: Record<string, string> = {
   "Loopt tot {datum}.": "Loopt tot {datum}.",
   "Abonnement beheren of opzeggen": "Abonnement beheren of opzeggen",
   "Je regelt dit veilig bij Stripe: wisselen, opzeggen, betaalmethode en facturen.": "Ge regelt dit veilig bij Stripe: wisselen, opzeggen, betaalmethode en facturen.",
-  "Online betalen komt binnenkort. Tot die tijd kan de beheerder je abonnement aanpassen.": "Online betalen komt binnenkort. Tot die tijd kan de beheerder oew abonnement aanpassen.",
   "Bedoel je {naam}?": "Bedoelde gij {naam}?",
   "Ja, {naam}": "Ja, {naam}",
   "Nee, \"{tekst}\"": "Nee, \"{tekst}\"",
@@ -578,4 +577,8 @@ export const brabants: Record<string, string> = {
   "Daarna wordt \"{huidig}\" verwijderd, want er blijft niemand over.": "Daarna wordt \"{huidig}\" verwijderd, want er blijft niemand over.",
   "Zodra je wordt toegelaten, wordt \"{huidig}\" verwijderd, met alle recepten, boodschappen en het weekmenu. Weet je het zeker?": "Zodra ge wordt toegelaten, wordt \"{huidig}\" verwijderd, mee alle recepkes, boodschappen en ’t weekmenu. Witte ’t zeker?",
   "Bij \"{doel}\" moet een beheerder je eerst toelaten. Tot die tijd blijf je in \"{huidig}\".": "Bij \"{doel}\" moet unne beheerder oe eerst toelaten. Tot die tijd blijfde in \"{huidig}\".",
+  "Wisselen kan nog niet": "Wisselen kan nog nie",
+  "Je kunt nu nog niet zelf van abonnement wisselen. Daar wordt aan gewerkt: binnenkort kies en betaal je hier zelf een abonnement.": "Ge kunt nu nog nie zelf van abonnement wisselen. Daar wordt aan gewerkt: binnenkort kiesde en betaalde hier zelf unne abonnement.",
+  "Wil je nu al een ander abonnement? Vraag het aan de beheerder van Recepkes.": "Wilde nu al unne ander abonnement? Vraag ’t aan de beheerder van Recepkes.",
+  "Binnenkort te kiezen": "Binnenkort te kiezen",
 };
