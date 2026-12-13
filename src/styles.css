@@ -22,7 +22,10 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
+/* Het document zelf scrolt niet, de body wel. Op de iPhone (app op het beginscherm) raakte na een update
+   (herladen) de vaste menubalk anders los van het scherm en scrolde hij mee met de pagina. */
+html { height: 100%; overflow: hidden; }
+body { margin: 0; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 h1 { font-size: 1.6rem; margin: 0.2em 0 0.4em; }
 h2 { font-size: 1.15rem; margin: 0 0 0.5em; }
 h3 { font-size: 1rem; margin: 0 0 0.4em; }
