@@ -416,7 +416,11 @@ input, textarea, select, .tag-input { transition: border-color 0.2s, box-shadow 
 @keyframes fade-in { from { opacity: 0; } }
 
 /* Laadscherm: rammelend deksel met dampwolkjes */
-.loading-screen { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 28vh; }
+/* Precies in het midden van het scherm (ook in beta, waar .page extra ruimte boven krijgt voor het label) */
+.page.loading-screen, .beta .page.loading-screen {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  min-height: 100dvh; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+}
 .loading-screen p { margin: 0; }
 .loading-logo { width: 112px; height: 112px; filter: drop-shadow(0 8px 16px rgba(47, 107, 79, 0.2)); }
 .loading-logo .lid { transform-box: fill-box; transform-origin: 50% 100%; animation: lid-rattle 1.2s ease-in-out infinite; }
@@ -573,7 +577,7 @@ select.inline-select { width: auto; }
 }
 /* Op mobiel: ronde pil rechtsboven, uitgelijnd met de pagina, scrolt mee weg */
 @media (max-width: 599px) {
-  .beta .page { padding-top: calc(env(safe-area-inset-top) + 34px); }
+  .beta .page:not(.center) { padding-top: calc(env(safe-area-inset-top) + 34px); }
   .beta-badge {
     position: absolute; top: calc(env(safe-area-inset-top) + 8px); right: 16px;
     padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 6px rgba(180, 86, 29, 0.3);
