@@ -838,3 +838,5 @@ svg.streepjescode.klein { max-height: 90px; }
 .scanner-onder { background: var(--bg); padding: 16px 16px calc(env(safe-area-inset-bottom) + 16px); display: flex; flex-direction: column; gap: 10px; }
 .scanner-onder p { margin: 0; }
 .scanner-onder label.button { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px; }
+/* Recept: scherm blijft aan (lib/schermAan.ts) */
+.scherm-aan { display: flex; align-items: center; gap: 6px; margin: -4px 0 8px; }

@@ -691,4 +691,5 @@ export const zeeuws: Record<string, string> = {
   "Nog geen cadeaukaarten": "Nog gin cadeaukaerten",
   "Bewaar cadeaukaarten met hun tegoed, pincode en vervaldatum, zodat je ze niet vergeet te gebruiken.": "Bewaer cadeaukaerten mee under tegoed, pincode en vervaldatum, zodat je ze nie vergeet te gebruken.",
   "Op of verlopen": "Op of verlopen",
+  "Je scherm blijft aan zolang je dit recept open hebt.": "Je scherm blieft an zolang je dit recept open ’ei.",
 };

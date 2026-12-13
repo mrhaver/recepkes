@@ -154,6 +154,17 @@ jobs:
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
 
+      - name: Migraties die alleen op beta staan erbij halen
+        # Staat er werk op de branch beta dat nog niet in main zit, dan heeft de beta-database die migraties al.
+        # Bij een uitrol vanaf main halen we die bestanden (alleen voor beta) erbij, anders weigert db push.
+        # Productie krijgt ze pas als het werk echt in main komt.
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git fetch --no-tags --depth=1 origin beta || { echo "Geen branch beta"; exit 0; }
+          for f in $(git ls-tree --name-only FETCH_HEAD supabase/migrations/); do
+            if [ ! -e "$f" ]; then git show "FETCH_HEAD:$f" > "$f"; echo "Van beta erbij: $f"; fi
+          done
+
       - name: Migraties uitvoeren
         env:
           REF: ${{ steps.project.outputs.ref }}

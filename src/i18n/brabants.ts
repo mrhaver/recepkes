@@ -674,4 +674,5 @@ export const brabants: Record<string, string> = {
   "Nog geen cadeaukaarten": "Nog gen cadeaukaarten",
   "Bewaar cadeaukaarten met hun tegoed, pincode en vervaldatum, zodat je ze niet vergeet te gebruiken.": "Bewaar cadeaukaarten mee hun tegoed, pincode en vervaldatum, zodat ge ze nie vergeet te gebruiken.",
   "Op of verlopen": "Op of verlopen",
+  "Je scherm blijft aan zolang je dit recept open hebt.": "Oew scherm blijft aan zolang ge dit recept open hebt.",
 };

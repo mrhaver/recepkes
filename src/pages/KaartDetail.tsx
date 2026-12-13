@@ -8,29 +8,8 @@ import {
   vandaagISO, verwijderKaart, zetSaldo,
 } from '../lib/kaarten';
 import { Streepjescode } from '../components/Streepjescode';
+import { useSchermAan } from '../lib/schermAan';
 import { t } from '../i18n';
-
-/** Scherm aan houden zolang de kaart in beeld is (aan de kassa gaat het scherm anders net uit). */
-function useSchermAan() {
-  useEffect(() => {
-    let lock: { release: () => Promise<void> } | null = null;
-    const vraag = async () => {
-      try {
-        lock = await (navigator as Navigator & { wakeLock?: { request: (s: 'screen') => Promise<{ release: () => Promise<void> }> } })
-          .wakeLock?.request('screen') ?? null;
-      } catch {
-        /* niet ondersteund of niet toegestaan */
-      }
-    };
-    vraag();
-    const zichtbaar = () => document.visibilityState === 'visible' && vraag();
-    document.addEventListener('visibilitychange', zichtbaar);
-    return () => {
-      document.removeEventListener('visibilitychange', zichtbaar);
-      lock?.release().catch(() => {});
-    };
-  }, []);
-}
 
 const datum = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 

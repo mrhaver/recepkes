@@ -2,7 +2,7 @@ import { RecipeDetailSkeleton } from '../components/Loading';
 import { shareText } from '../lib/share';
 import { useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { CalendarPlus, ChevronLeft, Link2Off, Pencil, Share2, ShoppingCart, Trash2 } from 'lucide-react';
+import { CalendarPlus, ChevronLeft, Link2Off, Pencil, Share2, ShoppingCart, Sun, Trash2 } from 'lucide-react';
 import Stepper from '../components/Stepper';
 import {
   addMeal,
@@ -18,6 +18,7 @@ import { toISODate } from '../lib/dates';
 import { formatAmount, scaleQuantity } from '../lib/quantity';
 import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
+import { useSchermAan } from '../lib/schermAan';
 import { creditText } from '../lib/credit';
 
 export default function RecipeDetail() {
@@ -28,6 +29,8 @@ export default function RecipeDetail() {
   const [servings, setServings] = useState<number | null>(null);
   const [planDay, setPlanDay] = useState(toISODate(new Date()));
   const [toast, setToast] = useState<string | null>(null);
+  // Tijdens het koken mag het scherm niet uitgaan (handen vol, telefoon op het aanrecht)
+  const schermAan = useSchermAan(Boolean(recipe));
 
   if (error) return <main className="page"><p className="error">{error}</p></main>;
   if (!recipe) return <RecipeDetailSkeleton />;
@@ -105,6 +108,9 @@ export default function RecipeDetail() {
 
       <section style={{ '--i': 1 } as CSSProperties} className="stagger card">
         <h2>{t('Bereiding')}</h2>
+        {schermAan && (
+          <p className="muted small scherm-aan"><Sun size={14} /> {t('Je scherm blijft aan zolang je dit recept open hebt.')}</p>
+        )}
         <ol className="steps">
           {recipe.steps.map((s, i) => (
             <li key={i}>{s}</li>
