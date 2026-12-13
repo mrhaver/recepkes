@@ -705,3 +705,24 @@ label.toegang-keuze input { margin-top: 2px; }
 .binnenkort { border: 2px dashed var(--green); background: var(--green-soft); }
 .binnenkort h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
 .binnenkort p { margin: 0; }
+/* Boodschappen: voortgang per recept (pages/Shopping.tsx) */
+.recept-voortgang { margin: 4px 0 6px; }
+.voortgang-strook {
+  display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.voortgang-strook::-webkit-scrollbar { display: none; }
+button.voortgang {
+  flex: 0 0 auto; width: 168px; scroll-snap-align: start;
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px; text-align: left;
+  padding: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  font-weight: 400; color: var(--text);
+}
+button.voortgang.actief { border-color: var(--green); box-shadow: 0 0 0 1px var(--green) inset; }
+.voortgang-titel { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.voortgang-balk { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.voortgang-balk > span { display: block; height: 100%; background: var(--green); border-radius: 3px; transition: width 0.4s ease; }
+.voortgang-tekst { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+button.voortgang.alles { background: var(--green-soft); }
+button.voortgang.alles .voortgang-tekst { color: var(--green); font-weight: 600; }
+.voortgang-filter { margin: 0 0 4px; }

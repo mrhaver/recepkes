@@ -1,6 +1,6 @@
 import { GroupedListSkeleton } from '../components/Loading';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { Check, Plus, Trash2 } from 'lucide-react';
 import { addShoppingItem, deleteShoppingItems, listIngredients, listShopping, setChecked } from '../lib/api';
 import { useHouseholdId } from '../lib/auth';
 import { formatAmount, parseQuantity } from '../lib/quantity';
@@ -58,13 +58,41 @@ export default function Shopping() {
     };
   }, [reload]);
 
+  // ---- Per recept: hoeveel ligt er al in het mandje? Tik op een recept om alleen die boodschappen te zien. ----
+  const [titels, setTitels] = useState<Record<string, string>>({});
+  const [filter, setFilter] = useState<string | null>(null);
+  const receptIds = useMemo(() => [...new Set((items ?? []).flatMap((i) => i.recipe_ids ?? []))], [items]);
+  useEffect(() => {
+    const nieuw = receptIds.filter((id) => !(id in titels));
+    if (!nieuw.length) return;
+    supabase.from('recipes').select('id,title').in('id', nieuw).then(({ data }) => {
+      if (!data) return;
+      // Recepten die er niet meer zijn krijgen een lege titel en worden niet getoond
+      setTitels((oud) => ({ ...oud, ...Object.fromEntries(nieuw.map((id) => [id, data.find((r) => r.id === id)?.title ?? ''])) }));
+    });
+  }, [receptIds, titels]);
+  const voortgang = useMemo(
+    () =>
+      receptIds
+        .filter((id) => titels[id])
+        .map((id) => {
+          const lijst = (items ?? []).filter((i) => i.recipe_ids?.includes(id));
+          return { id, titel: titels[id], totaal: lijst.length, klaar: lijst.filter((i) => i.checked).length };
+        }),
+    [receptIds, titels, items],
+  );
+  useEffect(() => {
+    if (filter && !receptIds.includes(filter)) setFilter(null);
+  }, [filter, receptIds]);
+  const zichtbaar = (i: ShoppingItem) => !filter || (i.recipe_ids ?? []).includes(filter);
+
   const groups = useMemo(() => {
-    const open = (items ?? []).filter((i) => !i.checked || phase[i.id]);
+    const open = (items ?? []).filter((i) => (!i.checked || phase[i.id]) && zichtbaar(i));
     const map = new Map<string, ShoppingItem[]>();
     for (const i of open) map.set(i.category, [...(map.get(i.category) ?? []), i]);
     return [...map.entries()].sort(([a], [b]) => categoryOrder(categories, a) - categoryOrder(categories, b));
-  }, [items, phase, categories]);
-  const done = (items ?? []).filter((i) => i.checked && !phase[i.id]);
+  }, [items, phase, categories, filter]);
+  const done = (items ?? []).filter((i) => i.checked && !phase[i.id] && zichtbaar(i));
 
   const reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -199,6 +227,38 @@ export default function Shopping() {
         </div>
       )}
       <ShoppingBulk householdId={householdId} onAdded={reload} />
+      {voortgang.length > 0 && (
+        <section className="recept-voortgang" aria-label={t('Recepten op de lijst')}>
+          <h3 className="cat">{t('Recepten op de lijst')}</h3>
+          <div className="voortgang-strook">
+            {voortgang.map((r) => {
+              const alles = r.klaar === r.totaal;
+              return (
+                <button
+                  key={r.id}
+                  className={`voortgang${filter === r.id ? ' actief' : ''}${alles ? ' alles' : ''}`}
+                  aria-pressed={filter === r.id}
+                  onClick={() => setFilter(filter === r.id ? null : r.id)}
+                >
+                  <span className="voortgang-titel">{r.titel}</span>
+                  <span className="voortgang-balk" aria-hidden="true">
+                    <span style={{ width: `${Math.round((r.klaar / r.totaal) * 100)}%` }} />
+                  </span>
+                  <span className="voortgang-tekst">
+                    {alles ? <><Check size={14} /> {t('Alles in het mandje')}</> : t('{klaar} van {totaal} in het mandje', { klaar: r.klaar, totaal: r.totaal })}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {filter && (
+            <p className="muted small voortgang-filter">
+              {t('Je ziet alleen de boodschappen voor "{titel}".', { titel: titels[filter] })}{' '}
+              <button className="link" onClick={() => setFilter(null)}>{t('Alles tonen')}</button>
+            </p>
+          )}
+        </section>
+      )}
       {error && <p className="error">{error}</p>}
       {items == null && !error && <GroupedListSkeleton />}
       {items?.length === 0 && <p className="muted">{t('De lijst is leeg. Voeg iets toe of zet een recept op de lijst.')}</p>}

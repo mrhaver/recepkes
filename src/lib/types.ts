@@ -67,6 +67,8 @@ export interface ShoppingItem {
   quantity: number | null;
   unit: string | null;
   checked: boolean;
+  /** Recepten waar dit item voor op de lijst kwam (leeg = los toegevoegd) */
+  recipe_ids?: string[];
 }
 
 export interface MealPlanEntry {

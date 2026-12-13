@@ -598,4 +598,9 @@ export const zeeuws: Record<string, string> = {
   "Je kunt nu nog niet zelf van abonnement wisselen. Daar wordt aan gewerkt: binnenkort kies en betaal je hier zelf een abonnement.": "Je kan nu nog nie zelf van abonnement wisselen. Daer wordt an ’ewerkt: binnenkort kies en betael je ’ier zelf e abonnement.",
   "Wil je nu al een ander abonnement? Vraag het aan de beheerder van Recepkes.": "Wil je nu al e ander abonnement? Vraeg ’t an de be’eerder van Recepkes.",
   "Binnenkort te kiezen": "Binnenkort te kiezen",
+  "Recepten op de lijst": "Recepten op ’t lijstje",
+  "Alles in het mandje": "Alles in ’t mandje",
+  "{klaar} van {totaal} in het mandje": "{klaar} van {totaal} in ’t mandje",
+  "Je ziet alleen de boodschappen voor \"{titel}\".": "Je zie alleen de commissies voe \"{titel}\".",
+  "Alles tonen": "Alles laeten zien",
 };

@@ -581,4 +581,9 @@ export const brabants: Record<string, string> = {
   "Je kunt nu nog niet zelf van abonnement wisselen. Daar wordt aan gewerkt: binnenkort kies en betaal je hier zelf een abonnement.": "Ge kunt nu nog nie zelf van abonnement wisselen. Daar wordt aan gewerkt: binnenkort kiesde en betaalde hier zelf unne abonnement.",
   "Wil je nu al een ander abonnement? Vraag het aan de beheerder van Recepkes.": "Wilde nu al unne ander abonnement? Vraag ’t aan de beheerder van Recepkes.",
   "Binnenkort te kiezen": "Binnenkort te kiezen",
+  "Recepten op de lijst": "Recepkes op ’t lijstje",
+  "Alles in het mandje": "Alles in ’t mandje",
+  "{klaar} van {totaal} in het mandje": "{klaar} van {totaal} in ’t mandje",
+  "Je ziet alleen de boodschappen voor \"{titel}\".": "Ge ziet alleen de boodschappen vur \"{titel}\".",
+  "Alles tonen": "Alles laten zien",
 };

@@ -175,7 +175,12 @@ export async function listShopping(): Promise<ShoppingItem[]> {
   return check(await supabase.from('shopping_items').select('*').order('created_at'));
 }
 
-export async function addShoppingItem(householdId: string, item: Omit<ShoppingItem, 'id' | 'checked'>, existing: ShoppingItem[]) {
+export async function addShoppingItem(
+  householdId: string,
+  item: Omit<ShoppingItem, 'id' | 'checked' | 'recipe_ids'>,
+  existing: ShoppingItem[],
+  recipeId?: string,
+) {
   // Samenvoegen met bestaand, nog niet afgevinkt item van hetzelfde ingrediënt en dezelfde eenheid
   const match = existing.find(
     (e) =>
@@ -185,13 +190,14 @@ export async function addShoppingItem(householdId: string, item: Omit<ShoppingIt
   );
   if (match && (match.quantity != null || item.quantity == null)) {
     const quantity = match.quantity != null && item.quantity != null ? match.quantity + item.quantity : match.quantity;
-    check(await supabase.from('shopping_items').update({ quantity }).eq('id', match.id));
+    const recipe_ids = recipeId && !(match.recipe_ids ?? []).includes(recipeId) ? [...(match.recipe_ids ?? []), recipeId] : null;
+    check(await supabase.from('shopping_items').update(recipe_ids ? { quantity, recipe_ids } : { quantity }).eq('id', match.id));
     match.quantity = quantity;
+    if (recipe_ids) match.recipe_ids = recipe_ids;
     return;
   }
-  const created: ShoppingItem = check(
-    await supabase.from('shopping_items').insert({ ...item, name: capitalize(item.name), household_id: householdId }).select().single(),
-  );
+  const row = { ...item, name: capitalize(item.name), household_id: householdId, ...(recipeId ? { recipe_ids: [recipeId] } : {}) };
+  const created: ShoppingItem = check(await supabase.from('shopping_items').insert(row).select().single());
   existing.push(created);
 }
 
@@ -209,6 +215,7 @@ export async function addRecipeToShopping(householdId: string, recipe: Recipe, s
         unit: ri.unit,
       },
       existing,
+      recipe.id,
     );
   }
 }
