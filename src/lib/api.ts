@@ -72,7 +72,7 @@ export async function findOrCreateIngredient(householdId: string, all: Ingredien
 
 // ---------- Recepten ----------
 // op_slot: berekend in de database (recipe_op_slot): meer recepten dan het abonnement toestaat en niet een van de oudste
-const RECIPE_SELECT = '*, op_slot:recipe_op_slot, recipe_ingredients(id,ingredient_id,quantity,unit,note,position, ingredient:ingredients(id,name,category,default_unit))';
+const RECIPE_SELECT = '*, op_slot:recipe_op_slot, cijfer:recipe_cijfer, recipe_ingredients(id,ingredient_id,quantity,unit,note,position, ingredient:ingredients(id,name,category,default_unit))';
 
 export async function listRecipes(): Promise<Recipe[]> {
   return check(await supabase.from('recipes').select(RECIPE_SELECT).order('title'));
@@ -211,6 +211,7 @@ export async function addShoppingItem(
 
 export async function addRecipeToShopping(householdId: string, recipe: Recipe, servings: number) {
   gebruik('Recept op boodschappenlijst');
+  statLog('recept_naar_boodschappen', recipe.id);
   const existing = await listShopping();
   for (const ri of recipe.recipe_ingredients ?? []) {
     if (!ri.ingredient) continue;
@@ -299,4 +300,42 @@ export async function getAiQuota(): Promise<AiQuota | null> {
   const { data, error } = await supabase.rpc('ai_quota');
   if (error) return null;
   return (data as AiQuota | null) ?? null;
+}
+
+// ---------- Beoordelingen (cijfer 1-10) ----------
+export interface Beoordeling {
+  mijn: number | null;
+  huishouden_gemiddelde: number | null;
+  huishouden_aantal: number;
+  iedereen_gemiddelde: number | null;
+  iedereen_aantal: number;
+}
+
+/** Ophalen (zonder cijfer) of je cijfer zetten; null = je cijfer weghalen. */
+export async function beoordeling(recipeId: string, cijfer?: number | null): Promise<Beoordeling> {
+  if (cijfer !== undefined) gebruik('Recept beoordeeld');
+  return check(await supabase.rpc('recipe_rating', { p_recipe: recipeId, p_score: cijfer ?? null, p_opslaan: cijfer !== undefined }));
+}
+
+export async function gedeeldeBeoordeling(token: string, cijfer?: number | null): Promise<Beoordeling> {
+  if (cijfer !== undefined) gebruik('Gedeeld recept beoordeeld');
+  return check(await supabase.rpc('shared_recipe_rating', { p_token: token, p_score: cijfer ?? null, p_opslaan: cijfer !== undefined }));
+}
+
+// ---------- Statistieken per huishouden (voor grafieken later) ----------
+export type StatSoort = 'kaart_getoond' | 'recept_bekeken' | 'recept_naar_boodschappen' | 'recept_gekookt';
+
+/** Iets vastleggen wat de database zelf niet ziet. Mislukt stil: statistieken mogen niets tegenhouden. */
+export function statLog(soort: StatSoort, ref: string) {
+  supabase.rpc('stat_log', { p_soort: soort, p_ref: ref }).then(() => {}, () => {});
+}
+
+export interface StatOverzicht {
+  tellingen: Record<string, number>;
+  top_gekocht: { naam: string; aantal: number }[];
+  top_kaarten: { naam: string; aantal: number }[];
+}
+
+export async function statOverzicht(dagen = 30): Promise<StatOverzicht | null> {
+  return check(await supabase.rpc('household_stats_overzicht', { p_dagen: dagen }));
 }

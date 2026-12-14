@@ -71,6 +71,13 @@ Antwoord de gebruiker in het **Nederlands**.
 - **Beheer** (`src/pages/Admin.tsx`, route `#/beheer/<deel>`): menu met losse onderdelen (gebruik, huishoudens, chat-meldingen,
   lessen, afdelingen en eenheden). Huishoudens via `admin_households_zoek` (zoeken, filter op abonnement, 25 per keer),
   onderdelen in `src/pages/beheer/`.
+- **Beoordelingen:** cijfer 1-10 per persoon in `recipe_ratings`, op het oorspronkelijke recept (`recipe_root` =
+  `origin_recipe_id` of het eigen id; `import_shared_recipe` zet de herkomst). RPC's `recipe_rating` (eigen huishouden) en
+  `shared_recipe_rating` (deellink) geven mijn cijfer + gemiddelde huishouden + iedereen; lijst via computed field `cijfer:recipe_cijfer`.
+  App: `src/components/Beoordeling.tsx`.
+- **Statistieken per huishouden:** tabel `household_stats` (leden lezen hun eigen huishouden). Triggers op boodschappen
+  (toegevoegd/gekocht), weekmenu en beoordelingen; vanuit de app `statLog()` → RPC `stat_log` (kaart getoond, recept bekeken,
+  recept naar boodschappen). Klein overzicht `household_stats_overzicht` (`src/components/InCijfers.tsx`). Ideeën: `wiki/Statistieken-ideeen.md`.
 - **Gebruiksstatistieken:** `src/lib/analytics.ts` (`paginaBezocht` in de Shell, `gebruik('…')` bij functies) stuurt
   pakketjes naar RPC `log_events` (tabel `analytics_events`, alleen ingelogd, geen inhoud, na 365 dagen weg via pg_cron).
   Beheer ziet de totalen via `admin_analytics` (unieke gebruikers per dag, pagina's, functies). Nieuwe functie? Zet er een `gebruik()` bij.

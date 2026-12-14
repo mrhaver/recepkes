@@ -1,22 +1,25 @@
 import { RecipeDetailSkeleton } from '../components/Loading';
 import { shareText } from '../lib/share';
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CalendarPlus, ChevronLeft, Link2Off, Lock, Pencil, Share2, ShoppingCart, Sun, Trash2 } from 'lucide-react';
 import Stepper from '../components/Stepper';
 import {
   addMeal,
   addRecipeToShopping,
+  beoordeling,
   deleteRecipe,
   disableSharing,
   enableSharing,
   getRecipe,
   shareUrl,
+  statLog,
 } from '../lib/api';
 import { useHouseholdId } from '../lib/auth';
 import { toISODate } from '../lib/dates';
 import { formatAmount, scaleQuantity } from '../lib/quantity';
 import { Stap } from '../components/Stap';
+import { Beoordeling } from '../components/Beoordeling';
 import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
 import { useSchermAan } from '../lib/schermAan';
@@ -32,6 +35,11 @@ export default function RecipeDetail() {
   const [toast, setToast] = useState<string | null>(null);
   // Tijdens het koken mag het scherm niet uitgaan (handen vol, telefoon op het aanrecht)
   const schermAan = useSchermAan(Boolean(recipe && !recipe.op_slot));
+  // Voor de statistieken: welke recepten worden het meest bekeken
+  const bekeken = recipe && !recipe.op_slot ? recipe.id : null;
+  useEffect(() => {
+    if (bekeken) statLog('recept_bekeken', bekeken);
+  }, [bekeken]);
 
   if (error) return <main className="page"><p className="error">{error}</p></main>;
   if (!recipe) return <RecipeDetailSkeleton />;
@@ -148,6 +156,8 @@ export default function RecipeDetail() {
           ))}
         </ol>
       </section>
+
+      <Beoordeling key={recipe.id} haal={() => beoordeling(recipe.id)} zet={(c) => beoordeling(recipe.id, c)} />
 
       <section style={{ '--i': 2 } as CSSProperties} className="stagger card stack">
         <h2>{t('Inplannen')}</h2>

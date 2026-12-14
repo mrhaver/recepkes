@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BookmarkPlus, Copy } from 'lucide-react';
 import Stepper from '../components/Stepper';
-import { getSharedRecipe, importSharedRecipe } from '../lib/api';
+import { gedeeldeBeoordeling, getSharedRecipe, importSharedRecipe } from '../lib/api';
+import { Beoordeling } from '../components/Beoordeling';
 import { useAuth } from '../lib/auth';
 import { formatAmount, scaleQuantity } from '../lib/quantity';
 import { Stap } from '../components/Stap';
@@ -71,6 +72,7 @@ export default function SharedRecipe() {
           {recipe.steps.map((s, i) => <li key={i}><Stap tekst={s} van={base} naar={people} /></li>)}
         </ol>
       </section>
+      {session && <Beoordeling haal={() => gedeeldeBeoordeling(token!)} zet={(c) => gedeeldeBeoordeling(token!, c)} />}
       {session && household ? (
         <button className="primary full" onClick={save}><BookmarkPlus size={18} /> {t('Bewaar in mijn recepten')}</button>
       ) : (

@@ -10,6 +10,7 @@ import { useAsync } from '../lib/useAsync';
 import { getAiQuota } from '../lib/api';
 import { inviteUrl } from '../lib/links';
 import { Leden } from '../components/Leden';
+import { InCijfers } from '../components/InCijfers';
 import { getLang, LANGUAGES, setLang, t, type Lang } from '../i18n';
 import { isStandalone, platform } from '../lib/install';
 import { InstallButton } from '../components/Install';
@@ -75,6 +76,7 @@ export default function Settings() {
         <Link className="button" to="/meedoen"><ArrowRightLeft size={18} /> {t('Overstappen naar een ander huishouden')}</Link>
         <LinkRijen links={[{ to: '/abonnement', icon: CreditCard, label: t('Abonnement'), extra: quota?.plan_name }]} />
       </Kaart>
+      <InCijfers />
       <Kaart id="taal" titel={<><Languages size={18} /> {t('Taal')}</>} extra={LANGUAGES.find((l) => l.id === getLang())?.label}>
         <label className="field">
           <select aria-label={t('Taal')} value={getLang()} onChange={(e) => setLang(e.target.value as Lang)}>

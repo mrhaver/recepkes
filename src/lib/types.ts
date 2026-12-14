@@ -58,6 +58,9 @@ export interface Recipe {
   share_token: string | null;
   /** Op slot: het abonnement heeft minder recepten dan er bewaard zijn (de oudste blijven open) */
   op_slot?: boolean;
+  /** Gemiddeld cijfer binnen je huishouden (1-10) */
+  cijfer?: number | null;
+  origin_recipe_id?: string | null;
   recipe_ingredients?: RecipeIngredient[];
 }
 

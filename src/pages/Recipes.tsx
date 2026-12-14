@@ -1,6 +1,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ChefHat, Lock, Plus, Search } from 'lucide-react';
+import { ChefHat, Lock, Plus, Search, Star } from 'lucide-react';
+import { toonCijfer } from '../components/Beoordeling';
 import { listRecipes } from '../lib/api';
 import { useAsync } from '../lib/useAsync';
 import type { Recipe } from '../lib/types';
@@ -82,6 +83,7 @@ export default function Recipes() {
                 <span className="muted small">
                   {t('{n} pers.', { n: r.servings })}{r.prep_minutes ? ` · ${t('{n} min', { n: r.prep_minutes })}` : ''}
                   {r.tags.length ? ` · ${r.tags.join(', ')}` : ''}
+                  {r.cijfer != null && <> · <span className="cijfer-label" aria-label={t('Cijfer {n}', { n: toonCijfer(r.cijfer) })}><Star size={12} fill="currentColor" /> {toonCijfer(r.cijfer)}</span></>}
                 </span>
               </div>
             </Link>

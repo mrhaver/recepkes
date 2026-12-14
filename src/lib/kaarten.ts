@@ -2,6 +2,7 @@
 import { supabase } from './supabase';
 import { t } from '../i18n';
 import { gebruik } from './analytics';
+import { statLog } from './api';
 
 export type KaartSoort = 'klantenkaart' | 'cadeaukaart';
 export type CodeSoort = 'auto' | 'ean13' | 'ean8' | 'upc' | 'code128' | 'code39' | 'itf' | 'qr' | 'tekst';
@@ -208,6 +209,7 @@ export async function lijstKaarten(): Promise<Kaart[]> {
 
 export async function haalKaart(id: string): Promise<Kaart | null> {
   gebruik('Kaart getoond');
+  statLog('kaart_getoond', id);
   return check(await supabase.from('cards').select(VELDEN).eq('id', id).maybeSingle());
 }
 
