@@ -948,3 +948,24 @@ select.moment-keuze { width: auto; flex: none; }
 .filter-paneel .labels-lijst { padding-bottom: 8px; }
 .filter-paneel .search-wrap .search { margin-bottom: 0; }
 .filter-paneel .knoppen { gap: 8px; position: sticky; bottom: calc(-1 * (env(safe-area-inset-bottom) + 18px)); background: var(--bg); padding: 8px 0 0; }
+
+/* Beheer: huishoudens als kaartjes */
+.hh-lijst { list-style: none; padding: 0; margin: 4px 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.hh-kaart { margin: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.hh-kop { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 0; min-height: 0; border: none; background: none; box-shadow: none; text-align: left; color: var(--text); font-weight: 400; }
+.hh-kop:active { transform: none; }
+.hh-naam { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.hh-naam strong { overflow: hidden; text-overflow: ellipsis; }
+.hh-pijl { transition: transform 0.2s var(--ease-out); flex: none; }
+.hh-kaart.open .hh-pijl { transform: rotate(180deg); }
+.plan-pil { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+.plan-pil.plan-hulpkok { background: var(--green-soft); border-color: var(--green-soft); color: var(--green-dark); }
+.plan-pil.plan-chef { background: var(--green); border-color: var(--green); color: #fff; }
+.hh-cijfers { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.hh-cijfers span { display: inline-flex; align-items: center; gap: 4px; }
+.hh-cijfers svg { color: var(--muted); }
+.hh-actief { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.hh-details { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.hh-details p { margin: 0; }
+.hh-details .row { gap: 8px; align-items: flex-end; }
+.hh-weg { flex: none; }

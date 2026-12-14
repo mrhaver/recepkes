@@ -1,13 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { Search, Trash2 } from 'lucide-react';
+import { BookOpen, ChevronDown, Clock, Search, Sparkles, Trash2, Users } from 'lucide-react';
 import { useAsync } from '../../lib/useAsync';
 import {
   deleteHousehold, listPlans, setPlan, zoekHuishoudens,
   type AdminHouseholdRij, type HuishoudenSortering, type Plan,
 } from '../../lib/admin';
-import { t } from '../../i18n';
+import { plural, t } from '../../i18n';
 
 const PER_KEER = 25;
+/** "vandaag", "gisteren", "3 dagen geleden", anders de datum */
+function geleden(iso: string): string {
+  const dagen = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+  if (dagen <= 0) return t('vandaag');
+  if (dagen === 1) return t('gisteren');
+  if (dagen < 30) return t('{n} dagen geleden', { n: dagen });
+  return datum(iso);
+}
 const datum = (iso: string) => new Date(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** Huishoudens zoeken, filteren op abonnement en in stukjes laden: blijft ook bij duizenden huishoudens werkbaar. */
@@ -23,6 +31,7 @@ export function Huishoudens() {
   const [laden, setLaden] = useState(true);
   const [fout, setFout] = useState<string | null>(null);
   const verzoek = useRef(0);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   // Zoeken pas na even niet typen
   useEffect(() => {
@@ -78,7 +87,10 @@ export function Huishoudens() {
 
   const alle = Object.values(perPlan).reduce((a, b) => a + b, 0);
 
+  const planNaam = (id: string) => plans?.find((p) => p.id === id)?.name ?? id;
+
   return (
+    <>
     <section className="card stack">
       <div className="zoekveld">
         <Search size={18} className="muted" />
@@ -102,35 +114,55 @@ export function Huishoudens() {
         </select>
       </div>
       {fout && <p className="error">{fout}</p>}
-      <ul className="plain admin-list">
-        {rijen.map((h) => (
-          <li key={h.id} className="row between">
-            <div className="grow">
-              <strong>{h.name}</strong>
-              <div className="muted small">
-                {t('{members} leden · {recipes} recepten · {ai} keer ingelezen door Chefke vandaag', { members: h.members, recipes: h.recipes, ai: h.ai_today })}
+    </section>
+      <ul className="plain hh-lijst">
+        {rijen.map((h) => {
+          const open = openId === h.id;
+          return (
+            <li key={h.id} className={`card hh-kaart${open ? ' open' : ''}`}>
+              <button className="hh-kop" onClick={() => setOpenId(open ? null : h.id)} aria-expanded={open}>
+                <span className="hh-naam">
+                  <strong>{h.name}</strong>
+                  <span className={`plan-pil plan-${h.plan}`}>{planNaam(h.plan)}</span>
+                </span>
+                <span className="hh-actief" title={t('Laatst actief')}>
+                  <Clock size={14} /> {h.laatst_actief ? geleden(h.laatst_actief) : t('nog niet')}
+                  <ChevronDown size={18} className="hh-pijl" />
+                </span>
+              </button>
+              <div className="hh-cijfers">
+                <span><Users size={15} /> {plural(h.members, '{n} lid', '{n} leden')}</span>
+                <span><BookOpen size={15} /> {plural(h.recipes, '{n} recept', '{n} recepten')}</span>
+                {h.ai_today > 0 && <span title={t('Vandaag ingelezen door Chefke')}><Sparkles size={15} /> {t('{n}× Chefke', { n: h.ai_today })}</span>}
               </div>
-              <div className="muted small">
-                {h.laatst_actief
-                  ? t('Sinds {sinds} · laatst actief {actief}', { sinds: datum(h.created_at), actief: datum(h.laatst_actief) })
-                  : t('Sinds {sinds}', { sinds: datum(h.created_at) })}
-              </div>
-            </div>
-            <select className="small" value={h.plan} onChange={(e) => wijzigPlan(h, e.target.value)} aria-label={t('Abonnement')}>
-              {plans?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-            <button className="icon danger" title={t('Huishouden verwijderen')} aria-label={t('Huishouden "{name}" verwijderen', { name: h.name })}
-              onClick={() => verwijder(h)}>
-              <Trash2 size={18} />
-            </button>
-          </li>
-        ))}
+              {open && (
+                <div className="hh-details">
+                  <p className="muted small">
+                    {t('Aangemaakt op {datum}', { datum: datum(h.created_at) })}
+                    {h.laatst_actief && <> · {t('laatst actief {actief}', { actief: datum(h.laatst_actief) })}</>}
+                  </p>
+                  <div className="row">
+                    <label className="grow hh-plan">
+                      {t('Abonnement')}
+                      <select value={h.plan} onChange={(e) => wijzigPlan(h, e.target.value)}>
+                        {plans?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                      </select>
+                    </label>
+                    <button className="danger hh-weg" onClick={() => verwijder(h)}>
+                      <Trash2 size={18} /> {t('Verwijderen')}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
       {laden && <p className="muted">{t('Laden…')}</p>}
       {!laden && !rijen.length && !fout && <p className="muted">{t('Geen huishoudens gevonden.')}</p>}
       {!laden && rijen.length < totaal && (
         <button onClick={() => laad(rijen.length)}>{t('Meer laden ({n} van {totaal})', { n: rijen.length, totaal })}</button>
       )}
-    </section>
+    </>
   );
 }
