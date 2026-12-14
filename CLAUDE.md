@@ -30,7 +30,7 @@ Antwoord de gebruiker in het **Nederlands**.
   door `supabase/plaatjes-sleutels.sh` in Supabase gezet (beta en productie). Bij een link-import (`recipe-from-url`) neemt
   hij de foto van de site (schema.org/Open Graph), anders Pexels (Hulpkok en Chef-kok). Instagram-fotolinks verlopen: die niet.
   Opgeheven functies haalt `supabase/functies-opruimen.sh` bij de uitrol weg uit Supabase.
-- Abonnementen (tabel `plans`): `afwasser` (gratis: tot 10 recepten, 1 AI-import per dag, geen meldingen/kaarten/Siri),
+- Abonnementen (tabel `plans`): `afwasser` (gratis: tot 10 recepten, 1 AI-import per dag, 20 chatberichten per dag, geen meldingen/kaarten/Siri),
   `hulpkok` (€1,50 p/m: tot 100 recepten, 3 AI-imports per dag, meldingen, tot 10 kaarten, Siri), `chef` (Chef-kok, €3 p/m:
   alles onbeperkt, 10 AI-imports per dag). AI-imports = foto + link samen (`plans.daily_ai_imports`); meldingen
   (`plans.meldingen`, in `push_targets`) en kaarten (`plans.max_cards`, trigger `cards_limit`) per abonnement.
