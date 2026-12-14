@@ -81,5 +81,7 @@ export interface MealPlanEntry {
   day: string; // YYYY-MM-DD
   recipe_id: string;
   servings: number;
+  /** ontbijt, tussendoor, lunch, diner, snack of toetje */
+  moment?: string;
   recipe?: Pick<Recipe, 'id' | 'title'>;
 }

@@ -20,6 +20,7 @@ import { toISODate } from '../lib/dates';
 import { formatAmount, scaleQuantity } from '../lib/quantity';
 import { Stap } from '../components/Stap';
 import { Beoordeling } from '../components/Beoordeling';
+import { MOMENTEN, STANDAARD_MOMENT, momentLabel, type Moment } from '../lib/momenten';
 import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
 import { useSchermAan } from '../lib/schermAan';
@@ -32,6 +33,7 @@ export default function RecipeDetail() {
   const { data: recipe, error, setData } = useAsync(() => getRecipe(id!), [id]);
   const [servings, setServings] = useState<number | null>(null);
   const [planDay, setPlanDay] = useState(toISODate(new Date()));
+  const [planMoment, setPlanMoment] = useState<Moment>(STANDAARD_MOMENT);
   const [toast, setToast] = useState<string | null>(null);
   // Tijdens het koken mag het scherm niet uitgaan (handen vol, telefoon op het aanrecht)
   const schermAan = useSchermAan(Boolean(recipe && !recipe.op_slot));
@@ -163,9 +165,15 @@ export default function RecipeDetail() {
         <h2>{t('Inplannen')}</h2>
         <div className="row plan-row">
           <input type="date" className="grow" value={planDay} onChange={(e) => setPlanDay(e.target.value)} aria-label={t('Datum')} />
+          <select className="moment-keuze" value={planMoment} onChange={(e) => setPlanMoment(e.target.value as Moment)} aria-label={t('Moment van de dag')}>
+            {MOMENTEN.map((m) => <option key={m} value={m}>{momentLabel(m)}</option>)}
+          </select>
+        </div>
+        <div className="row plan-row">
           <button
+            className="grow"
             onClick={async () => {
-              await addMeal(householdId, planDay, recipe.id, people);
+              await addMeal(householdId, planDay, recipe.id, people, planMoment);
               flash(t('Toegevoegd aan weekmenu'));
             }}
           >

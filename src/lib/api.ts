@@ -245,9 +245,9 @@ export async function listMealPlan(from: string, to: string): Promise<MealPlanEn
   );
 }
 
-export async function addMeal(householdId: string, day: string, recipeId: string, servings: number) {
-  gebruik('Maaltijd ingepland');
-  check(await supabase.from('meal_plan').insert({ household_id: householdId, day, recipe_id: recipeId, servings }));
+export async function addMeal(householdId: string, day: string, recipeId: string, servings: number, moment = 'diner') {
+  gebruik(`Maaltijd ingepland (${moment})`);
+  check(await supabase.from('meal_plan').insert({ household_id: householdId, day, recipe_id: recipeId, servings, moment }));
 }
 
 export async function removeMeal(id: string) {

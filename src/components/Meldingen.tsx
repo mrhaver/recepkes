@@ -17,7 +17,7 @@ const LABELS: Record<Soort, () => string> = {
   afgevinkt: () => t('Boodschappen afgevinkt'),
   weekmenu: () => t('Iets op het weekmenu gezet'),
   huisgenoot: () => t('Er komt iemand bij het huishouden'),
-  vandaag: () => t('Wat er vandaag op het menu staat (rond 15:00)'),
+  vandaag: () => t('Wat jullie vanavond eten: het diner uit het weekmenu (rond 15:00)'),
   herinnering: () => t('Een seintje als je een tijdje niet in de app bent geweest'),
   aanvraag: () => t('Iemand vraagt om mee te doen (als je beheerder bent)'),
 };

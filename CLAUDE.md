@@ -71,6 +71,8 @@ Antwoord de gebruiker in het **Nederlands**.
 - **Beheer** (`src/pages/Admin.tsx`, route `#/beheer/<deel>`): menu met losse onderdelen (gebruik, huishoudens, chat-meldingen,
   lessen, afdelingen en eenheden). Huishoudens via `admin_households_zoek` (zoeken, filter op abonnement, 25 per keer),
   onderdelen in `src/pages/beheer/`.
+- **Weekmenu-momenten:** `meal_plan.moment` (ontbijt, tussendoor, lunch, diner, snack, toetje; standaard diner), labels in
+  `src/lib/momenten.ts`. De dagelijkse melding "vandaag" (`push_today`) kijkt alleen naar het diner van vanavond.
 - **Beoordelingen:** cijfer 1-10 per persoon in `recipe_ratings`, op het oorspronkelijke recept (`recipe_root` =
   `origin_recipe_id` of het eigen id; `import_shared_recipe` zet de herkomst). RPC's `recipe_rating` (eigen huishouden) en
   `shared_recipe_rating` (deellink) geven mijn cijfer + gemiddelde huishouden + iedereen; lijst via computed field `cijfer:recipe_cijfer`.

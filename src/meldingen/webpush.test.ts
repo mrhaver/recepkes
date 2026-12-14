@@ -96,7 +96,9 @@ describe('meldingteksten', () => {
     });
     expect(maakMelding('aanvraag', 'brabants', { huishouden: 'Vijverweg', items: [{ text: 'Kees' }, { text: 'Eva' }] }).body)
       .toBe('2 mensen vragen of ze mee mogen doen in Vijverweg: Kees en Eva. Laat ze toe onder Meer.');
-    expect(maakMelding('vandaag', 'brabants', { titels: ['Stamppot'] }).body).toBe('Stamppot. Smakelijk eten!');
+    expect(maakMelding('vandaag', 'brabants', { titels: ['Stamppot'] }).body).toBe('Vanavond eten we Stamppot. Smakelijk eten!');
+    expect(maakMelding('weekmenu', 'nl', { naam: 'Anne', items: [{ text: 'Yoghurt', extra: { day: '2026-12-13', moment: 'ontbijt' } }], vandaag: '2026-12-12' }).body)
+      .toBe('Anne zette “Yoghurt” op het weekmenu (morgen, ontbijt).');
     expect(maakMelding('herinnering', 'brabants', { suggestie: 'Lasagne' }).body).toContain('Misschien “Lasagne”?');
     expect(maakMelding('herinnering', 'nl', {}).url).toBe('#/chef');
   });

@@ -921,3 +921,10 @@ select.sorteer { width: auto; }
 .gemiddeld-getal { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
 .recipe-card .cijfer-label { display: inline-flex; align-items: center; gap: 2px; color: var(--green-dark); font-weight: 600; }
 .statistiek-regels { margin: 0; padding-left: 18px; }
+
+/* Weekmenu: momenten van de dag */
+.moment-label { flex: none; min-width: 84px; text-align: center; box-sizing: border-box; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark); margin-right: 8px; }
+.moment-label.moment-diner { background: var(--green); color: #fff; }
+.toevoegen-moment { gap: 6px; margin-top: 6px; }
+.day .toevoegen-moment select { margin-top: 0; }
+select.moment-keuze { width: auto; flex: none; }

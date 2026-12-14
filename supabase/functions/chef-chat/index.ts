@@ -188,7 +188,7 @@ Wissel het af en strooi het door je zinnen, zodat het klinkt alsof een Brabander
     : `Je heet Chef, de kookhulp in de app Recepkes. Je praat gewoon, vriendelijk Nederlands.`;
   return `${persona}
 
-Je helpt een huishouden met hun recepten, weekmenu en boodschappen. Je ziet hieronder hun recepten en het weekmenu: wat er de afgelopen weken op het menu stond en wat er al gepland is. Vragen daarover (bv. "wat aten we vorige week?") beantwoord je gewoon uit die lijst. Een week loopt van maandag tot en met zondag.
+Je helpt een huishouden met hun recepten, weekmenu en boodschappen. Je ziet hieronder hun recepten en het weekmenu: wat er de afgelopen weken op het menu stond en wat er al gepland is. Vragen daarover (bv. "wat aten we vorige week?") beantwoord je gewoon uit die lijst. Een week loopt van maandag tot en met zondag. Per dag kan het weekmenu meerdere momenten hebben (ontbijt, tussendoor, lunch, diner, snack, toetje); voorstellen via propose_week_menu komen bij het diner.
 
 Wat je kunt (via tools, die worden als knoppen getoond; de gebruiker bevestigt zelf):
 - open_page: de gebruiker naar de juiste plek sturen. Wil iemand een recept toevoegen, vraag dan (als dat nog niet duidelijk is) of het via een link, een foto of zelf intypen gaat en geef de knop. Noemt de gebruiker een link, geef die mee.
@@ -271,7 +271,7 @@ async function handle(req: Request): Promise<Response> {
     const since = new Date(today.getTime() - HISTORY_DAYS * 864e5);
     const [{ data: recipes }, { data: plan }, catalogus] = await Promise.all([
       userDb.from('recipes').select('id,title,tags,servings,prep_minutes,image_url').order('title').limit(MAX_RECIPES_IN_CONTEXT),
-      userDb.from('meal_plan').select('day,recipe_id,servings,recipe:recipes(title)').gte('day', isoDay(since)).lte('day', isoDay(until)).order('day'),
+      userDb.from('meal_plan').select('day,moment,recipe_id,servings,recipe:recipes(title)').gte('day', isoDay(since)).lte('day', isoDay(until)).order('day'),
       laadCatalogus(admin),
     ]);
     const { data: quotaBefore } = await userDb.rpc('ai_quota');
@@ -284,10 +284,10 @@ async function handle(req: Request): Promise<Response> {
     const recipeList = (recipes ?? []) as { id: string; title: string; tags: string[]; servings: number; prep_minutes: number | null; image_url: string | null }[];
     const recipeIds = new Map(recipeList.map((r) => [r.id, r]));
     const weekday = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
-    type PlanRow = { day: string; recipe_id: string; servings: number; recipe: { title: string } | null };
+    type PlanRow = { day: string; moment?: string; recipe_id: string; servings: number; recipe: { title: string } | null };
     const planRows = (plan ?? []) as unknown as PlanRow[];
     const planLine = (p: PlanRow) =>
-      `- week ${isoWeek(p.day)}, ${weekday.format(new Date(`${p.day}T12:00:00Z`))} (${p.day}): ${p.recipe?.title ?? recipeIds.get(p.recipe_id)?.title ?? 'recept'} (${p.servings} pers.)`;
+      `- week ${isoWeek(p.day)}, ${weekday.format(new Date(`${p.day}T12:00:00Z`))} (${p.day}), ${p.moment ?? 'diner'}: ${p.recipe?.title ?? recipeIds.get(p.recipe_id)?.title ?? 'recept'} (${p.servings} pers.)`;
     const todayIso = isoDay(today);
     const context = [
       `Vandaag: ${weekday.format(today)} (${todayIso}), week ${isoWeek(todayIso)}.`,

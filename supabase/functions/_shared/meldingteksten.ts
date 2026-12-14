@@ -8,7 +8,7 @@ export type Soort = (typeof SOORTEN)[number] | 'test';
 export interface Item {
   ref?: string | null;
   text?: string | null;
-  extra?: { day?: string } | null;
+  extra?: { day?: string; moment?: string } | null;
 }
 
 export interface Melding {
@@ -74,8 +74,20 @@ const T = {
     nl: '{n} mensen vragen of ze mee mogen doen in {huishouden}: {lijst}. Laat ze toe onder Meer.',
   },
 
-  vandaagTitel: { brabants: 'Vandaag op ’t menu', zeeuws: 'Vandaeg op ’t menu', nl: 'Vandaag op het menu' },
-  vandaag: { brabants: '{lijst}. Smakelijk eten!', zeeuws: '{lijst}. Smakelijk!', nl: '{lijst}. Eet smakelijk!' },
+  // Alleen het diner van vanavond
+  vandaagTitel: { brabants: 'Vanavond aan tafel', zeeuws: 'Vanavond an taofel', nl: 'Vanavond aan tafel' },
+  vandaag: {
+    brabants: 'Vanavond eten we {lijst}. Smakelijk eten!',
+    zeeuws: 'Vanavond eten we {lijst}. Smakelijk!',
+    nl: 'Vanavond eten we {lijst}. Eet smakelijk!',
+  },
+
+  ontbijt: { brabants: 'ontbijt', zeeuws: 'ontbiet', nl: 'ontbijt' },
+  tussendoor: { brabants: 'tussendoor', zeeuws: 'tussendoor', nl: 'tussendoor' },
+  lunch: { brabants: 'lunch', zeeuws: 'lunch', nl: 'lunch' },
+  diner: { brabants: 'avondeten', zeeuws: 'avondeten', nl: 'diner' },
+  snack: { brabants: 'snack', zeeuws: 'snack', nl: 'snack' },
+  toetje: { brabants: 'toetje', zeeuws: 'toetje', nl: 'toetje' },
 
   herinneringTitel: { brabants: 'Wa eten we?', zeeuws: 'Wa eten we?', nl: 'Wat eten we?' },
   herinneringIdee: {
@@ -115,6 +127,13 @@ export function opsomming(namen: string[], lang: Lang, max = 3): string {
     return uniek.length <= 1 ? (uniek[0] ?? '') : `${uniek.slice(0, -1).join(', ')} en ${uniek[uniek.length - 1]}`;
   }
   return `${uniek.slice(0, max).join(', ')} en ${vul(T.meer, lang, { n: uniek.length - max })}`;
+}
+
+const MOMENTEN = ['ontbijt', 'tussendoor', 'lunch', 'diner', 'snack', 'toetje'] as const;
+/** Moment van de dag voor in een melding; het diner noemen we niet apart (dat is de standaard). */
+export function momentNaam(moment: string | undefined, lang: Lang): string {
+  if (!moment || moment === 'diner' || !(MOMENTEN as readonly string[]).includes(moment)) return '';
+  return vul(T[moment as (typeof MOMENTEN)[number]], lang);
 }
 
 /** Dagnaam voor het weekmenu; "vandaag" en "morgen" als dat zo is. vandaag = 'JJJJ-MM-DD' (Nederlandse tijd). */
@@ -166,7 +185,7 @@ export function maakMelding(
       return {
         title: vul(T.weekmenuTitel, lang),
         body: een
-          ? vul(T.weekmenu1, lang, { naam, titel: teksten[0] ?? '', dag: dag && data.vandaag ? dagNaam(dag, lang, data.vandaag) : '' }).replace(' ()', '')
+          ? vul(T.weekmenu1, lang, { naam, titel: teksten[0] ?? '', dag: [dag && data.vandaag ? dagNaam(dag, lang, data.vandaag) : '', momentNaam(items[0]?.extra?.moment, lang)].filter(Boolean).join(', ') }).replace(' ()', '')
           : vul(T.weekmenuN, lang, { naam, n: items.length, lijst: opsomming(teksten, lang) }),
         url: '#/weekmenu',
         tag: 'weekmenu',

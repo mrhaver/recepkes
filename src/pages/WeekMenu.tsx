@@ -7,6 +7,7 @@ import { addDays, dayLabel, startOfWeek, toISODate } from '../lib/dates';
 import { supabase } from '../lib/supabase';
 import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
+import { MOMENTEN, STANDAARD_MOMENT, momentLabel, momentVolgorde, type Moment } from '../lib/momenten';
 
 export default function WeekMenu() {
   const householdId = useHouseholdId();
@@ -20,6 +21,8 @@ export default function WeekMenu() {
   const [toast, setToast] = useState<string | null>(null);
   const [dir, setDir] = useState<'next' | 'prev' | null>(null);
   const today = toISODate(new Date());
+  // Per dag het gekozen moment voor het volgende recept (standaard diner)
+  const [keuze, setKeuze] = useState<Record<string, Moment>>({});
 
   useEffect(() => {
     const ch = supabase
@@ -55,12 +58,15 @@ export default function WeekMenu() {
       <div key={from} className={dir ? `week-${dir}` : ''}>
       {days.map((d, idx) => {
         const iso = toISODate(d);
-        const dayMeals = (meals ?? []).filter((m) => m.day === iso);
+        const dayMeals = (meals ?? []).filter((m) => m.day === iso)
+          .sort((a, b) => momentVolgorde(a.moment) - momentVolgorde(b.moment));
+        const kies = keuze[iso] ?? STANDAARD_MOMENT;
         return (
           <section key={iso} style={{ '--i': idx } as CSSProperties} className={`card day ${dir ? '' : 'stagger'} ${iso === today ? 'today' : ''}`}>
             <h3>{dayLabel(d)}</h3>
             {dayMeals.map((m) => (
               <div key={m.id} className="row between meal">
+                <span className={`moment-label moment-${m.moment ?? STANDAARD_MOMENT}`}>{momentLabel(m.moment)}</span>
                 <Link to={`/recepten/${m.recipe_id}`}>
                   {m.recipe?.title} <span className="muted small">({t('{n} pers.', { n: m.servings })})</span>
                 </Link>
@@ -76,22 +82,34 @@ export default function WeekMenu() {
                 </button>
               </div>
             ))}
-            <select
-              value=""
-              onChange={async (e) => {
-                const r = recipes?.find((x) => x.id === e.target.value);
-                if (!r) return;
-                await addMeal(householdId, iso, r.id, r.servings);
-                reload();
-              }}
-            >
-              <option value="">{t('+ Recept kiezen…')}</option>
-              {recipes?.filter((r) => !r.op_slot).map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.title}
-                </option>
-              ))}
-            </select>
+            <div className="row toevoegen-moment">
+              <select
+                className="moment-keuze"
+                value={kies}
+                onChange={(e) => setKeuze({ ...keuze, [iso]: e.target.value as Moment })}
+                aria-label={t('Moment van de dag')}
+              >
+                {MOMENTEN.map((m) => <option key={m} value={m}>{momentLabel(m)}</option>)}
+              </select>
+              <select
+                className="grow"
+                value=""
+                onChange={async (e) => {
+                  const r = recipes?.find((x) => x.id === e.target.value);
+                  if (!r) return;
+                  await addMeal(householdId, iso, r.id, r.servings, kies);
+                  reload();
+                }}
+                aria-label={t('Recept kiezen voor {moment}', { moment: momentLabel(kies).toLowerCase() })}
+              >
+                <option value="">{t('+ Recept kiezen…')}</option>
+                {recipes?.filter((r) => !r.op_slot).map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.title}
+                  </option>
+                ))}
+              </select>
+            </div>
           </section>
         );
       })}
