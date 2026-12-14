@@ -7,6 +7,7 @@ import { getAiQuota, type AiQuota } from '../lib/api';
 import { listPlans, type Plan } from '../lib/betalen';
 import { GOED_DOEL_PROCENT, kenmerken, prijsTekst } from '../lib/abonnementen';
 import { t } from '../i18n';
+import { gebruik } from '../lib/analytics';
 
 /** Window-event om de rondleiding opnieuw te starten (bv. vanuit Meer). */
 export const RONDLEIDING_STARTEN = 'recepkes-rondleiding';
@@ -134,6 +135,7 @@ export function Rondleiding() {
   if (!userId || !open) return null;
 
   const sluit = () => {
+    gebruik(stap === null ? 'Rondleiding overgeslagen' : 'Rondleiding gesloten');
     markeerGezien(userId);
     setVraag(false);
     setStap(null);
@@ -146,7 +148,7 @@ export function Rondleiding() {
           <Sparkles size={36} className="rl-icoon" />
           <h2 id="rl-vraag">{t('Welkom bij Recepkes!')}</h2>
           <p>{t('Zal ik je in een paar stappen laten zien wat je allemaal kunt?')}</p>
-          <button className="primary" onClick={() => { setVraag(false); setStap(0); }}>{t('Rondleiding starten')}</button>
+          <button className="primary" onClick={() => { gebruik('Rondleiding gestart'); setVraag(false); setStap(0); }}>{t('Rondleiding starten')}</button>
           <button className="link" onClick={sluit}>{t('Nee, bedankt')}</button>
           <p className="muted small">{t('Je vindt de rondleiding later ook onder Meer.')}</p>
         </div>

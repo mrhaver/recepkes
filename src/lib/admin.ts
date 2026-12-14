@@ -137,3 +137,37 @@ export async function deleteLesson(id: number) {
   const { error } = await supabase.from('chef_lessons').delete().eq('id', id);
   if (error) throw new Error(error.message);
 }
+
+// ---------- Huishoudens (zoeken, in stukken) ----------
+export interface AdminHouseholdRij extends AdminHousehold {
+  laatst_actief: string | null;
+}
+export type HuishoudenSortering = 'nieuw' | 'naam' | 'actief' | 'recepten';
+export interface HuishoudensPagina {
+  totaal: number;
+  per_plan: Record<string, number>;
+  rijen: AdminHouseholdRij[];
+}
+
+export async function zoekHuishoudens(zoek: string, plan: string | null, sortering: HuishoudenSortering, limit: number, offset: number): Promise<HuishoudensPagina> {
+  return await rpc('admin_households_zoek', { p_zoek: zoek, p_plan: plan, p_sortering: sortering, p_limit: limit, p_offset: offset });
+}
+
+// ---------- Gebruik (analytics) ----------
+export interface Telling {
+  naam: string;
+  aantal: number;
+  gebruikers: number;
+}
+export interface Gebruik {
+  dagen: number;
+  gebruikers: number;
+  vandaag: number;
+  per_dag: { dag: string; gebruikers: number; paginas: number }[];
+  paginas: Telling[];
+  functies: Telling[];
+}
+
+export async function haalGebruik(dagen: number): Promise<Gebruik> {
+  return await rpc('admin_analytics', { p_dagen: dagen });
+}

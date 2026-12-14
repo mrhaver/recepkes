@@ -4,6 +4,7 @@ import { supabase } from './supabase';
 import type { AiQuota } from './api';
 import { toJpegBase64 } from '../import/aiPhoto';
 import { getLang, t } from '../i18n';
+import { gebruik } from './analytics';
 
 export interface AiShoppingItem {
   name: string;
@@ -14,6 +15,7 @@ export interface AiShoppingItem {
 }
 
 export async function readShopping(text: string, files: File[]): Promise<{ items: AiShoppingItem[]; quota: AiQuota | null }> {
+  gebruik(files.length ? 'Boodschappen uit foto' : 'Boodschappen uit tekst');
   const images = await Promise.all(files.slice(0, 2).map(async (f) => ({ media_type: 'image/jpeg', data: await toJpegBase64(f) })));
   const { data, error } = await supabase.functions.invoke('shopping-from-input', { body: { text, images, lang: getLang() } });
   if (error) {

@@ -4,6 +4,7 @@ import { FunctionsHttpError } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import type { AiQuota } from './api';
 import { getLang, t } from '../i18n';
+import { gebruik } from './analytics';
 
 export type ChatPage = 'recept_link' | 'recept_foto' | 'recept_zelf' | 'recepten' | 'recept' | 'weekmenu' | 'boodschappen' | 'ingredienten';
 
@@ -78,6 +79,7 @@ const forServer = (history: ChatMessage[]) =>
   history.filter((m) => !m.error).map((m) => ({ role: m.role, text: m.text || (m.actions?.length ? '(voorstel getoond)' : '') }));
 
 export async function sendChat(history: ChatMessage[]): Promise<{ reply: string; actions: ChatAction[]; quota: AiQuota | null; reported: boolean }> {
+  gebruik('Chatbericht aan Chefke');
   const messages = forServer(history);
   const { data, error } = await supabase.functions.invoke('chef-chat', { body: { messages, lang: getLang() } });
   if (error) {

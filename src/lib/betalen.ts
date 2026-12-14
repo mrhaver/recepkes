@@ -3,6 +3,7 @@ import { FunctionsHttpError } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import { appRoot } from './links';
 import { getLang, t } from '../i18n';
+import { gebruik } from './analytics';
 
 export interface Plan {
   id: string;
@@ -55,6 +56,6 @@ async function go(body: Record<string, unknown>) {
 }
 
 /** Naar Stripe Checkout voor een maandabonnement. */
-export const startCheckout = (plan: string) => go({ action: 'checkout', plan });
+export const startCheckout = (plan: string) => { gebruik(`Abonnement afsluiten: ${plan}`); return go({ action: 'checkout', plan }); };
 /** Naar Stripe's klantportaal: wisselen, opzeggen, betaalmethode, facturen. */
 export const openPortal = () => go({ action: 'portal' });

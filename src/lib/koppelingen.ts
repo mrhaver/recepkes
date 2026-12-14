@@ -2,6 +2,7 @@
 import { supabase } from './supabase';
 import { getLang } from '../i18n';
 import { dbMelding } from './api';
+import { gebruik } from './analytics';
 
 export interface LinkToken {
   id: string;
@@ -26,6 +27,7 @@ export async function listLinkTokens(): Promise<LinkToken[]> {
 
 /** Maakt een nieuwe koppelcode. De code zelf krijg je maar één keer te zien. */
 export async function createLinkToken(name: string): Promise<string> {
+  gebruik('Koppelcode gemaakt');
   const { data, error } = await supabase.rpc('create_link_token', { p_name: name, p_lang: getLang() });
   if (error) throw new Error(dbMelding(error.message));
   return data as string;

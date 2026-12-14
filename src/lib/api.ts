@@ -6,6 +6,7 @@ import type { RecipeDraft } from '../import';
 import { scaleQuantity } from './quantity';
 import { t } from '../i18n';
 import { catalog } from './catalog';
+import { gebruik } from './analytics';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function check(res: { data: any; error: { message: string } | null }): any {
@@ -95,6 +96,7 @@ export async function saveRecipe(
   draft: RecipeDraft,
   allIngredients: Ingredient[],
 ): Promise<string> {
+  gebruik(id ? 'Recept aangepast' : 'Recept toegevoegd');
   const row = {
     household_id: householdId,
     title: draft.title.trim(),
@@ -127,6 +129,7 @@ export async function saveRecipe(
 }
 
 export async function deleteRecipe(id: string) {
+  gebruik('Recept verwijderd');
   check(await supabase.from('recipes').delete().eq('id', id));
 }
 
@@ -153,6 +156,7 @@ export function recipeToDraft(r: Recipe): RecipeDraft {
 
 // ---------- Delen ----------
 export async function enableSharing(id: string): Promise<string> {
+  gebruik('Recept gedeeld via link');
   const token = crypto.randomUUID().replace(/-/g, '').slice(0, 16);
   check(await supabase.from('recipes').update({ share_token: token }).eq('id', id));
   return token;
@@ -169,6 +173,7 @@ export async function getSharedRecipe(token: string): Promise<(RecipeDraft & { i
 }
 
 export async function importSharedRecipe(token: string): Promise<string> {
+  gebruik('Gedeeld recept bewaard');
   return check(await supabase.rpc('import_shared_recipe', { p_token: token }));
 }
 
@@ -183,6 +188,7 @@ export async function addShoppingItem(
   existing: ShoppingItem[],
   recipeId?: string,
 ) {
+  gebruik('Boodschap toegevoegd');
   // Samenvoegen met bestaand, nog niet afgevinkt item van hetzelfde ingrediënt en dezelfde eenheid
   const match = existing.find(
     (e) =>
@@ -204,6 +210,7 @@ export async function addShoppingItem(
 }
 
 export async function addRecipeToShopping(householdId: string, recipe: Recipe, servings: number) {
+  gebruik('Recept op boodschappenlijst');
   const existing = await listShopping();
   for (const ri of recipe.recipe_ingredients ?? []) {
     if (!ri.ingredient) continue;
@@ -238,6 +245,7 @@ export async function listMealPlan(from: string, to: string): Promise<MealPlanEn
 }
 
 export async function addMeal(householdId: string, day: string, recipeId: string, servings: number) {
+  gebruik('Maaltijd ingepland');
   check(await supabase.from('meal_plan').insert({ household_id: householdId, day, recipe_id: recipeId, servings }));
 }
 

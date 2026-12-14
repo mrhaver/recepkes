@@ -68,6 +68,12 @@ Antwoord de gebruiker in het **Nederlands**.
 - **Berichten bij openen:** `household_notices` (eruit gehaald, huishouden verwijderd, toegelaten, geweigerd); de app haalt
   ze één keer op met `take_household_notices` (`src/components/HuishoudenBericht.tsx`). App-beheer kan een huishouden
   verwijderen met `admin_delete_household` (pagina Beheer).
+- **Beheer** (`src/pages/Admin.tsx`, route `#/beheer/<deel>`): menu met losse onderdelen (gebruik, huishoudens, chat-meldingen,
+  lessen, afdelingen en eenheden). Huishoudens via `admin_households_zoek` (zoeken, filter op abonnement, 25 per keer),
+  onderdelen in `src/pages/beheer/`.
+- **Gebruiksstatistieken:** `src/lib/analytics.ts` (`paginaBezocht` in de Shell, `gebruik('…')` bij functies) stuurt
+  pakketjes naar RPC `log_events` (tabel `analytics_events`, alleen ingelogd, geen inhoud, na 365 dagen weg via pg_cron).
+  Beheer ziet de totalen via `admin_analytics` (unieke gebruikers per dag, pagina's, functies). Nieuwe functie? Zet er een `gebruik()` bij.
 
 - **Kaarten** (klantenkaarten en cadeaukaarten): tabel `cards`; gedeeld = `household_id` gezet, alleen voor jezelf =
   `household_id` leeg (alleen `owner_id` ziet hem). Delen aanpassen mag alleen de eigenaar (trigger `cards_guard`).

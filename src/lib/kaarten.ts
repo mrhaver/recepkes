@@ -1,6 +1,7 @@
 // Kaarten: klantenkaarten en cadeaukaarten (tabel `cards`). Gedeeld met het huishouden of alleen voor jezelf.
 import { supabase } from './supabase';
 import { t } from '../i18n';
+import { gebruik } from './analytics';
 
 export type KaartSoort = 'klantenkaart' | 'cadeaukaart';
 export type CodeSoort = 'auto' | 'ean13' | 'ean8' | 'upc' | 'code128' | 'code39' | 'itf' | 'qr' | 'tekst';
@@ -206,10 +207,12 @@ export async function lijstKaarten(): Promise<Kaart[]> {
 }
 
 export async function haalKaart(id: string): Promise<Kaart | null> {
+  gebruik('Kaart getoond');
   return check(await supabase.from('cards').select(VELDEN).eq('id', id).maybeSingle());
 }
 
 export async function bewaarKaart(invoer: KaartInvoer, id?: string): Promise<Kaart> {
+  gebruik(id ? 'Kaart aangepast' : 'Kaart toegevoegd');
   const rij = { ...invoer, number: invoer.format === 'qr' || invoer.format === 'tekst' ? invoer.number.trim() : schoonNummer(invoer.number) };
   return id
     ? check(await supabase.from('cards').update(rij).eq('id', id).select(VELDEN).single())

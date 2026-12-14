@@ -4,6 +4,7 @@ import { aiRecipeToDraft, AiImportError, invokeAi } from './aiInvoke';
 import { matchExisting } from './matchIngredients';
 import { listIngredients } from '../lib/api';
 import { plural, t } from '../i18n';
+import { gebruik } from '../lib/analytics';
 
 /**
  * Snelle controle op de telefoon, zodat rare invoer meteen een duidelijke melding geeft.
@@ -36,6 +37,7 @@ export const urlImporter: RecipeImporter = {
   icon: Link,
   input: 'url',
   async run(input, onProgress) {
+    gebruik('Recept van link');
     const url = cleanUrlInput(typeof input === 'string' ? input : '');
     onProgress?.(0.1, t('Pagina ophalen…'));
     let draft: RecipeDraft;

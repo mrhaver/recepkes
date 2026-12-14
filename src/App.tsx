@@ -32,6 +32,7 @@ import { useNav } from './lib/nav';
 import { loadCatalog } from './lib/catalog';
 import { t } from './i18n';
 import { naarBoven } from './lib/scroll';
+import { paginaBezocht } from './lib/analytics';
 
 export default function App() {
   const { loading, session, household, recovery } = useAuth();
@@ -120,6 +121,7 @@ function Shell() {
   const tabbar = useTabIndicator(pathname, nav.length);
   useEffect(() => {
     naarBoven();
+    paginaBezocht(pathname);
   }, [pathname]);
   // Uitgenodigd terwijl je al in een huishouden zit (bv. ingelogd met een bestaand account): eerst laten kiezen
   const { household } = useAuth();
@@ -150,6 +152,7 @@ function Shell() {
           <Route path="/weekmenu" element={<WeekMenu />} />
           <Route path="/instellingen" element={<Settings />} />
           <Route path="/beheer" element={<Admin />} />
+          <Route path="/beheer/:deel" element={<Admin />} />
           <Route path="/koppelingen" element={<Koppelingen />} />
           <Route path="/abonnement" element={<Subscription />} />
           <Route path="/kaarten" element={<Kaarten />} />

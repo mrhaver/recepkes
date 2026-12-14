@@ -3,6 +3,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import { getLang } from '../i18n';
+import { gebruik } from './analytics';
 
 export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering', 'aanvraag'] as const;
 export type Soort = (typeof SOORTEN)[number];
@@ -48,6 +49,7 @@ export type AanResultaat = 'aan' | 'geweigerd' | 'niet-ingesteld' | 'niet-onders
 
 /** Meldingen op dit toestel aanzetten (vraagt toestemming; moet vanuit een tik gebeuren). */
 export async function zetAan(): Promise<AanResultaat> {
+  gebruik('Meldingen aangezet');
   if (!pushOndersteund()) return 'niet-ondersteund';
   const toestemming = await Notification.requestPermission();
   if (toestemming !== 'granted') return 'geweigerd';

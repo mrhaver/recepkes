@@ -886,3 +886,25 @@ svg.streepjescode.klein { max-height: 90px; }
 .code-scherm-tip { text-align: center; margin-top: 12px; }
 .stap-hoeveelheid { color: var(--green-dark); font-weight: 600; display: inline-block; }
 .stap-hoeveelheid.bump { animation: bump 0.4s var(--ease-out); }
+
+/* Beheer */
+.beheer-menu .list-link .link-uitleg { display: block; font-weight: 400; }
+.zoekveld { display: flex; flex-direction: row; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 12px; padding: 0 10px; background: var(--card); }
+.zoekveld input { border: none; background: transparent; padding-left: 0; flex: 1; min-width: 0; }
+.zoekveld input:focus { outline: none; }
+.tegels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.tegel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.tegel-getal { font-size: 1.6rem; font-weight: 700; color: var(--text); line-height: 1.1; }
+.grafiek { position: relative; }
+.grafiek-max { position: absolute; top: -2px; left: 0; }
+.grafiek-staven { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid var(--border); padding-top: 16px; }
+.grafiek-staven .staaf { flex: 1; height: 100%; min-width: 0; min-height: 0; padding: 0; border: none; background: transparent; box-shadow: none; display: flex; align-items: flex-end; border-radius: 0; }
+.grafiek-staven .staaf:active { transform: none; }
+.grafiek-staven .staaf span { display: block; width: 100%; min-height: 2px; background: var(--green); opacity: 0.55; border-radius: 4px 4px 0 0; }
+.grafiek-staven .staaf.gekozen span { opacity: 1; background: var(--green-dark); }
+.grafiek-uitleg { margin: 0; }
+.tabel { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.tabel th, .tabel td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+.telling-lijst { display: flex; flex-direction: column; gap: 10px; padding: 0; list-style: none; margin: 0; }
+.telling-balk { display: block; height: 4px; margin-top: 4px; border-radius: 4px; background: var(--green); opacity: 0.7; }
+select.sorteer { width: auto; }

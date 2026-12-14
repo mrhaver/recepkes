@@ -5,6 +5,7 @@ import { aiRecipeFromPhotos, AiImportError } from './aiPhoto';
 import { matchExisting } from './matchIngredients';
 import { listIngredients } from '../lib/api';
 import { plural, t } from '../i18n';
+import { gebruik } from '../lib/analytics';
 
 /**
  * Foto voorbereiden voor tekstherkenning: juiste kant op, niet te groot/klein,
@@ -98,6 +99,7 @@ export const photoImporter: RecipeImporter = {
   icon: Camera,
   input: 'image',
   async run(input, onProgress) {
+    gebruik('Recept van foto');
     const files = Array.isArray(input) ? input : input instanceof File ? [input] : [];
     if (!files.length) throw new Error(t('Geen foto gekozen'));
 

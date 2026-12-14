@@ -1,29 +1,68 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate } from 'react-router-dom';
-import { ArrowDown, ArrowUp, Check, Copy, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import {
+  ArrowDown, ArrowLeft, ArrowUp, BarChart3, Check, ChevronRight, Copy, Flag, GraduationCap, Home, ListOrdered, Plus, RotateCcw, Trash2,
+} from 'lucide-react';
 import { useCatalog } from '../lib/catalog';
 import { useAsync } from '../lib/useAsync';
 import {
-  addItem, deleteCategory, deleteHousehold, deleteLesson, deleteUnit, listHouseholds, listLessons, listPlans, listReports, renameItem, reorder,
-  reportsAsText, saveLesson, setPlan, setReportStatus,
-  type AdminHousehold, type CatalogList, type ChatReport, type ChefLesson, type Plan,
+  addItem, deleteCategory, deleteLesson, deleteUnit, listLessons, listReports, renameItem, reorder,
+  reportsAsText, saveLesson, setReportStatus,
+  type CatalogList, type ChatReport, type ChefLesson,
 } from '../lib/admin';
 import { t } from '../i18n';
+import { Gebruik } from './beheer/Gebruik';
+import { Huishoudens } from './beheer/Huishoudens';
 
-/** Beheer van systeembrede zaken. Alleen zichtbaar voor beheerders; de database controleert het nogmaals. */
+/** Beheer van systeembrede zaken, opgedeeld in losse onderdelen. Alleen voor beheerders; de database controleert het nogmaals. */
 export default function Admin() {
   const { categories, units, isAdmin, loaded } = useCatalog();
+  const { deel } = useParams();
   if (!loaded) return <main className="page center">{t('Laden…')}</main>;
   if (!isAdmin) return <Navigate to="/instellingen" replace />;
+
+  const delen = [
+    { id: 'gebruik', icon: <BarChart3 size={18} />, titel: t('Gebruik'), uitleg: t("Unieke gebruikers, pagina's en functies") },
+    { id: 'huishoudens', icon: <Home size={18} />, titel: t('Huishoudens en abonnementen'), uitleg: t('Zoeken, abonnement wijzigen, verwijderen') },
+    { id: 'meldingen', icon: <Flag size={18} />, titel: t('Chat-meldingen'), uitleg: t('Gemelde gesprekken met Chefke') },
+    { id: 'lessen', icon: <GraduationCap size={18} />, titel: t('Lessen voor Chef'), uitleg: t('Wat Chefke onthoudt voor iedereen') },
+    { id: 'lijsten', icon: <ListOrdered size={18} />, titel: t('Afdelingen en eenheden'), uitleg: t('Lijsten voor alle huishoudens') },
+  ];
+  const huidig = delen.find((d) => d.id === deel);
+
+  if (!huidig) {
+    return (
+      <main className="page">
+        <h1>{t('Beheer')}</h1>
+        <ul className="list beheer-menu">
+          {delen.map((d) => (
+            <li key={d.id}>
+              <Link className="list-link" to={`/beheer/${d.id}`}>
+                <span className="link-title">{d.icon} <span>{d.titel}<span className="muted small link-uitleg">{d.uitleg}</span></span></span>
+                <ChevronRight size={18} className="muted" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </main>
+    );
+  }
+
   return (
     <main className="page">
-      <h1>{t('Beheer')}</h1>
-      <p className="muted">{t('Deze lijsten gelden voor alle huishoudens. Hernoemen werkt meteen door in alle ingrediënten en boodschappenlijsten.')}</p>
-      <Reports />
-      <Lessons />
-      <ListEditor list="categories" title={t('Categorieën (afdelingen)')} items={categories} />
-      <ListEditor list="units" title={t('Eenheden')} items={units.filter(Boolean)} />
-      <Households />
+      <Link to="/beheer" className="back-link"><ArrowLeft size={18} /> {t('Beheer')}</Link>
+      <h1>{huidig.titel}</h1>
+      {deel === 'gebruik' && <Gebruik />}
+      {deel === 'huishoudens' && <Huishoudens />}
+      {deel === 'meldingen' && <Reports />}
+      {deel === 'lessen' && <Lessons />}
+      {deel === 'lijsten' && (
+        <>
+          <p className="muted">{t('Deze lijsten gelden voor alle huishoudens. Hernoemen werkt meteen door in alle ingrediënten en boodschappenlijsten.')}</p>
+          <ListEditor list="categories" title={t('Categorieën (afdelingen)')} items={categories} />
+          <ListEditor list="units" title={t('Eenheden')} items={units.filter(Boolean)} />
+        </>
+      )}
     </main>
   );
 }
@@ -118,62 +157,6 @@ function NameInput({ value, disabled, onSave }: { value: string; disabled: boole
         if (e.key === 'Escape') setText(value);
       }}
     />
-  );
-}
-
-function Households() {
-  const { data, error, reload } = useAsync<[AdminHousehold[], Plan[]]>(() => Promise.all([listHouseholds(), listPlans()]));
-  const [msg, setMsg] = useState<string | null>(null);
-
-  async function changePlan(h: AdminHousehold, plan: string) {
-    setMsg(null);
-    try {
-      await setPlan(h.id, plan);
-      reload();
-    } catch (e) {
-      setMsg((e as Error).message);
-    }
-  }
-
-  async function remove(h: AdminHousehold) {
-    const vraag = t('Huishouden "{name}" helemaal verwijderen? Dat gaat niet terug: {members} leden raken het kwijt, met {recipes} recepten, de boodschappen en het weekmenu. De leden krijgen een bericht als ze de app weer openen.',
-      { name: h.name, members: h.members, recipes: h.recipes });
-    if (!confirm(vraag)) return;
-    setMsg(null);
-    try {
-      await deleteHousehold(h.id);
-      reload();
-    } catch (e) {
-      setMsg((e as Error).message);
-    }
-  }
-
-  return (
-    <section className="card stack">
-      <h2>{t('Huishoudens en abonnementen')}</h2>
-      {error && <p className="error">{error}</p>}
-      {msg && <p className="error">{msg}</p>}
-      {!data && !error && <p className="muted">{t('Laden…')}</p>}
-      <ul className="plain admin-list">
-        {data?.[0].map((h) => (
-          <li key={h.id} className="row between">
-            <div className="grow">
-              <strong>{h.name}</strong>
-              <div className="muted small">
-                {t('{members} leden · {recipes} recepten · {ai} keer ingelezen door Chefke vandaag', { members: h.members, recipes: h.recipes, ai: h.ai_today })}
-              </div>
-            </div>
-            <select className="small" value={h.plan} onChange={(e) => changePlan(h, e.target.value)} aria-label={t('Abonnement')}>
-              {data[1].map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-            <button className="icon danger" title={t('Huishouden verwijderen')} aria-label={t('Huishouden "{name}" verwijderen', { name: h.name })}
-              onClick={() => remove(h)}>
-              <Trash2 size={18} />
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }
 
