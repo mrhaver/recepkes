@@ -597,7 +597,7 @@ export const zeeuws: Record<string, string> = {
   "Alleen voor jou": "Alleen voe jie",
   "Code groot tonen": "Code groot laeten zien",
   "Nummer kopiëren": "Nummer kopiëren",
-  "Leest de kassa hem niet? Zet je scherm wat lichter of tik op de code om hem groter te maken.": "Leest de kassa ’m nie? Zet je scherm wat lichter of tik op de code om ’m groter te maeken.",
+  "Leest de kassa hem niet? Zet je helderheid omhoog (iPhone: veeg rechtsboven omlaag, Android: veeg van boven omlaag).": "Leest de kassa ’m nie? Zet je helderheid omhoog (iPhone: veeg rechtsboven omlaag, Android: veeg van boven omlaag).",
   "Tegoed": "Tegoed",
   "Onbekend": "Onbekend",
   "Geldig tot": "Geldig tot",

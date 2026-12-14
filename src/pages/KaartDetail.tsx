@@ -30,6 +30,13 @@ export default function KaartDetail() {
     if (id) gebruikt(id).catch(() => {});
   }, [id]);
 
+  // Kaart meteen groot op het witte scherm tonen, klaar voor de kassa
+  const kaartId = kaart?.id;
+  const metCode = kaart ? echtFormat(kaart) !== 'tekst' : false;
+  useEffect(() => {
+    if (kaartId && metCode) setGroot(true);
+  }, [kaartId, metCode]);
+
   if (error) return <main className="page"><p className="error">{error}</p></main>;
   if (loading) return <main className="page center">{t('Laden…')}</main>;
   if (!kaart) {
@@ -92,7 +99,7 @@ export default function KaartDetail() {
           <button className="icon" onClick={kopieer} aria-label={t('Nummer kopiëren')} title={t('Nummer kopiëren')}><Copy size={18} /></button>
         </div>
         {gekopieerd && <span className="muted small">{t('Gekopieerd')}</span>}
-        <p className="muted small">{t('Leest de kassa hem niet? Zet je scherm wat lichter of tik op de code om hem groter te maken.')}</p>
+        <p className="muted small">{t('Leest de kassa hem niet? Zet je helderheid omhoog (iPhone: veeg rechtsboven omlaag, Android: veeg van boven omlaag).')}</p>
       </section>
 
       {kaart.kind === 'cadeaukaart' && (
@@ -147,6 +154,7 @@ export default function KaartDetail() {
             <Streepjescode nummer={kaart.number} format={format} />
             <span className="kaartnummer">{toonNummer(kaart.number)}</span>
             <span className="muted small">{kaart.name}</span>
+            <span className="muted small code-scherm-tip">{t('Leest de kassa hem niet? Zet je helderheid omhoog (iPhone: veeg rechtsboven omlaag, Android: veeg van boven omlaag).')}</span>
           </div>
         </div>
       )}
