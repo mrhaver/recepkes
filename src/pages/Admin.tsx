@@ -13,11 +13,12 @@ import {
 import { t } from '../i18n';
 import { Gebruik } from './beheer/Gebruik';
 import { Huishoudens } from './beheer/Huishoudens';
+import { HuishoudenDetail } from './beheer/HuishoudenDetail';
 
 /** Beheer van systeembrede zaken, opgedeeld in losse onderdelen. Alleen voor beheerders; de database controleert het nogmaals. */
 export default function Admin() {
   const { categories, units, isAdmin, loaded } = useCatalog();
-  const { deel } = useParams();
+  const { deel, id } = useParams();
   if (!loaded) return <main className="page center">{t('Laden…')}</main>;
   if (!isAdmin) return <Navigate to="/instellingen" replace />;
 
@@ -29,6 +30,8 @@ export default function Admin() {
     { id: 'lijsten', icon: <ListOrdered size={18} />, titel: t('Afdelingen en eenheden'), uitleg: t('Lijsten voor alle huishoudens') },
   ];
   const huidig = delen.find((d) => d.id === deel);
+
+  if (deel === 'huishoudens' && id) return <main className="page"><HuishoudenDetail id={id} /></main>;
 
   if (!huidig) {
     return (

@@ -171,3 +171,34 @@ export interface Gebruik {
 export async function haalGebruik(dagen: number): Promise<Gebruik> {
   return await rpc('admin_analytics', { p_dagen: dagen });
 }
+
+export interface HuishoudenDetail {
+  id: string;
+  name: string;
+  plan: string;
+  created_at: string;
+  plan_until: string | null;
+  stripe_status: string | null;
+  toegang: string;
+  leden: number;
+  beheerders: number;
+  recepten: number;
+  recepten_30: number;
+  gedeeld: number;
+  ingredienten: number;
+  kaarten: number;
+  boodschappen_open: number;
+  weekmenu_komend: number;
+  chefke_vandaag: number;
+  imports_30: number;
+  chat_30: number;
+  stats_30: Record<string, number>;
+  actieve_dagen_30: number;
+  laatst_actief: string | null;
+  meldingen_toestellen: number;
+  koppelingen: number;
+}
+
+export async function haalHuishouden(id: string): Promise<HuishoudenDetail> {
+  return await rpc('admin_household_detail', { p_id: id });
+}

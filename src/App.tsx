@@ -153,6 +153,7 @@ function Shell() {
           <Route path="/instellingen" element={<Settings />} />
           <Route path="/beheer" element={<Admin />} />
           <Route path="/beheer/:deel" element={<Admin />} />
+          <Route path="/beheer/:deel/:id" element={<Admin />} />
           <Route path="/koppelingen" element={<Koppelingen />} />
           <Route path="/abonnement" element={<Subscription />} />
           <Route path="/kaarten" element={<Kaarten />} />

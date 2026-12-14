@@ -951,21 +951,27 @@ select.moment-keuze { width: auto; flex: none; }
 
 /* Beheer: huishoudens als kaartjes */
 .hh-lijst { list-style: none; padding: 0; margin: 4px 0 12px; display: flex; flex-direction: column; gap: 8px; }
-.hh-kaart { margin: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-.hh-kop { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 0; min-height: 0; border: none; background: none; box-shadow: none; text-align: left; color: var(--text); font-weight: 400; }
-.hh-kop:active { transform: none; }
 .hh-naam { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
 .hh-naam strong { overflow: hidden; text-overflow: ellipsis; }
-.hh-pijl { transition: transform 0.2s var(--ease-out); flex: none; }
-.hh-kaart.open .hh-pijl { transform: rotate(180deg); }
 .plan-pil { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
 .plan-pil.plan-hulpkok { background: var(--green-soft); border-color: var(--green-soft); color: var(--green-dark); }
 .plan-pil.plan-chef { background: var(--green); border-color: var(--green); color: #fff; }
-.hh-cijfers { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-.hh-cijfers span { display: inline-flex; align-items: center; gap: 4px; }
-.hh-cijfers svg { color: var(--muted); }
 .hh-actief { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; color: var(--muted); }
-.hh-details { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-.hh-details p { margin: 0; }
-.hh-details .row { gap: 8px; align-items: flex-end; }
-.hh-weg { flex: none; }
+.hh-rij { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--text); text-decoration: none; }
+.hh-rij-tekst { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hh-lijst { gap: 6px; }
+
+/* Beheer: detail van een huishouden */
+.hd-kop { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hd-kop h1 { margin: 0; }
+.hd-sub { display: flex; align-items: flex-start; gap: 6px; margin: 6px 0 14px; }
+.hd-kopje { font-size: 1rem; margin: 14px 0 8px; color: var(--muted); }
+.hd-tegels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hd-tegel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hd-icoon { width: 32px; height: 32px; border-radius: 10px; background: var(--green-soft); color: var(--green-dark); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+.hd-getal { font-size: 1.4rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hd-label { font-size: 0.8rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+.hd-sub svg { flex: none; margin-top: 3px; }
+.hd-extra { font-size: 0.75rem; }
+.hd-beheer { margin-top: 14px; }
+.hd-beheer .info-rows p { display: flex; align-items: center; gap: 6px; margin: 0; }
