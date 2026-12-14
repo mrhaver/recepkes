@@ -108,8 +108,30 @@ function useTabIndicator(pathname: string, count: number) {
       requestAnimationFrame(() => bar.classList.remove('no-anim'));
       first.current = false;
     } else place();
-    window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
+    // Draaien (liggend <-> staand) of andere maat: opnieuw meten zodra de balk echt een nieuwe maat heeft.
+    // Een resize-event komt op iPhone soms vóór de nieuwe layout, dan klopt de plek niet.
+    const opnieuw = () => {
+      bar.classList.add('no-anim');
+      place();
+      requestAnimationFrame(() => bar.classList.remove('no-anim'));
+    };
+    let breedte = bar.offsetWidth;
+    const ro = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => {
+          // alleen bij een echte maatwissel (de eerste melding na observe() niet: die zou de schuif-animatie afkappen)
+          if (bar.offsetWidth === breedte) return;
+          breedte = bar.offsetWidth;
+          opnieuw();
+        })
+      : null;
+    ro?.observe(bar);
+    window.addEventListener('resize', opnieuw);
+    window.addEventListener('orientationchange', opnieuw);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', opnieuw);
+      window.removeEventListener('orientationchange', opnieuw);
+    };
   }, [pathname, count]);
   return ref;
 }
