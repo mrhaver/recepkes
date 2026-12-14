@@ -61,6 +61,7 @@ export interface Recipe {
   /** Gemiddeld cijfer binnen je huishouden (1-10) */
   cijfer?: number | null;
   origin_recipe_id?: string | null;
+  created_at?: string;
   recipe_ingredients?: RecipeIngredient[];
 }
 
