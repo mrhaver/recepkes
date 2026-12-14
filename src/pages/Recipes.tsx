@@ -41,16 +41,18 @@ export default function Recipes() {
 
   const alle = recipes ?? [];
   const opSlot = alle.filter((r) => r.op_slot).length;
-  const labels = useMemo(() => labelTelling(alle), [alle]);
-  // Labels die niet meer bestaan stilletjes negeren
-  const actieveLabels = f.labels.filter((l) => labels.some((x) => x.label === l));
+  const alleLabels = useMemo(() => labelTelling(alle), [alle]);
+  // Labels die niet meer bestaan (geen recept heeft ze nog) stilletjes negeren
+  const actieveLabels = f.labels.filter((l) => alleLabels.some((x) => x.label === l));
   const filters = { ...f, labels: actieveLabels };
   const lijst = useMemo(() => sorteerRecepten(filterRecepten(alle, filters), sortering),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [alle, f, sortering, labels]);
+    [alle, f, sortering, alleLabels]);
+  // Alleen labels tonen die in de huidige resultaten voorkomen: een label dat 0 recepten oplevert heeft geen zin
+  const labels = useMemo(() => labelTelling(lijst), [lijst]);
   const aantal = aantalFilters(filters);
   const snel = labels.filter((l) => !actieveLabels.includes(l.label)).slice(0, SNELLE_LABELS);
-  const meer = labels.length - actieveLabels.length - snel.length;
+  const meer = Math.max(0, labels.length - actieveLabels.length - snel.length);
 
   const zetLabel = (l: string) =>
     setF((x) => ({ ...x, labels: x.labels.includes(l) ? x.labels.filter((y) => y !== l) : [...x.labels, l] }));
@@ -90,7 +92,7 @@ export default function Recipes() {
         </div>
       )}
 
-      {(labels.length > 0 || aantal > 0) && (
+      {(labels.length > 0 || aantal > 0) && alle.length > 0 && (
         <div className="chips">
           {actieveLabels.map((l) => (
             <button key={l} className="chip active" onClick={() => zetLabel(l)} aria-label={t('Label {label} weghalen', { label: l })}>
@@ -187,7 +189,9 @@ function FilterPaneel({ f, labels, aantalResultaten, onChange, onSluit }: {
   onSluit: () => void;
 }) {
   const [zoekLabel, setZoekLabel] = useState('');
-  const gevonden = labels.filter((l) => l.label.toLowerCase().includes(zoekLabel.trim().toLowerCase()));
+  // Gekozen labels altijd tonen (om ze weer uit te zetten), de rest alleen als ze nog recepten opleveren
+  const zichtbaar = [...f.labels.filter((l) => !labels.some((x) => x.label === l)).map((label) => ({ label, aantal: 0 })), ...labels];
+  const gevonden = zichtbaar.filter((l) => l.label.toLowerCase().includes(zoekLabel.trim().toLowerCase()));
   const zetLabel = (l: string) => onChange({ ...f, labels: f.labels.includes(l) ? f.labels.filter((y) => y !== l) : [...f.labels, l] });
 
   return (
@@ -214,10 +218,10 @@ function FilterPaneel({ f, labels, aantalResultaten, onChange, onSluit }: {
           ))}
         </div>
 
-        {labels.length > 0 && (
+        {zichtbaar.length > 0 && (
           <>
             <h3>{t('Labels')} <span className="muted small">{t('(recepten met al deze labels)')}</span></h3>
-            {labels.length > 8 && (
+            {zichtbaar.length > 8 && (
               <div className="search-wrap">
                 <Search size={18} />
                 <input type="search" className="search" value={zoekLabel} onChange={(e) => setZoekLabel(e.target.value)} placeholder={t('Zoek een label')} aria-label={t('Zoek een label')} />
