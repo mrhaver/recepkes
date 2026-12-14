@@ -241,7 +241,7 @@ export const brabants: Record<string, string> = {
   'Ik wil een recept toevoegen': 'Ik wil een recepke toevoegen',
   'Maak een weekmenu voor me': 'Maak efkes een weekmenu voor me',
   'Wat zullen we vandaag eten?': 'Wat eten we vandaag?',
-  'Geef me een idee voor iets nieuws': 'Heb ge een idee voor iets nieuws?',
+  'Geef me een idee voor iets nieuws': 'Hedde gij een idee voor iets nieuws?',
   'Nieuw gesprek': 'Opnieuw beginnen',
   'Hoi {name}! Wat wil je doen?': 'Hoi {name}! Wa wilde gij doen?',
   'Hoi! Wat wil je doen?': 'Hoi! Wa wilde gij doen?',
