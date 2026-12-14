@@ -43,8 +43,8 @@ const VAST: Record<string, string> = {
   'Deze link stuurt te vaak door.': 'Deze link stuurt oe te vaak door.',
   'Dit is geen link naar een Instagram-bericht. Open het bericht, tik op ··· en kies "Link kopiëren".':
     'Dit is gin link naar een Instagram-bericht. Open het bericht, tik op ··· en kies "Link kopiëren".',
-  'Instagram gaf het onderschrift niet vrij (privéaccount of geblokkeerd). Maak een screenshot van het recept en gebruik "Van foto".':
-    'Instagram geeft het onderschrift nie vrij (privéaccount of geblokkeerd). Maak een screenshot van het recepke en gebruik "Van foto".',
+  'Uit dit Instagram-bericht kon Chefke geen recept halen. Het recept moet in het onderschrift (de caption) staan om het te kunnen importeren.':
+    'Uit dit Instagram-bericht kon Chefke gin recepke halen. Het recepke moet in het onderschrift (de caption) staan om het te kunnen importeren.',
   'Op deze pagina staat (bijna) geen tekst. Misschien moet je inloggen of laadt de site het recept pas later. Probeer een screenshot met "Van foto".':
     'Op deze pagina staat (bekan) gin tekst. Misschien moet ge inloggen of laadt de site het recepke pas later. Probeer een screenshot mee "Van foto".',
   'Op deze pagina is geen recept gevonden. Klopt de link?': 'Op deze pagina staat gin recepke. Klopt de link wel?',
@@ -72,6 +72,8 @@ const ZEEUWS: Record<string, string> = {
   'Vul een link in.': 'Vul effen e link in.',
   'Er is geen recept op de foto gevonden.': 'Er staot gin recept op deze foto.',
   'Op deze pagina is geen recept gevonden. Klopt de link?': 'Op deze pagina staot gin recept. Klopt de link wel?',
+  'Uit dit Instagram-bericht kon Chefke geen recept halen. Het recept moet in het onderschrift (de caption) staan om het te kunnen importeren.':
+    'Uut dit Instagram-bericht kon Chefke gin recept ’aelen. ’t Recept moet in ’t onderschrift (de caption) staen om ’t te kunnen importeren.',
   'Er ging iets mis bij het lezen van de link. Probeer het nog eens.': 'Er gieng iets mis bie ’t lezen van de link. Probeer ’t nog ’s.',
   'Chefke gaf een fout.': 'Chefke deed effen moeilijk.',
   'Chefke kon deze foto niet lezen.': 'Chefke kon mee deze foto niks beginnen.',

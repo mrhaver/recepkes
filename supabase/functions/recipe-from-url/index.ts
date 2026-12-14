@@ -362,6 +362,9 @@ interface Lezer {
  * Link ophalen, binnen de AI-limiet laten lezen en een recept teruggeven (nog niet bewaard).
  * Gooit een UserError bij een fout; het AI-gebruik wordt dan weer vrijgegeven.
  */
+/** Instagram zonder recept in het onderschrift: Chefke leest alleen de caption, niet de video of foto's. */
+const GEEN_CAPTION = 'Uit dit Instagram-bericht kon Chefke geen recept halen. Het recept moet in het onderschrift (de caption) staan om het te kunnen importeren.';
+
 async function leesLink(rawUrl: string, lezer: Lezer, apiKey: string, admin: Db) {
   const { householdId, userId, db } = lezer;
   let usageId: number | null = null;
@@ -377,7 +380,7 @@ async function leesLink(rawUrl: string, lezer: Lezer, apiKey: string, admin: Db)
     if (isInstagram) {
       const ig = await instagramCaption(url).catch((e) => { if (e instanceof UserError && e.code === 'invalid_url') throw e; return null; });
       if (!ig) {
-        throw new UserError('Instagram gaf het onderschrift niet vrij (privéaccount of geblokkeerd). Maak een screenshot van het recept en gebruik "Van foto".', 'blocked', 502);
+        throw new UserError(GEEN_CAPTION, 'blocked', 502);
       }
       pageText = ig.text;
       imageUrl = null; // Instagram-afbeeldingslinks verlopen na een tijdje: dan liever een foto van Pexels
@@ -392,6 +395,7 @@ async function leesLink(rawUrl: string, lezer: Lezer, apiKey: string, admin: Db)
       pageText = [title, description, htmlToText(main)].filter(Boolean).join('\n\n');
     }
     if (!jsonLd && pageText.replace(/\s/g, '').length < 80) {
+      if (isInstagram) throw new UserError(GEEN_CAPTION, 'no_content', 422);
       throw new UserError('Op deze pagina staat (bijna) geen tekst. Misschien moet je inloggen of laadt de site het recept pas later. Probeer een screenshot met "Van foto".', 'no_content', 422);
     }
 
@@ -442,6 +446,7 @@ async function leesLink(rawUrl: string, lezer: Lezer, apiKey: string, admin: Db)
     const recipe = JSON.parse(text.text);
 
     if (!recipe.is_recipe || !recipe.ingredients?.length) {
+      if (isInstagram) throw new UserError(GEEN_CAPTION, 'no_recipe', 422);
       throw new UserError('Op deze pagina is geen recept gevonden. Klopt de link?', 'no_recipe', 422);
     }
     linkExisting(recipe.ingredients ?? [], (ingredients ?? []) as KnownIngredient[]);
