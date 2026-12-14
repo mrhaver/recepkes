@@ -884,3 +884,5 @@ svg.streepjescode.klein { max-height: 90px; }
 .rl-stippen span { width: 7px; height: 7px; border-radius: 50%; background: var(--border); transition: background 0.2s, width 0.2s; }
 .rl-stippen span.actief { background: var(--green); width: 18px; border-radius: 4px; }
 .code-scherm-tip { text-align: center; margin-top: 12px; }
+.stap-hoeveelheid { color: var(--green-dark); font-weight: 600; display: inline-block; }
+.stap-hoeveelheid.bump { animation: bump 0.4s var(--ease-out); }

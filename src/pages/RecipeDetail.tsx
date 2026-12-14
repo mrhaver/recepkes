@@ -16,6 +16,7 @@ import {
 import { useHouseholdId } from '../lib/auth';
 import { toISODate } from '../lib/dates';
 import { formatAmount, scaleQuantity } from '../lib/quantity';
+import { Stap } from '../components/Stap';
 import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
 import { useSchermAan } from '../lib/schermAan';
@@ -143,7 +144,7 @@ export default function RecipeDetail() {
         )}
         <ol className="steps">
           {recipe.steps.map((s, i) => (
-            <li key={i}>{s}</li>
+            <li key={i}><Stap tekst={s} van={recipe.servings} naar={people} /></li>
           ))}
         </ol>
       </section>

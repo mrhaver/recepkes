@@ -6,6 +6,7 @@ import Stepper from '../components/Stepper';
 import { getSharedRecipe, importSharedRecipe } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { formatAmount, scaleQuantity } from '../lib/quantity';
+import { Stap } from '../components/Stap';
 import { useAsync } from '../lib/useAsync';
 import { isIOS, isStandalone } from '../lib/install';
 import { shareUrl } from '../lib/links';
@@ -67,7 +68,7 @@ export default function SharedRecipe() {
       <section className="card">
         <h2>{t('Bereiding')}</h2>
         <ol className="steps">
-          {recipe.steps.map((s, i) => <li key={i}>{s}</li>)}
+          {recipe.steps.map((s, i) => <li key={i}><Stap tekst={s} van={base} naar={people} /></li>)}
         </ol>
       </section>
       {session && household ? (
