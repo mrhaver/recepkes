@@ -79,7 +79,7 @@ Antwoord de gebruiker in het **Nederlands**.
   App: `src/components/Beoordeling.tsx`.
 - **Statistieken per huishouden:** tabel `household_stats` (leden lezen hun eigen huishouden). Triggers op boodschappen
   (toegevoegd/gekocht), weekmenu en beoordelingen; vanuit de app `statLog()` → RPC `stat_log` (kaart getoond, recept bekeken,
-  recept naar boodschappen). Klein overzicht `household_stats_overzicht` (`src/components/InCijfers.tsx`). Ideeën: `wiki/Statistieken-ideeen.md`.
+  recept naar boodschappen). RPC `household_stats_overzicht` bestaat nog, maar wordt in de app niet getoond. Ideeën: `wiki/Statistieken-ideeen.md`.
 - **Gebruiksstatistieken:** `src/lib/analytics.ts` (`paginaBezocht` in de Shell, `gebruik('…')` bij functies) stuurt
   pakketjes naar RPC `log_events` (tabel `analytics_events`, alleen ingelogd, geen inhoud, na 365 dagen weg via pg_cron).
   Beheer ziet de totalen via `admin_analytics` (unieke gebruikers per dag, pagina's, functies). Nieuwe functie? Zet er een `gebruik()` bij.

@@ -329,13 +329,3 @@ export type StatSoort = 'kaart_getoond' | 'recept_bekeken' | 'recept_naar_boodsc
 export function statLog(soort: StatSoort, ref: string) {
   supabase.rpc('stat_log', { p_soort: soort, p_ref: ref }).then(() => {}, () => {});
 }
-
-export interface StatOverzicht {
-  tellingen: Record<string, number>;
-  top_gekocht: { naam: string; aantal: number }[];
-  top_kaarten: { naam: string; aantal: number }[];
-}
-
-export async function statOverzicht(dagen = 30): Promise<StatOverzicht | null> {
-  return check(await supabase.rpc('household_stats_overzicht', { p_dagen: dagen }));
-}

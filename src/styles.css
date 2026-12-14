@@ -920,7 +920,6 @@ select.sorteer { width: auto; }
 .gemiddelden > div { display: flex; flex-direction: column; gap: 2px; background: var(--bg); border-radius: 12px; padding: 10px 12px; }
 .gemiddeld-getal { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
 .recipe-card .cijfer-label { display: inline-flex; align-items: center; gap: 2px; color: var(--green-dark); font-weight: 600; }
-.statistiek-regels { margin: 0; padding-left: 18px; }
 
 /* Weekmenu: momenten van de dag */
 .moment-label { flex: none; min-width: 84px; text-align: center; box-sizing: border-box; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark); margin-right: 8px; }
