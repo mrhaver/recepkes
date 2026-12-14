@@ -30,13 +30,6 @@ export default function KaartDetail() {
     if (id) gebruikt(id).catch(() => {});
   }, [id]);
 
-  // Kaart meteen groot op het witte scherm tonen, klaar voor de kassa
-  const kaartId = kaart?.id;
-  const metCode = kaart ? echtFormat(kaart) !== 'tekst' : false;
-  useEffect(() => {
-    if (kaartId && metCode) setGroot(true);
-  }, [kaartId, metCode]);
-
   if (error) return <main className="page"><p className="error">{error}</p></main>;
   if (loading) return <main className="page center">{t('Laden…')}</main>;
   if (!kaart) {
