@@ -11,7 +11,9 @@ import { plural, t } from '../../i18n';
 const PER_KEER = 25;
 /** "vandaag", "gisteren", "3 dagen geleden", anders de datum */
 export function geleden(iso: string): string {
-  const dagen = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+  // Kalenderdagen (gisteren 23:00 is "gisteren", ook als dat nog geen 24 uur geleden is)
+  const dag = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const dagen = Math.round((dag(new Date()) - dag(new Date(iso))) / 86_400_000);
   if (dagen <= 0) return t('vandaag');
   if (dagen === 1) return t('gisteren');
   if (dagen < 30) return t('{n} dagen geleden', { n: dagen });

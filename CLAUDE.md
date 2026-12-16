@@ -31,7 +31,7 @@ Antwoord de gebruiker in het **Nederlands**.
   hij de foto van de site (schema.org/Open Graph), anders Pexels (Hulpkok en Chef-kok). Instagram-fotolinks verlopen: die niet.
   Opgeheven functies haalt `supabase/functies-opruimen.sh` bij de uitrol weg uit Supabase.
 - Abonnementen (tabel `plans`): `afwasser` (gratis: tot 10 recepten, 1 AI-import per dag, 20 chatberichten per dag, geen meldingen/kaarten/Siri),
-  `hulpkok` (€1,50 p/m: tot 100 recepten, 3 AI-imports per dag, meldingen, tot 10 kaarten, Siri), `chef` (Chef-kok, €3 p/m:
+  `hulpkok` (€1,50 p/m: tot 100 recepten, 3 AI-imports per dag, 50 chatberichten per dag, meldingen, tot 10 kaarten, Siri), `chef` (Chef-kok, €3 p/m:
   alles onbeperkt, 10 AI-imports per dag). AI-imports = foto + link samen (`plans.daily_ai_imports`); meldingen
   (`plans.meldingen`, in `push_targets`) en kaarten (`plans.max_cards`, trigger `cards_limit`) per abonnement.
   Meer recepten dan het abonnement toestaat: de oudste blijven open, de rest **op slot** (`recipe_op_slot`, in de app als
@@ -71,6 +71,7 @@ Antwoord de gebruiker in het **Nederlands**.
 - **Beheer** (`src/pages/Admin.tsx`, route `#/beheer/<deel>`): menu met losse onderdelen (gebruik, huishoudens, chat-meldingen,
   lessen, afdelingen en eenheden). Huishoudens via `admin_households_zoek` (zoeken, filter op abonnement, 25 per keer),
   onderdelen in `src/pages/beheer/`. Detail per huishouden: route `#/beheer/huishoudens/<id>`, RPC `admin_household_detail`.
+  "Laatst actief" = `household_laatst_actief` (paginabezoek, Chefke of iets in `household_stats`).
 - **Weekmenu-momenten:** `meal_plan.moment` (ontbijt, tussendoor, lunch, diner, snack, toetje; standaard diner), labels in
   `src/lib/momenten.ts`. De dagelijkse melding "vandaag" (`push_today`) kijkt alleen naar het diner van vanavond.
 - **Beoordelingen:** cijfer 1-10 per persoon in `recipe_ratings`, op het oorspronkelijke recept (`recipe_root` =

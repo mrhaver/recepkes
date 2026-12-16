@@ -54,7 +54,17 @@ function zet(g: Gebeurtenis) {
 }
 
 if (typeof document !== 'undefined') {
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') verstuur(); });
+  // App weer geopend na een tijdje (uit de achtergrond, zelfde pagina): telt opnieuw als bezoek,
+  // anders lijkt iemand die de app elke dag op dezelfde pagina openzet niet actief.
+  let weg = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      weg = Date.now();
+      verstuur();
+    } else if (weg && Date.now() - weg > 30 * 60_000) {
+      if (vorigePagina) zet({ soort: 'pagina', naam: vorigePagina });
+    }
+  });
 }
 
 export function paginaBezocht(pad: string) {
