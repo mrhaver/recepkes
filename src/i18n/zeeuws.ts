@@ -858,4 +858,5 @@ export const zeeuws: Record<string, string> = {
   "opgezegd": "opgezeid",
   "niet afgerond": "nie afgerond",
   "gepauzeerd": "gepauzeerd",
+  "Instagram-bericht": "Instagram-bericht",
 };

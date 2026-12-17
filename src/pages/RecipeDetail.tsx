@@ -25,6 +25,7 @@ import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
 import { useSchermAan } from '../lib/schermAan';
 import { creditText } from '../lib/credit';
+import { bronLink } from '../lib/bron';
 
 export default function RecipeDetail() {
   const { id } = useParams();
@@ -216,15 +217,11 @@ function Bron({ tekst }: { tekst: string }) {
     <>
       {delen.map((deel, i) => {
         if (i % 2 === 0) return deel;
-        let site = deel;
-        try {
-          site = new URL(deel).hostname.replace(/^www\./, '');
-        } catch {
-          return deel;
-        }
+        const link = bronLink(deel);
+        if (!link) return deel;
         return (
-          <a key={i} className="bron-link" href={deel} target="_blank" rel="noopener noreferrer">
-            {site}
+          <a key={i} className="bron-link" href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label}
           </a>
         );
       })}

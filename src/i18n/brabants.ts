@@ -841,4 +841,5 @@ export const brabants: Record<string, string> = {
   "opgezegd": "opgezegd",
   "niet afgerond": "nie afgerond",
   "gepauzeerd": "gepauzeerd",
+  "Instagram-bericht": "Instagram-bericht",
 };
