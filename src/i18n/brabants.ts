@@ -83,7 +83,6 @@ export const brabants: Record<string, string> = {
   'Nog geen recepten.': 'Nog gin recepkes.',
   'Voeg je eerste recept toe': 'Zet oew eerste recepke d’r in',
   'Geen recepten gevonden.': 'Gin recepkes gevonden.',
-  'Bron: {source}': 'Bron: {source}',
   'Op de boodschappenlijst gezet': 'Staat op de boodschappenlijst',
   'Op boodschappenlijst ({n} pers.)': 'Op de boodschappenlijst ({n} pers.)',
   Inplannen: 'Inplannen',

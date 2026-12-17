@@ -117,7 +117,7 @@ export default function RecipeDetail() {
       <p className="muted small">
         {recipe.prep_minutes ? `${t('{n} min', { n: recipe.prep_minutes })} · ` : ''}
         {recipe.tags.join(', ')}
-        {recipe.source ? ` · ${t('Bron: {source}', { source: recipe.source })}` : ''}
+        {recipe.source && <> · {t('Bron')}: <Bron tekst={recipe.source} /></>}
       </p>
 
       <section style={{ '--i': 0 } as CSSProperties} className="stagger card">
@@ -206,5 +206,28 @@ export default function RecipeDetail() {
       </button>
       {toast && <div className="toast" key={toast}>{toast}</div>}
     </main>
+  );
+}
+
+/** Bron van een recept; links (ook midden in tekst) worden klikbaar en tonen alleen de sitenaam. */
+function Bron({ tekst }: { tekst: string }) {
+  const delen = tekst.split(/(https?:\/\/[^\s]+)/i);
+  return (
+    <>
+      {delen.map((deel, i) => {
+        if (i % 2 === 0) return deel;
+        let site = deel;
+        try {
+          site = new URL(deel).hostname.replace(/^www\./, '');
+        } catch {
+          return deel;
+        }
+        return (
+          <a key={i} className="bron-link" href={deel} target="_blank" rel="noopener noreferrer">
+            {site}
+          </a>
+        );
+      })}
+    </>
   );
 }

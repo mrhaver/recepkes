@@ -84,7 +84,6 @@ export const zeeuws: Record<string, string> = {
   'Nog geen recepten.': 'Nog gin recepten.',
   'Voeg je eerste recept toe': 'Zet je eerste recept d’r in',
   'Geen recepten gevonden.': 'Gin recepten gevonden.',
-  'Bron: {source}': 'Bron: {source}',
   'Op de boodschappenlijst gezet': 'Staot op de commissielijst',
   'Op boodschappenlijst ({n} pers.)': 'Op de commissielijst ({n} pers.)',
   Inplannen: 'Inplannen',

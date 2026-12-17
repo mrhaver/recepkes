@@ -35,6 +35,7 @@ a { color: var(--green); }
   max-width: 640px;
   margin: 0 auto;
   padding: calc(env(safe-area-inset-top) + 12px) 16px 24px;
+  overflow-wrap: break-word;
 }
 .page.narrow { max-width: 420px; }
 .page.center { text-align: center; padding-top: 30vh; }
@@ -115,7 +116,8 @@ button.icon { min-width: 44px; padding: 0; border: none; background: none; color
 
 .hero { text-align: center; margin: 8vh 0 16px; }
 .hero img { border-radius: 22px; }
-.hero-img { width: 100%; max-height: 260px; object-fit: cover; border-radius: var(--radius); margin-top: 14px; }
+.bron-link { color: var(--green); text-decoration: underline; overflow-wrap: anywhere; }
+.hero-img { display: block; width: 100%; max-width: 100%; max-height: 260px; object-fit: cover; border-radius: var(--radius); margin-top: 14px; }
 
 /* Tabbalk: zwevende glazen balk, alleen icoontjes (tekst blijft voor schermlezers) */
 .tabbar {
@@ -552,7 +554,7 @@ button.link.danger-link { color: var(--danger); flex-shrink: 0; }
 .form-img { margin: 0; display: flex; flex-direction: column; gap: 4px; }
 .form-img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
 .stack-sm { display: flex; flex-direction: column; gap: 4px; }
-.image-credit { margin: -6px 0 8px; text-align: right; font-size: 0.75rem; }
+.image-credit { overflow-wrap: anywhere; margin: -6px 0 8px; text-align: right; font-size: 0.75rem; }
 .done-label { color: var(--green); display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
 label.check-row { flex-direction: row; align-items: center; gap: 10px; font-size: 1rem; color: var(--text, inherit); }
 .check-row input { width: 20px; height: 20px; flex: none; margin: 0; }
