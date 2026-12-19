@@ -976,3 +976,7 @@ select.moment-keuze { width: auto; flex: none; }
 .hd-extra { font-size: 0.75rem; }
 .hd-beheer { margin-top: 14px; }
 .hd-beheer .info-rows p { display: flex; align-items: center; gap: 6px; margin: 0; }
+
+/* Omschrijving bij een recept: minstens 5 regels, groeit mee met de tekst (waar de browser dat kan) */
+textarea.omschrijving { min-height: 7.5em; resize: vertical; }
+@supports (field-sizing: content) { textarea.omschrijving { field-sizing: content; max-height: 60vh; } }

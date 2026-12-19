@@ -103,7 +103,7 @@ export default function RecipeForm({ initial, recipeId, onSaved }: Props) {
           </label>
           <label>
             {t('Korte omschrijving')}
-            <textarea rows={2} value={draft.description ?? ''} onChange={(e) => set('description', e.target.value)} />
+            <textarea className="omschrijving" rows={5} value={draft.description ?? ''} onChange={(e) => set('description', e.target.value)} />
           </label>
           <div className="row">
             <label className="grow">
