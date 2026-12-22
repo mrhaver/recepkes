@@ -108,9 +108,10 @@ Antwoord de gebruiker in het **Nederlands**.
 - **Plaatjes:** voorlopig **geen plaatjes opslaan in Supabase** (geen Storage, geen AI-plaatjes): bij recepten alleen
   links naar foto's buiten ons platform (site van het recept, Pexels). Zelf foto's van willekeurige websites kopiëren:
   nee (auteursrecht). De lege bucket `recept-plaatjes` uit een eerdere migratie wordt niet gebruikt.
-- **Feestthema's:** `src/lib/thema.ts` zet `data-thema` op `<html>` op datum (Kerst 6 dec t/m 5 jan, Pasen Palmzondag
-  t/m Tweede Paasdag, datum van Pasen berekend) plus een laag met vallende sneeuw/bloesem; kleuren in `styles.css`.
-  Vooruitkijken: `?thema=pasen` (of `kerst`/`uit`) in het adres. Nieuw thema? Daar toevoegen, met test in `thema.test.ts`.
+- **Feestthema's:** `src/lib/thema.ts` (`THEMAS`: periode, kleuren en figuurtjes per feestdag; bij overlap wint de
+  bovenste; verschuivende dagen worden berekend). Gekozen op datum bij openen en bij terugkomen in de app.
+  Vooruitkijken: `?thema=<naam>` (of `uit`) in het adres. Nieuw thema? Daar toevoegen, met test in `thema.test.ts`.
+  4 mei bewust geen thema.
 - Beta-uiterlijk via `VITE_OMGEVING=beta` (label, naam, kleur) en `beta-icons/` (iconen met BETA-label).
 
 ## Controleren voor je pusht
