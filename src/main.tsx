@@ -10,8 +10,10 @@ import { naarBoven } from './lib/scroll';
 import './lib/install'; // vangt het installatie-event van de browser vroeg op
 import { luisterNaarMeldingen } from './lib/push';
 import { verwerkGedeeld } from './lib/gedeeld';
+import { zetThema } from './lib/thema';
 
 verwerkGedeeld();
+zetThema();
 
 luisterNaarMeldingen();
 

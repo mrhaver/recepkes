@@ -980,3 +980,41 @@ select.moment-keuze { width: auto; flex: none; }
 /* Omschrijving bij een recept: minstens 5 regels, groeit mee met de tekst (waar de browser dat kan) */
 textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 @supports (field-sizing: content) { textarea.omschrijving { field-sizing: content; max-height: 60vh; } }
+
+/* ---------- Feestthema's (src/lib/thema.ts zet data-thema op <html>) ---------- */
+#root { position: relative; z-index: 1; }
+.thema-laag { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.thema-laag span {
+  position: absolute; top: -24px; opacity: 0.55; line-height: 1;
+  animation-name: thema-val; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes thema-val {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(18px, 52vh, 0) rotate(160deg); }
+  to { transform: translate3d(-6px, 105vh, 0) rotate(320deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thema-laag span { animation: none; top: auto; }
+  .thema-laag span:nth-child(odd) { top: 12%; }
+  .thema-laag span:nth-child(even) { top: 58%; }
+}
+
+/* Kerst: dennengroen met kerstrood en een warm lichtje */
+[data-thema='kerst'] {
+  --green: #1f5f3f; --green-dark: #164530; --green-soft: #e4efe6;
+  --bg: #fbf6ef; --border: #eadfd2;
+}
+[data-thema='kerst'] .thema-laag span { color: #9fb6cc; }
+[data-thema='kerst'] .thema-laag span:nth-child(5n) { color: #c9a24a; }
+[data-thema='kerst'] .tab-indicator { background: rgba(166, 27, 41, 0.13); }
+[data-thema='kerst'] .tabbar a.active { color: #a61b29; }
+
+/* Pasen: lentegroen met pasteltinten */
+[data-thema='pasen'] {
+  --green: #3f7a3a; --green-dark: #2d5a2a; --green-soft: #eef6df;
+  --bg: #fcfaf1; --border: #ece6cf;
+}
+[data-thema='pasen'] .thema-laag span { color: #f2b8c6; }
+[data-thema='pasen'] .thema-laag span:nth-child(3n) { color: #f5d77a; }
+[data-thema='pasen'] .thema-laag span:nth-child(3n + 1) { color: #b9d9a6; }
+[data-thema='pasen'] .tab-indicator { background: rgba(232, 166, 58, 0.18); }
