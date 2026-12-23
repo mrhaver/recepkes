@@ -1,6 +1,8 @@
 // Feestthema's: kleuren en een rustige decoratie rond feestdagen, vanzelf op datum (lokale tijd).
 // Vooruitkijken kan met ?thema=carnaval (of een andere naam, of uit) in het adres; dat geldt tot de app sluit.
 
+import { SLEE } from './slee';
+
 /** Paaszondag (gregoriaans, "anonieme" rekenregel). */
 export function paaszondag(jaar: number): Date {
   const a = jaar % 19, b = Math.floor(jaar / 100), c = jaar % 100;
@@ -138,6 +140,22 @@ export function themaOp(datum: Date): Thema | null {
 const VARS = { '--green': 'groen', '--green-dark': 'donker', '--green-soft': 'zacht', '--bg': 'bg', '--border': 'rand', '--thema-accent': 'accent' } as const;
 
 /** Thema op de pagina zetten (of weghalen): kleuren op <html> en een laag met vallende figuurtjes achter de inhoud. */
+/** Af en toe (eerst na een halve minuut, daarna om de 3 à 5 minuten) vliegt de slee voorbij. Stopt als de laag weg is. */
+function planSlee(laag: HTMLElement, wacht: number) {
+  setTimeout(() => {
+    if (!laag.isConnected) return;
+    if (document.visibilityState === 'visible') {
+      const slee = document.createElement('div');
+      slee.className = 'thema-slee';
+      slee.style.top = `calc(env(safe-area-inset-top) + ${1 + Math.random() * 6}vh)`;
+      slee.innerHTML = SLEE;
+      slee.addEventListener('animationend', () => slee.remove());
+      laag.appendChild(slee);
+    }
+    planSlee(laag, (3 + Math.random() * 2) * 60_000);
+  }, wacht);
+}
+
 function pasToe(thema: Thema | null) {
   const html = document.documentElement;
   if ((html.dataset.thema ?? null) === thema) return;
@@ -165,6 +183,7 @@ function pasToe(thema: Thema | null) {
     laag.appendChild(s);
   }
   document.body.prepend(laag);
+  if (thema === 'kerst') planSlee(laag, 30_000);
 }
 
 export function zetThema() {
