@@ -132,7 +132,7 @@ export default function Chef() {
   if (quota?.chat_limit === 0) {
     return (
       <main className="page chat-page">
-        <h1 className="row"><ChefHat size={26} /> {t('Chef')}</h1>
+        <h1 className="row"><ChefHat size={26} /> <span>{t('Chef')}</span></h1>
         <div className="chat-log">
           <div className="bubble assistant">
             {displayName ? t('Hoi {name}!', { name: displayName }) : t('Hoi!')}{' '}
@@ -152,7 +152,7 @@ export default function Chef() {
   return (
     <main className="page chat-page">
       <header className="row between">
-        <h1 className="row"><ChefHat size={26} /> {t('Chef')}</h1>
+        <h1 className="row"><ChefHat size={26} /> <span>{t('Chef')}</span></h1>
         {messages.length > 0 && (
           <button className="link" onClick={() => setMessages([])} disabled={busy}>
             <RotateCcw size={16} /> {t('Nieuw gesprek')}

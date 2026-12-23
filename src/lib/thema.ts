@@ -140,21 +140,25 @@ export function themaOp(datum: Date): Thema | null {
 const VARS = { '--green': 'groen', '--green-dark': 'donker', '--green-soft': 'zacht', '--bg': 'bg', '--border': 'rand', '--thema-accent': 'accent' } as const;
 
 /** Thema op de pagina zetten (of weghalen): kleuren op <html> en een laag met vallende figuurtjes achter de inhoud. */
-/** Af en toe (eerst na een halve minuut, daarna om de 3 à 5 minuten) vliegt de slee voorbij. Stopt als de laag weg is. */
+/** Af en toe (eerst na een halve minuut, daarna ongeveer om de 2 minuten) vliegt de slee schuin voorbij. Stopt als de laag weg is. */
 function planSlee(laag: HTMLElement, wacht: number) {
   setTimeout(() => {
     if (!laag.isConnected) return;
     if (document.visibilityState === 'visible') {
+      // Eén kant bovenaan (daar is hij naast de titel goed te zien), de andere kant wat lager; willekeurig welke
+      const hoog = Math.random() * 0.1 * window.innerHeight;
+      const laagte = (0.12 + Math.random() * 0.23) * window.innerHeight;
+      const [y0, y1] = Math.random() < 0.5 ? [hoog, laagte] : [laagte, hoog];
       const slee = document.createElement('div');
-      // willekeurige hoogte en richting, zodat hij niet steeds op dezelfde plek komt
       slee.className = Math.random() < 0.5 ? 'thema-slee terug' : 'thema-slee';
-      slee.setAttribute('aria-hidden', 'true');
-      slee.style.top = `calc(env(safe-area-inset-top) + ${2 + Math.random() * 68}vh)`;
+      slee.style.setProperty('--y0', `${Math.round(y0)}px`);
+      slee.style.setProperty('--y1', `${Math.round(y1)}px`);
+      slee.style.setProperty('--hoek', `${Math.atan2(y1 - y0, window.innerWidth + 240).toFixed(3)}rad`);
       slee.innerHTML = SLEE;
       slee.addEventListener('animationend', () => slee.remove());
-      document.body.appendChild(slee);
+      laag.appendChild(slee);
     }
-    planSlee(laag, (3 + Math.random() * 2) * 60_000);
+    planSlee(laag, (100 + Math.random() * 40) * 1000);
   }, wacht);
 }
 
