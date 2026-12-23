@@ -111,7 +111,7 @@ Antwoord de gebruiker in het **Nederlands**.
 - **Feestthema's:** `src/lib/thema.ts` (`THEMAS`: periode, kleuren en figuurtjes per feestdag; bij overlap wint de
   bovenste; verschuivende dagen worden berekend). Gekozen op datum bij openen en bij terugkomen in de app.
   Vooruitkijken: `?thema=<naam>` (of `uit`) in het adres. Nieuw thema? Daar toevoegen, met test in `thema.test.ts`.
-  4 mei bewust geen thema.
+  4 mei bewust geen thema. Kerst: mutsje op de laatste letter van `.page h1` (styles.css).
 - Beta-uiterlijk via `VITE_OMGEVING=beta` (label, naam, kleur) en `beta-icons/` (iconen met BETA-label).
 
 ## Controleren voor je pusht

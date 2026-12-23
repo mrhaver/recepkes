@@ -1002,3 +1002,10 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 /* Kleuren per thema staan in src/lib/thema.ts */
 [data-thema] .tab-indicator { background: color-mix(in srgb, var(--thema-accent) 14%, transparent); }
 [data-thema] .tabbar a.active { color: var(--thema-accent); }
+
+/* Kerstmutsje op de laatste letter van de paginatitel (alleen tijdens Kerst). Neemt geen breedte in. */
+[data-thema='kerst'] .page h1::after {
+  content: ''; display: inline-block; width: 0.7em; height: 0.7em;
+  margin: 0 -0.25em 0 -0.45em; vertical-align: 0.52em; transform: rotate(14deg); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 24C7 12 13 5 19 5c5 0 8 4 9 11l-4-3c1 3 1 7 0 11z' fill='%23c1272d'/%3E%3Crect x='2' y='22' width='25' height='7' rx='3.5' fill='%23fff' stroke='%23d9d3c8'/%3E%3Ccircle cx='27.5' cy='17' r='3.8' fill='%23fff' stroke='%23d9d3c8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
