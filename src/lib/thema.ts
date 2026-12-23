@@ -140,7 +140,7 @@ export function themaOp(datum: Date): Thema | null {
 const VARS = { '--green': 'groen', '--green-dark': 'donker', '--green-soft': 'zacht', '--bg': 'bg', '--border': 'rand', '--thema-accent': 'accent' } as const;
 
 /** Thema op de pagina zetten (of weghalen): kleuren op <html> en een laag met vallende figuurtjes achter de inhoud. */
-/** Af en toe (eerst na een halve minuut, daarna ongeveer om de 2 minuten) vliegt de slee schuin voorbij. Stopt als de laag weg is. */
+/** Af en toe (eerst na een halve minuut, daarna ongeveer elke minuut) vliegt de slee voorbij. Stopt als de laag weg is. */
 function planSlee(laag: HTMLElement, wacht: number) {
   setTimeout(() => {
     if (!laag.isConnected) return;
@@ -150,15 +150,25 @@ function planSlee(laag: HTMLElement, wacht: number) {
       const laagte = (0.12 + Math.random() * 0.23) * window.innerHeight;
       const [y0, y1] = Math.random() < 0.5 ? [hoog, laagte] : [laagte, hoog];
       const slee = document.createElement('div');
-      slee.className = Math.random() < 0.5 ? 'thema-slee terug' : 'thema-slee';
-      slee.style.setProperty('--y0', `${Math.round(y0)}px`);
-      slee.style.setProperty('--y1', `${Math.round(y1)}px`);
-      slee.style.setProperty('--hoek', `${Math.atan2(y1 - y0, window.innerWidth + 240).toFixed(3)}rad`);
+      const terug = Math.random() < 0.5;
+      slee.className = terug ? 'thema-slee terug' : 'thema-slee';
       slee.innerHTML = SLEE;
-      slee.addEventListener('animationend', () => slee.remove());
       laag.appendChild(slee);
+      // Slingerroute: een golf bovenop de schuine lijn, met willekeurige hoogte, aantal bochten en beginpunt
+      const breedte = window.innerWidth + 240;
+      const golf = 20 + Math.random() * 22, bochten = 1.2 + Math.random() * 0.7, fase = Math.random() * 2 * Math.PI;
+      const punten = Array.from({ length: 41 }, (_, i) => {
+        const p = i / 40, hoek = 2 * Math.PI * bochten * p + fase;
+        const y = y0 + (y1 - y0) * p + golf * Math.sin(hoek);
+        // de neus volgt de bocht (niet steiler dan ongeveer 25 graden)
+        const helling = (y1 - y0 + golf * 2 * Math.PI * bochten * Math.cos(hoek)) / breedte;
+        const draai = Math.max(-0.45, Math.min(0.45, Math.atan(helling)));
+        return { transform: `translate3d(${(p * breedte - 220).toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${draai.toFixed(3)}rad)` };
+      });
+      const vlucht = slee.animate(punten, { duration: 12_000, fill: 'both', direction: terug ? 'reverse' : 'normal' });
+      vlucht.onfinish = () => slee.remove();
     }
-    planSlee(laag, (100 + Math.random() * 40) * 1000);
+    planSlee(laag, (50 + Math.random() * 20) * 1000);
   }, wacht);
 }
 
