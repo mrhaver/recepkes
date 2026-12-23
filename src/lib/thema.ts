@@ -146,11 +146,13 @@ function planSlee(laag: HTMLElement, wacht: number) {
     if (!laag.isConnected) return;
     if (document.visibilityState === 'visible') {
       const slee = document.createElement('div');
-      slee.className = 'thema-slee';
-      slee.style.top = `calc(env(safe-area-inset-top) + ${1 + Math.random() * 6}vh)`;
+      // willekeurige hoogte en richting, zodat hij niet steeds op dezelfde plek komt
+      slee.className = Math.random() < 0.5 ? 'thema-slee terug' : 'thema-slee';
+      slee.setAttribute('aria-hidden', 'true');
+      slee.style.top = `calc(env(safe-area-inset-top) + ${2 + Math.random() * 68}vh)`;
       slee.innerHTML = SLEE;
       slee.addEventListener('animationend', () => slee.remove());
-      laag.appendChild(slee);
+      document.body.appendChild(slee);
     }
     planSlee(laag, (3 + Math.random() * 2) * 60_000);
   }, wacht);
