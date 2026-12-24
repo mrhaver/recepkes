@@ -30,6 +30,14 @@ export default function Chef() {
   const [progress, setProgress] = useState<string | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const veld = useRef<HTMLTextAreaElement>(null);
+  // Invoerveld groeit mee met de regels; browsers zonder field-sizing (oudere iPhones) doen dat niet zelf
+  useEffect(() => {
+    const el = veld.current;
+    if (!el || CSS.supports('field-sizing', 'content')) return;
+    el.style.height = '40px';
+    el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
+  }, [input]);
 
   useEffect(() => {
     getAiQuota().then(setQuota);
@@ -218,13 +226,16 @@ export default function Chef() {
             <Camera size={20} />
           </button>
           <textarea
+            ref={veld}
             rows={1}
+            enterKeyHint="enter"
             value={input}
             maxLength={2000}
             placeholder={limitReached ? (quota?.period === 'week' ? t('Weeklimiet; link of foto kan nog') : t('Daglimiet; link of foto kan nog')) : t('Vraag of plak een link…')}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
+              // Enter is een nieuwe regel; versturen doe je met de knop (of Ctrl/Cmd+Enter op een toetsenbord)
+              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
                 e.preventDefault();
                 send(input);
               }
