@@ -6,6 +6,7 @@ import { addMeal, addShoppingItem, getAiQuota, listShopping, setRecipeImage, typ
 import { loadChat, pagePath, reportChat, saveChat, sendChat, type ChatAction, type ChatMessage, type ChatRecipe } from '../lib/chat';
 import type { RecipeDraft } from '../import';
 import { photoImporter } from '../import/photo';
+import { toJpegBase64 } from '../import/aiPhoto';
 import { urlImporter } from '../import/url';
 import { ownLinkRoute } from '../lib/links';
 import { plural, t } from '../i18n';
@@ -32,6 +33,8 @@ export default function Chef() {
   const bottom = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const veld = useRef<HTMLTextAreaElement>(null);
+  // Gekozen foto's waarvan nog niet bekend is wat ermee moet
+  const [fotos, setFotos] = useState<File[]>([]);
   // Invoerveld groeit mee met de regels; browsers zonder field-sizing (oudere iPhones) doen dat niet zelf
   useEffect(() => {
     const el = veld.current;
@@ -46,13 +49,14 @@ export default function Chef() {
   useEffect(() => {
     saveChat(householdId, messages);
     bottom.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [householdId, messages, busy]);
+  }, [householdId, messages, busy, fotos]);
 
   const suggestions = [
     t('Ik wil een recept toevoegen'),
     t('Maak een weekmenu voor me'),
     t('Wat zullen we vandaag eten?'),
     t('Geef me een idee voor iets nieuws'),
+    t('Wat kan ik maken met wat ik in huis heb?'),
   ];
 
   /** Recept inlezen van een foto of link en als kaartje in de chat zetten. */
@@ -89,12 +93,19 @@ export default function Chef() {
     const url = findUrl(msg);
     if (url) return importRecipe(msg, (onProgress) => urlImporter.run(url, onProgress));
     if (limitReached) return;
+    await chat(msg);
+  }
+
+  /** Bericht (eventueel met foto's) aan Chefke. */
+  async function chat(msg: string, files: File[] = []) {
     const next: ChatMessage[] = [...messages, { id: newId(), role: 'user', text: msg }];
     setMessages(next);
     setInput('');
     setBusy(true);
     try {
-      const res = await sendChat(next);
+      const images = await Promise.all(files.slice(0, 2).map(async (f) => ({ media_type: 'image/jpeg', data: await toJpegBase64(f) })))
+        .catch(() => { throw new Error(t('Ik kon die foto niet openen. Probeer een andere foto.')); });
+      const res = await sendChat(next, images.length ? images : undefined);
       setMessages((m) => [...m, { id: newId(), role: 'assistant', text: res.reply, actions: res.actions, reported: res.reported }]);
       if (res.quota) setQuota(res.quota);
     } catch (e) {
@@ -123,10 +134,27 @@ export default function Chef() {
     const files = Array.from(list ?? []).slice(0, 4);
     if (fileInput.current) fileInput.current.value = '';
     if (!files.length || busy) return;
+    // Met een vraag erbij getypt: die aan Chefke stellen. Anders eerst kiezen wat er met de foto moet.
+    if (input.trim() && !limitReached) {
+      gebruik('Wat kan ik maken (foto)');
+      chat(`📷 ${input.trim()}`, files);
+    } else setFotos(files);
+  }
+
+  function leesRecept() {
+    const files = fotos;
+    setFotos([]);
     importRecipe(
       plural(files.length, '📷 {n} foto van een recept', '📷 {n} foto’s van een recept'),
       (onProgress) => photoImporter.run(files, onProgress),
     );
+  }
+
+  function watKanIk() {
+    const files = fotos;
+    setFotos([]);
+    gebruik('Wat kan ik maken (foto)');
+    chat(`📷 ${t('Wat kan ik hiermee maken?')}`, files);
   }
 
   const lastAssistantId = [...messages].reverse().find((m) => m.role === 'assistant')?.id;
@@ -173,8 +201,10 @@ export default function Chef() {
     );
   }
 
+  const metKlembord = !input && !busy && !fotos.length && typeof navigator.clipboard?.readText === 'function';
+
   return (
-    <main className="page chat-page">
+    <main className={`page chat-page${metKlembord ? ' met-klembord' : ''}`}>
       <header className="row between">
         <h1 className="row"><ChefHat size={26} /> <span>{t('Chef')}</span></h1>
         {messages.length > 0 && (
@@ -210,6 +240,14 @@ export default function Chef() {
             )}
           </div>
         ))}
+        {fotos.length > 0 && !busy && (
+          <div className="bubble assistant">
+            {t('Wat moet ik met je foto doen?')}
+            <button className="button action-btn" onClick={leesRecept}>{t('Recept inlezen')}</button>
+            <button className="button action-btn" onClick={watKanIk} disabled={limitReached}>{t('Wat kan ik hiermee maken?')}</button>
+            <button className="link small" onClick={() => setFotos([])}>{t('Annuleren')}</button>
+          </div>
+        )}
         {busy && (progress ? (
           <div className="bubble assistant voortgang">
             <span>{progress.label}</span>
@@ -229,7 +267,7 @@ export default function Chef() {
               : t('Nog {n} van {limit} berichten vandaag', { n: quota!.chat_remaining ?? 0, limit: quota!.chat_limit! })}
           </p>
         )}
-        {!input && !busy && typeof navigator.clipboard?.readText === 'function' && (
+        {metKlembord && (
           <button type="button" className="chip klembord" onClick={leesKlembord}>
             <ClipboardPaste size={15} /> {t('Gekopieerde link uitlezen')}
           </button>
@@ -248,8 +286,8 @@ export default function Chef() {
             className="icon-btn ghost"
             disabled={busy}
             onClick={() => fileInput.current?.click()}
-            aria-label={t('Foto van een recept sturen')}
-            title={t('Foto van een recept sturen')}
+            aria-label={t('Foto sturen')}
+            title={t('Foto sturen')}
           >
             <Camera size={20} />
           </button>
@@ -294,6 +332,53 @@ function toDraft(r: ChatRecipe): RecipeDraft {
 
 const dayLabel = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
+
+/** Recepten die (deels) kunnen met wat je in huis hebt; wat mist kan op de boodschappenlijst. */
+function MatchCard({ action }: { action: Extract<ChatAction, { type: 'recipe_matches' }> }) {
+  const householdId = useHouseholdId();
+  const [toegevoegd, setToegevoegd] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function opLijst(m: (typeof action.matches)[number]) {
+    setBusy(true);
+    setError(null);
+    try {
+      const existing = await listShopping();
+      for (const i of m.missing) {
+        await addShoppingItem(householdId, { ingredient_id: null, name: i.name, category: i.category, quantity: null, unit: null }, existing);
+      }
+      setToegevoegd((ids) => [...ids, m.recipe_id]);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="card action-card">
+      <strong><Utensils size={16} /> {t('Dit kun je maken')}</strong>
+      <ul className="plain match-list">
+        {action.matches.map((m) => (
+          <li key={m.recipe_id}>
+            <Link to={`/recepten/${m.recipe_id}`}>{m.title}</Link>
+            <span className="muted small">{t('Je hebt: {lijst}', { lijst: m.matched.join(', ') })}</span>
+            {m.missing.length ? (
+              <span className="muted small">{t('Mist: {lijst}', { lijst: m.missing.map((i) => i.name).join(', ') })}</span>
+            ) : (
+              <span className="small done-label"><Check size={14} /> {t('Je hebt alles')}</span>
+            )}
+            {m.missing.length > 0 && (toegevoegd.includes(m.recipe_id)
+              ? <span className="done-label small"><Check size={14} /> {t('Staat op de lijst')}</span>
+              : <button className="link small" disabled={busy} onClick={() => opLijst(m)}><ShoppingCart size={13} /> {t('Wat mist op de lijst')}</button>)}
+          </li>
+        ))}
+      </ul>
+      {error && <p className="error">{error}</p>}
+    </div>
+  );
+}
 
 /** Kies een van de Pexels-foto's; de link komt meteen bij het recept. */
 function ImageCard({ action, done, onDone }: { action: Extract<ChatAction, { type: 'recipe_image' }>; done: boolean; onDone: () => void }) {
@@ -436,6 +521,8 @@ function ActionCard({ action, done, onDone }: { action: ChatAction; done: boolea
       </div>
     );
   }
+
+  if (action.type === 'recipe_matches') return <MatchCard action={action} />;
 
   return (
     <div className="card action-card">

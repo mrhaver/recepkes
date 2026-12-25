@@ -95,6 +95,10 @@ Antwoord de gebruiker in het **Nederlands**.
 - **Chefke, link van klembord:** knop boven het invoerveld (`leesKlembord` in `Chef.tsx`); voortgangsbalk bij inlezen is een
   schatting (`invokeAi`), de server meldt geen tussenstappen.
 
+- **Chefke, "Wat kan ik maken?":** tool `find_by_ingredients` in `chef-chat`; vergelijken gebeurt zonder AI in
+  `_shared/watkanik.ts` (test `src/lib/watkanik.test.ts`). Foto's gaan mee met het chatbericht (hooguit 2, telt als 1 bericht,
+  niet bewaard).
+
 ## Regels
 - **Vertalingen:** Nederlandse tekst is de sleutel (`t('...')`, `plural(...)`). Elke sleutel moet in
   `src/i18n/brabants.ts` én `src/i18n/zeeuws.ts` (Zeeuws-Vlaams) staan (Brabants is de standaardtaal);

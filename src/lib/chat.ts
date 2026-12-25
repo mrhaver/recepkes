@@ -25,6 +25,8 @@ export type ChatAction =
   | { type: 'shopping'; items: { name: string; quantity: number | null; unit: string; category: string }[] }
   /** Foto's van Pexels bij een bestaand recept */
   | { type: 'recipe_image'; recipe_id: string; title: string; photos: ChatPhoto[] }
+  /** Eigen recepten die (deels) kunnen met wat je in huis hebt */
+  | { type: 'recipe_matches'; have: string[]; matches: { recipe_id: string; title: string; matched: string[]; missing: { name: string; category: string }[] }[] }
   /** Alleen in de app: recept ingelezen van een foto of link die je in de chat stuurde */
   | { type: 'draft'; draft: RecipeDraft };
 
@@ -78,10 +80,10 @@ export class ChatError extends Error {
 const forServer = (history: ChatMessage[]) =>
   history.filter((m) => !m.error).map((m) => ({ role: m.role, text: m.text || (m.actions?.length ? '(voorstel getoond)' : '') }));
 
-export async function sendChat(history: ChatMessage[]): Promise<{ reply: string; actions: ChatAction[]; quota: AiQuota | null; reported: boolean }> {
+export async function sendChat(history: ChatMessage[], images?: { media_type: string; data: string }[]): Promise<{ reply: string; actions: ChatAction[]; quota: AiQuota | null; reported: boolean }> {
   gebruik('Chatbericht aan Chefke');
   const messages = forServer(history);
-  const { data, error } = await supabase.functions.invoke('chef-chat', { body: { messages, lang: getLang() } });
+  const { data, error } = await supabase.functions.invoke('chef-chat', { body: { messages, lang: getLang(), images } });
   if (error) {
     if (error instanceof FunctionsHttpError) {
       if (error.context.status === 404) throw new ChatError(t('De chat is nog niet ingesteld in Supabase.'), 'unavailable');

@@ -251,7 +251,6 @@ export const zeeuws: Record<string, string> = {
   'Vraag of plak een link…': 'Vraag of plak e link…',
   'Stuur me een foto of link (bv. Instagram) van een recept, dan zet ik het voor je klaar.':
     'Stuur me e foto of link (bv. Instagram) van e recept, dan zet ’k ’t voor joe klaor.',
-  'Foto van een recept sturen': 'Foto van e recept sturen',
   'Ik heb het recept "{title}" ingelezen. Kijk het even na en sla het op.':
     '’k ’ebbe ’t recept "{title}" ingelezen. Kiek ’t effen na en sla ’t op.',
   'zonder naam': 'zonder naam',
@@ -862,4 +861,16 @@ export const zeeuws: Record<string, string> = {
   "Op je klembord staat geen link. Kopieer eerst de link van het recept.": "Op je klembord stoat ginne link. Kopieer eest de link van 't recept.",
   "Ik kon je klembord niet lezen. Tik op „Plak” als je telefoon daarom vraagt, of plak de link zelf in het veld.": "'k Kon je klembord nie lezen. Tik op „Plak” as je telefoon dirom vrogt, of plak de link zelf in 't veld.",
   "Ingrediënten en foto erbij zoeken…": "Ingrediënten en foto d'r bie zoeken…",
+  "Wat kan ik maken met wat ik in huis heb?": "Wa kan 'k maeke mee wa 'k in 'uus 'ebbe?",
+  "Wat kan ik hiermee maken?": "Wa kan 'k 'iermee maeke?",
+  "Wat moet ik met je foto doen?": "Wa moe 'k mee je foto doen?",
+  "Recept inlezen": "Recept inleze",
+  "Foto sturen": "Foto stuure",
+  "Dit kun je maken": "Dit kun je maeke",
+  "Je hebt: {lijst}": "Gie 'ebt: {lijst}",
+  "Mist: {lijst}": "Mist: {lijst}",
+  "Je hebt alles": "Gie 'ebt alles",
+  "Staat op de lijst": "Stoat op de lijst",
+  "Wat mist op de lijst": "Wa mist op de lijst",
+  "Ik kon die foto niet openen. Probeer een andere foto.": "'k Kon die foto nie openmaeke. Probeer een aore foto.",
 };

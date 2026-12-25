@@ -509,6 +509,9 @@ button.link.danger-link { color: var(--danger); flex-shrink: 0; }
 .chip { border-radius: 999px; padding: 8px 14px; min-height: 0; font-size: 0.92rem; background: #fff; }
 .chat-page { padding-bottom: 76px; }
 .chat-end { scroll-margin-bottom: calc(var(--tabbar-h) + var(--tabbar-offset) + 86px); }
+/* Extra ruimte voor de knop "Gekopieerde link uitlezen" boven de chatbalk */
+.chat-page.met-klembord .chat-log { padding-bottom: 54px; }
+.chat-page.met-klembord .chat-end { scroll-margin-bottom: calc(var(--tabbar-h) + var(--tabbar-offset) + 140px); }
 /* Chatbalk: zelfde glazen pil als het menu, even breed, er net boven */
 .chat-bar {
   position: fixed; z-index: 9; left: 14px; right: 14px; max-width: 460px; margin: 0 auto;
@@ -1022,3 +1025,8 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 .bubble.voortgang { color: var(--muted); min-width: 240px; }
 .bubble.voortgang progress { width: 100%; height: 8px; accent-color: var(--green); }
 .chip.klembord { display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(40, 30, 20, 0.1); }
+
+/* Chefke: "wat kan ik maken" */
+.match-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; }
+.match-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; list-style: none; }
+.match-list a { font-weight: 600; }
