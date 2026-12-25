@@ -173,7 +173,6 @@ export const zeeuws: Record<string, string> = {
     'Alleen links die mee http:// of https:// beginnen werken.',
   '"{host}" is geen geldig websiteadres.': '"{host}" is gin goed websiteadres.',
   'Pagina ophalen…': 'Pagina op’alen…',
-  'Recept ophalen en lezen…': 'Recept op’alen en lezen…',
   'Plakken lukt niet automatisch. Houd het veld ingedrukt en kies Plakken.':
     'Plakken lukt nie vanzelf. ’Oud ’t veld ingedrukt en kies Plakken.',
   'Dit duurt meestal 5 tot 15 seconden.': 'Dit duurt meestal 5 tot 15 seconden.',
@@ -859,4 +858,8 @@ export const zeeuws: Record<string, string> = {
   "niet afgerond": "nie afgerond",
   "gepauzeerd": "gepauzeerd",
   "Instagram-bericht": "Instagram-bericht",
+  "Gekopieerde link uitlezen": "Gekopieerde link uutlezen",
+  "Op je klembord staat geen link. Kopieer eerst de link van het recept.": "Op je klembord stoat ginne link. Kopieer eest de link van 't recept.",
+  "Ik kon je klembord niet lezen. Tik op „Plak” als je telefoon daarom vraagt, of plak de link zelf in het veld.": "'k Kon je klembord nie lezen. Tik op „Plak” as je telefoon dirom vrogt, of plak de link zelf in 't veld.",
+  "Ingrediënten en foto erbij zoeken…": "Ingrediënten en foto d'r bie zoeken…",
 };

@@ -92,6 +92,9 @@ Antwoord de gebruiker in het **Nederlands**.
   (jsbarcode/qrcode), scannen `src/components/Scanner.tsx` (BarcodeDetector, anders @zxing/browser). Bibliotheken pas laden
   als ze nodig zijn (dynamische import).
 
+- **Chefke, link van klembord:** knop boven het invoerveld (`leesKlembord` in `Chef.tsx`); voortgangsbalk bij inlezen is een
+  schatting (`invokeAi`), de server meldt geen tussenstappen.
+
 ## Regels
 - **Vertalingen:** Nederlandse tekst is de sleutel (`t('...')`, `plural(...)`). Elke sleutel moet in
   `src/i18n/brabants.ts` én `src/i18n/zeeuws.ts` (Zeeuws-Vlaams) staan (Brabants is de standaardtaal);

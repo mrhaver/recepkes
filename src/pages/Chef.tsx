@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CalendarPlus, Camera, Check, ChefHat, Flag, ImageIcon, RotateCcw, Send, ShoppingCart, Utensils } from 'lucide-react';
+import { CalendarPlus, Camera, Check, ChefHat, ClipboardPaste, Flag, ImageIcon, RotateCcw, Send, ShoppingCart, Utensils } from 'lucide-react';
 import { useAuth, useHouseholdId } from '../lib/auth';
 import { addMeal, addShoppingItem, getAiQuota, listShopping, setRecipeImage, type AiQuota } from '../lib/api';
 import { loadChat, pagePath, reportChat, saveChat, sendChat, type ChatAction, type ChatMessage, type ChatRecipe } from '../lib/chat';
@@ -9,6 +9,7 @@ import { photoImporter } from '../import/photo';
 import { urlImporter } from '../import/url';
 import { ownLinkRoute } from '../lib/links';
 import { plural, t } from '../i18n';
+import { gebruik } from '../lib/analytics';
 
 const newId = () => Math.random().toString(36).slice(2);
 
@@ -27,7 +28,7 @@ export default function Chef() {
   const limitReached = quota?.chat_limit != null && quota.chat_remaining === 0;
   // Teller alleen tonen als je bijna door je berichten heen bent
   const quotaLow = quota?.chat_limit != null && (quota.chat_remaining ?? 0) <= 5;
-  const [progress, setProgress] = useState<string | null>(null);
+  const [progress, setProgress] = useState<{ f: number; label: string } | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const veld = useRef<HTMLTextAreaElement>(null);
@@ -60,7 +61,7 @@ export default function Chef() {
     setInput('');
     setBusy(true);
     try {
-      const draft = await run((_f, label) => setProgress(label));
+      const draft = await run((f, label) => setProgress({ f, label }));
       setMessages((m) => [...m, {
         id: newId(),
         role: 'assistant',
@@ -101,6 +102,21 @@ export default function Chef() {
     } finally {
       setBusy(false);
     }
+  }
+
+  /** Link van het klembord lezen. Kan alleen na een tik; een iPhone vraagt dan zelf nog om "Plak". */
+  async function leesKlembord() {
+    const meld = (text: string) => setMessages((m) => [...m, { id: newId(), role: 'assistant', text, error: true }]);
+    let tekst: string;
+    try {
+      tekst = await navigator.clipboard.readText();
+    } catch {
+      return meld(t('Ik kon je klembord niet lezen. Tik op „Plak” als je telefoon daarom vraagt, of plak de link zelf in het veld.'));
+    }
+    const link = findUrl(tekst);
+    if (!link) return meld(t('Op je klembord staat geen link. Kopieer eerst de link van het recept.'));
+    gebruik('Gekopieerde link uitlezen');
+    send(link);
   }
 
   function onPhotos(list: FileList | null) {
@@ -194,7 +210,14 @@ export default function Chef() {
             )}
           </div>
         ))}
-        {busy && <div className="bubble assistant typing">{progress ?? t('Chef denkt na…')}</div>}
+        {busy && (progress ? (
+          <div className="bubble assistant voortgang">
+            <span>{progress.label}</span>
+            <progress max={1} value={progress.f} />
+          </div>
+        ) : (
+          <div className="bubble assistant typing">{t('Chef denkt na…')}</div>
+        ))}
         <div ref={bottom} className="chat-end" />
       </div>
 
@@ -205,6 +228,11 @@ export default function Chef() {
               ? t('Nog {n} van {limit} berichten deze week', { n: quota!.chat_remaining ?? 0, limit: quota!.chat_limit! })
               : t('Nog {n} van {limit} berichten vandaag', { n: quota!.chat_remaining ?? 0, limit: quota!.chat_limit! })}
           </p>
+        )}
+        {!input && !busy && typeof navigator.clipboard?.readText === 'function' && (
+          <button type="button" className="chip klembord" onClick={leesKlembord}>
+            <ClipboardPaste size={15} /> {t('Gekopieerde link uitlezen')}
+          </button>
         )}
         <form className="chat-input" onSubmit={onSubmit}>
           <input

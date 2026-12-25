@@ -43,7 +43,9 @@ export const urlImporter: RecipeImporter = {
     let draft: RecipeDraft;
     let notice: string;
     try {
-      const { recipe, quota } = await invokeAi('recipe-from-url', { url }, t('Recept ophalen en lezen…'), onProgress);
+      // De server meldt geen tussenstappen: de stap volgt de (geschatte) voortgang
+      const stappen = (f: number) => onProgress?.(f, f < 0.35 ? t('Pagina ophalen…') : f < 0.75 ? t('Chefke leest het recept…') : t('Ingrediënten en foto erbij zoeken…'));
+      const { recipe, quota } = await invokeAi('recipe-from-url', { url }, '', stappen);
       draft = aiRecipeToDraft(recipe);
       const left = quota?.url_remaining != null ? ' ' + plural(quota.url_remaining, 'Je huishouden kan vandaag nog {n} link laten lezen.', 'Je huishouden kan vandaag nog {n} links laten lezen.') : '';
       notice = t('Ingelezen door Chefke. Controleer alles even voor je opslaat.') + left;

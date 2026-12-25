@@ -172,7 +172,6 @@ export const brabants: Record<string, string> = {
     'Alleen links die mee http:// of https:// beginnen werken.',
   '"{host}" is geen geldig websiteadres.': '"{host}" is gin goei websiteadres.',
   'Pagina ophalen…': 'Pagina ophalen…',
-  'Recept ophalen en lezen…': 'Recepke ophalen en lezen…',
   'Plakken lukt niet automatisch. Houd het veld ingedrukt en kies Plakken.':
     'Plakken lukt nie vanzelf. Houd het veld ingedrukt en kies Plakken.',
   'Dit duurt meestal 5 tot 15 seconden.': 'Dit duurt meestal 5 tot 15 seconden.',
@@ -842,4 +841,8 @@ export const brabants: Record<string, string> = {
   "niet afgerond": "nie afgerond",
   "gepauzeerd": "gepauzeerd",
   "Instagram-bericht": "Instagram-bericht",
+  "Gekopieerde link uitlezen": "Gekopieerde link uitlezen",
+  "Op je klembord staat geen link. Kopieer eerst de link van het recept.": "Op oew klembord stao gin link. Kopieer irst de link van 't recept.",
+  "Ik kon je klembord niet lezen. Tik op „Plak” als je telefoon daarom vraagt, of plak de link zelf in het veld.": "Ik kos oew klembord nie lezen. Tik op „Plak” as oewen tillefoon daorom vraogt, of plak de link zelf in 't veld.",
+  "Ingrediënten en foto erbij zoeken…": "Ingrediënten en foto d'rbij zoeken…",
 };
