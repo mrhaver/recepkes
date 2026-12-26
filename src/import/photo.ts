@@ -1,7 +1,7 @@
 import { Camera } from 'lucide-react';
 import type { RecipeDraft, RecipeImporter } from './types';
 import { parseRecipeText } from './parseRecipeText';
-import { aiRecipeFromPhotos, AiImportError } from './aiPhoto';
+import { aiRecipeFromPdf, aiRecipeFromPhotos, AiImportError, isPdf } from './aiPhoto';
 import { matchExisting } from './matchIngredients';
 import { listIngredients } from '../lib/api';
 import { plural, t } from '../i18n';
@@ -81,6 +81,17 @@ export async function recognizeText(files: File[], onProgress?: (fraction: numbe
   }
 }
 
+/** Recept uit een PDF. Zonder Chefke (offline) kan dat niet. */
+async function pdfRecipe(file: File, onProgress?: (fraction: number, label: string) => void): Promise<RecipeDraft> {
+  gebruik('Recept uit PDF');
+  if (!navigator.onLine) throw new Error(t('Een PDF inlezen kan alleen met internet.'));
+  const { draft, others } = await aiRecipeFromPdf(file, onProgress);
+  const known = await listIngredients().catch(() => []);
+  draft.ingredients = matchExisting(draft.ingredients, known).map((i, n) => ({ ...i, existing: i.existing || draft.ingredients[n].existing }));
+  const meer = others.length ? ' ' + t('Er staan meer recepten in dit document; die zijn niet ingelezen: {lijst}.', { lijst: others.join(', ') }) : '';
+  return { ...draft, notice: t('Ingelezen door Chefke. Controleer alles even voor je opslaat.') + meer };
+}
+
 /** Gratis tekstherkenning op de telefoon zelf (ook offline). */
 async function ocrRecipe(files: File[], onProgress?: (fraction: number, label: string) => void): Promise<RecipeDraft> {
   const text = await recognizeText(files, onProgress);
@@ -94,14 +105,16 @@ async function ocrRecipe(files: File[], onProgress?: (fraction: number, label: s
 
 export const photoImporter: RecipeImporter = {
   id: 'photo',
-  label: t('Van foto'),
-  description: t('Maak of kies een foto of screenshot van een recept. Chefke leest het uit en koppelt de ingrediënten aan je lijst.'),
+  label: t('Van foto of PDF'),
+  description: t('Maak of kies een foto, screenshot of PDF van een recept. Chefke leest het uit en koppelt de ingrediënten aan je lijst.'),
   icon: Camera,
   input: 'image',
   async run(input, onProgress) {
-    gebruik('Recept van foto');
     const files = Array.isArray(input) ? input : input instanceof File ? [input] : [];
     if (!files.length) throw new Error(t('Geen foto gekozen'));
+    const pdf = files.find(isPdf);
+    if (pdf) return pdfRecipe(pdf, onProgress);
+    gebruik('Recept van foto');
 
     if (!navigator.onLine) {
       const draft = await ocrRecipe(files, onProgress);

@@ -99,6 +99,10 @@ Antwoord de gebruiker in het **Nederlands**.
   `_shared/watkanik.ts` (test `src/lib/watkanik.test.ts`). Foto's gaan mee met het chatbericht (hooguit 2, telt als 1 bericht,
   niet bewaard).
 
+- **Recept uit PDF:** `recipe-from-photo` krijgt `pdf` (base64, hooguit 8 MB). Eerst `countTokens` (te openen, hooguit
+  ongeveer 30 bladzijden), dan leest Chefke; zonder recept (`is_recipe`) telt het niet mee. Bij meer recepten alleen het
+  eerste, de rest noemt hij. Niets wordt bewaard. Word-bestanden kunnen niet.
+
 ## Regels
 - **Vertalingen:** Nederlandse tekst is de sleutel (`t('...')`, `plural(...)`). Elke sleutel moet in
   `src/i18n/brabants.ts` én `src/i18n/zeeuws.ts` (Zeeuws-Vlaams) staan (Brabants is de standaardtaal);

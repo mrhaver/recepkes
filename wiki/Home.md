@@ -49,6 +49,9 @@ Wat we bijhouden en wat we er later mee willen: [Statistieken: ideeën](Statisti
 **Wat kan ik maken?** Typ tegen Chefke wat je in huis hebt, of stuur een foto van je lijstje, koelkast of voorraadkast.
 Hij toont welke van je eigen recepten (bijna) kunnen en zet wat mist op de boodschappenlijst.
 
+**Recept uit PDF:** kies bij Nieuw recept (of via de camera-knop bij Chefke) een PDF van meerdere bladzijden.
+Staat er niets in wat op een recept lijkt, dan zegt de app dat importeren niet lukt.
+
 **Feestthema's:** rond feestdagen (o.a. Carnaval, Pasen, Koningsdag, Sinterklaas en Kerst) krijgt de app vanzelf andere
 kleuren en een rustige versiering.
 

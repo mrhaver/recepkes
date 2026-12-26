@@ -4,7 +4,7 @@ import type { AiQuota } from '../lib/api';
 import type { RecipeDraft } from './types';
 import { getLang, t } from '../i18n';
 
-export type AiErrorCode = 'limit' | 'no_recipe' | 'unavailable' | 'ai_error' | 'invalid_url' | 'blocked' | 'fetch_failed' | 'not_html' | 'no_content';
+export type AiErrorCode = 'limit' | 'no_recipe' | 'too_large' | 'unavailable' | 'ai_error' | 'invalid_url' | 'blocked' | 'fetch_failed' | 'not_html' | 'no_content';
 
 /** Fout van een AI-functie, met code en eventuele extra gegevens uit het antwoord. */
 export class AiImportError extends Error {
@@ -32,6 +32,8 @@ export interface AiRecipe {
   image_credit?: string | null;
   image_options?: { url: string; thumb: string; photographer: string }[];
   source?: string;
+  /** Andere recepten in hetzelfde document (niet ingelezen) */
+  other_recipes?: string[];
 }
 
 export interface AiResponse {

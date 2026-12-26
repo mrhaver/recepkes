@@ -6,7 +6,7 @@ import { addMeal, addShoppingItem, getAiQuota, listShopping, setRecipeImage, typ
 import { loadChat, pagePath, reportChat, saveChat, sendChat, type ChatAction, type ChatMessage, type ChatRecipe } from '../lib/chat';
 import type { RecipeDraft } from '../import';
 import { photoImporter } from '../import/photo';
-import { toJpegBase64 } from '../import/aiPhoto';
+import { isPdf, toJpegBase64 } from '../import/aiPhoto';
 import { urlImporter } from '../import/url';
 import { ownLinkRoute } from '../lib/links';
 import { plural, t } from '../i18n';
@@ -134,6 +134,12 @@ export default function Chef() {
     const files = Array.from(list ?? []).slice(0, 4);
     if (fileInput.current) fileInput.current.value = '';
     if (!files.length || busy) return;
+    const pdf = files.find(isPdf);
+    if (pdf) {
+      setFotos([]);
+      importRecipe(`📄 ${pdf.name}`, (onProgress) => photoImporter.run([pdf], onProgress));
+      return;
+    }
     // Met een vraag erbij getypt: die aan Chefke stellen. Anders eerst kiezen wat er met de foto moet.
     if (input.trim() && !limitReached) {
       gebruik('Wat kan ik maken (foto)');
@@ -276,7 +282,7 @@ export default function Chef() {
           <input
             ref={fileInput}
             type="file"
-            accept="image/*"
+            accept="image/*,application/pdf"
             multiple
             hidden
             onChange={(e) => onPhotos(e.target.files)}
@@ -286,8 +292,8 @@ export default function Chef() {
             className="icon-btn ghost"
             disabled={busy}
             onClick={() => fileInput.current?.click()}
-            aria-label={t('Foto sturen')}
-            title={t('Foto sturen')}
+            aria-label={t('Foto of PDF sturen')}
+            title={t('Foto of PDF sturen')}
           >
             <Camera size={20} />
           </button>

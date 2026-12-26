@@ -129,7 +129,7 @@ export default function NewRecipe() {
       <input
         ref={fileInput}
         type="file"
-        accept="image/*"
+        accept="image/*,application/pdf"
         multiple
         hidden
         onChange={(e) => {
@@ -146,7 +146,7 @@ export default function NewRecipe() {
           <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress.fraction * 100)}>
             <div style={{ width: `${Math.max(4, progress.fraction * 100)}%` }} />
           </div>
-          <span className="muted small">{urlMode ? t('Dit duurt meestal 5 tot 15 seconden.') : t('De foto wordt alleen gelezen, niet bewaard.')}</span>
+          <span className="muted small">{urlMode ? t('Dit duurt meestal 5 tot 15 seconden.') : t('Je bestand wordt alleen gelezen, niet bewaard.')}</span>
         </section>
       ) : urlMode ? (
         <form className="card stack url-form" onSubmit={submitUrl} noValidate>

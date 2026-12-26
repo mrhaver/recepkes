@@ -17,6 +17,28 @@ export async function toJpegBase64(file: File): Promise<string> {
   return canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
 }
 
+export const isPdf = (f: File) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+export const MAX_PDF_BYTES = 8 * 1024 * 1024;
+
+const toBase64 = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
+    reader.onerror = () => reject(new Error(t('Ik kon dit bestand niet openen.')));
+    reader.readAsDataURL(file);
+  });
+
+export async function aiRecipeFromPdf(
+  file: File,
+  onProgress?: (fraction: number, label: string) => void,
+): Promise<{ draft: RecipeDraft; quota: AiQuota | null; others: string[] }> {
+  if (file.size > MAX_PDF_BYTES) throw new Error(t('Deze PDF is te groot (hooguit 8 MB).'));
+  onProgress?.(0.1, t('Document voorbereiden…'));
+  const pdf = await toBase64(file);
+  const { recipe, quota } = await invokeAi('recipe-from-photo', { pdf }, t('Chefke zoekt een recept in het document…'), onProgress);
+  return { draft: aiRecipeToDraft(recipe), quota, others: recipe.other_recipes ?? [] };
+}
+
 export async function aiRecipeFromPhotos(
   files: File[],
   onProgress?: (fraction: number, label: string) => void,
