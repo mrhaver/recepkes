@@ -15,6 +15,8 @@ const GETALLEN: Record<string, number> = {
   elf: 11, twaalf: 12, twintig: 20, half: 0.5, halve: 0.5, anderhalf: 1.5, anderhalve: 1.5,
 };
 
+const BREUKEN: Record<string, number> = { '¼': 0.25, '½': 0.5, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
+
 const EENHEDEN: Record<string, string> = {
   g: 'g', gr: 'g', gram: 'g', grammetjes: 'g', ons: 'ons',
   kg: 'kg', kilo: 'kg', kilos: 'kg', "kilo's": 'kg', kilogram: 'kg',
@@ -31,11 +33,79 @@ const EENHEDEN: Record<string, string> = {
 function getal(woord: string): number | null {
   const w = woord.toLowerCase();
   if (w in GETALLEN) return GETALLEN[w];
-  const s = w.replace(',', '.').replace('½', '.5');
-  if (/^\d+(\.\d+)?$|^\.5$/.test(s)) return Number(s);
+  const s = w.replace(',', '.').replace(/^(\d*)([¼½¾⅓⅔])$/, (_, heel: string, b: string) => String(Number(heel || 0) + BREUKEN[b]));
+  if (/^(\d+(\.\d+)?|\.\d+)$/.test(s)) return Number(s);
   const breuk = s.match(/^(\d+)\/(\d+)$/);
   if (breuk && Number(breuk[2]) > 0) return Number(breuk[1]) / Number(breuk[2]);
   return null;
+}
+
+const eenheid = (woord = '') => EENHEDEN[woord.toLowerCase()];
+
+/** Eén artikel met eventueel een hoeveelheid, voor of achter de naam: "2 liter melk", "melk 2l", "eieren 6x". */
+export function parseRegel(regel: string): BoodschapItem | null {
+  // "melk (2 liter)", "melk - 2", "melk: 2" en "2kg" / "6x" uit elkaar halen
+  const woorden = regel
+    .replace(/[()]/g, ' ')
+    .replace(/\s[-–:]\s|:\s/g, ' ')
+    .replace(/(^|\s)(\d+(?:[.,]\d+)?|\d*[¼½¾⅓⅔])\s?([a-z']+)(?=\s|$)/gi, (heel, voor: string, n: string, w: string) =>
+      eenheid(w) || w.toLowerCase() === 'x' ? `${voor}${n} ${w}` : heel)
+    .replace(/(^|\s)x(\d+)(?=\s|$)/gi, '$1$2 x')
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!woorden.length) return null;
+  let quantity: number | null = null;
+  let unit: string | null = null;
+
+  // Vooraan: "2 kg aardappels", "twee melk", "1 1/2 liter melk". Niet bij "half om half gehakt".
+  if (woorden.length > 1 && woorden[1].toLowerCase() !== 'om') {
+    const n = getal(woorden[0]);
+    if (n !== null) {
+      quantity = n;
+      woorden.shift();
+      const rest = woorden.length > 1 ? getal(woorden[0]) : null;
+      if (rest !== null && rest < 1) {
+        // "een halve" = 0,5; "1 1/2" = 1,5
+        quantity = /^(een|één)$/i.test(regel.trim().split(' ')[0]) ? rest : n + rest;
+        woorden.shift();
+      }
+      if (woorden.length > 1 && woorden[0].toLowerCase() === 'x') woorden.shift();
+    }
+  }
+  if (woorden.length > 1 && eenheid(woorden[0])) {
+    unit = eenheid(woorden.shift()!);
+    quantity ??= 1;
+    if (woorden.length > 1 && woorden[0].toLowerCase() === 'van') woorden.shift(); // "een zak van chips"
+  }
+
+  // Achteraan: "melk 2 liter", "eieren 6", "eieren 6 x"
+  if (quantity === null && woorden.length > 1) {
+    let eind = woorden.length;
+    const laatste = woorden[eind - 1].toLowerCase();
+    const e = eenheid(laatste);
+    if (e || laatste === 'x') eind--;
+    const woord = woorden[eind - 1];
+    const n = eind > 1 ? getal(woord) : null;
+    // uitgeschreven getallen alleen met een eenheid erachter ("melk twee liter")
+    if (n !== null && n > 0 && (e || /^[\d.,/¼½¾⅓⅔]+$/.test(woord))) {
+      quantity = n;
+      unit = e ?? null;
+      woorden.length = eind - 1;
+    }
+  }
+
+  // "een ons" → 100 g
+  if (unit === 'ons') {
+    unit = 'g';
+    quantity = (quantity ?? 1) * 100;
+  }
+  // "een melk" → geen aantal; "1 melk" mag wel
+  if (quantity === 1 && unit === null && /^(een|één)$/i.test(regel.trim().split(' ')[0])) quantity = null;
+  if (quantity === 0) quantity = null;
+
+  const name = woorden.join(' ').replace(/^(de|het)\s+/i, '').replace(/[\s,;]+$/, '').trim().slice(0, 60);
+  if (!name || !/\p{L}/u.test(name) || /^(en|plus|and|ook)$/i.test(name)) return null;
+  return { name, quantity, unit };
 }
 
 /** Zet de tekst om in items. Lege of onzinnige stukken worden overgeslagen. */
@@ -46,49 +116,13 @@ export function parseBoodschappen(tekst: string): BoodschapItem[] {
   s = s.replace(/[.!?]+$/, '');
   s = s.replace(/\s+(op|aan|bij)\s+(de|mijn|ons|onze|m'n)?\s*(boodschappen)?(lijst|lijstje)\s*$/i, '');
 
-  const delen = s.split(/\s*[,;\n+]\s*|\s+(?:en|plus|and)\s+/i);
+  // een komma tussen cijfers ("1,5 liter") scheidt niets
+  const delen = s.split(/\s*(?:[;\n+]|(?<!\d),|,(?!\d))\s*|\s+(?:en|plus|and)\s+/i);
   const items: BoodschapItem[] = [];
   for (const deel of delen) {
-    const woorden = deel.trim().split(' ').filter(Boolean);
-    if (!woorden.length) continue;
-    let quantity: number | null = null;
-    let unit: string | null = null;
-    // "2kg" → "2" "kg"
-    const vast = woorden[0].match(/^(\d+(?:[.,]\d+)?)([a-z]+)$/i);
-    if (vast && EENHEDEN[vast[2].toLowerCase()]) woorden.splice(0, 1, vast[1], vast[2]);
-
-    if (woorden.length > 1) {
-      const n = getal(woorden[0]);
-      if (n !== null) {
-        quantity = n;
-        woorden.shift();
-        // "anderhalve" na een getal komt niet voor; "een halve" wel
-        if (woorden.length > 1 && n === 1 && getal(woorden[0]) === 0.5) {
-          quantity = 0.5;
-          woorden.shift();
-        }
-      }
-    }
-    if (woorden.length > 1) {
-      const e = EENHEDEN[woorden[0].toLowerCase()];
-      if (e) {
-        unit = e;
-        woorden.shift();
-        if (quantity === null) quantity = 1;
-        if (woorden.length > 1 && woorden[0].toLowerCase() === 'van') woorden.shift(); // "een zak van chips"
-      }
-    }
-    // "een ons" → 100 g
-    if (unit === 'ons') {
-      unit = 'g';
-      quantity = (quantity ?? 1) * 100;
-    }
-    // "een melk" → geen aantal; "1 melk" mag wel
-    if (quantity === 1 && unit === null && /^(een|één)$/i.test(deel.trim().split(' ')[0])) quantity = null;
-
-    const name = woorden.join(' ').replace(/^(de|het)\s+/i, '').trim().slice(0, 60);
-    if (!name || !/\p{L}/u.test(name) || /^(en|plus|and|ook)$/i.test(name)) continue;
-    items.push({ name, quantity, unit });
+    const item = parseRegel(deel.trim());
+    if (!item) continue;
+    items.push(item);
     if (items.length >= MAX_ITEMS) break;
   }
   return items;

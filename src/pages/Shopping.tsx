@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Check, Plus, Trash2 } from 'lucide-react';
 import { addShoppingItem, deleteShoppingItems, listIngredients, listShopping, setChecked } from '../lib/api';
 import { useHouseholdId } from '../lib/auth';
-import { formatAmount, parseQuantity } from '../lib/quantity';
+import { formatAmount } from '../lib/quantity';
 import { supabase } from '../lib/supabase';
 import { type ShoppingItem } from '../lib/types';
 import { categoryOrder, useCatalog } from '../lib/catalog';
@@ -12,27 +12,9 @@ import { plural, t } from '../i18n';
 import ShoppingBulk from '../components/ShoppingBulk';
 import { matchItem, type KnownItem } from '../lib/suggest';
 import { raadCategorie } from '../../supabase/functions/_shared/categorie';
+import { parseRegel, type BoodschapItem } from '../../supabase/functions/_shared/boodschappen';
 
-interface Parsed { quantity: number | null; unit: string | null; name: string }
-
-/** "2 kg aardappels" → hoeveelheid 2, eenheid kg, naam aardappels */
-function parseLine(raw: string): Parsed | null {
-  const text = raw.trim();
-  const m = text.match(/^([\d.,/½¼¾⅓⅔ ]+)?\s*([a-zA-Z]{1,6}\s)?\s*(.+)$/);
-  if (!m) return null;
-  let quantity = m[1] ? parseQuantity(m[1]) : null;
-  let unit: string | null = m[2]?.trim() ?? null;
-  let name = m[3].trim();
-  if (quantity == null) {
-    unit = null;
-    name = text;
-  } else if (unit && !['g', 'kg', 'ml', 'dl', 'l', 'el', 'tl', 'stuk', 'stuks', 'blik', 'pak', 'bos', 'zak', 'fles'].includes(unit.toLowerCase())) {
-    name = `${unit} ${name}`;
-    unit = null;
-  }
-  if (quantity === 0) quantity = null;
-  return { quantity, unit, name };
-}
+type Parsed = BoodschapItem;
 
 export default function Shopping() {
   const { categories } = useCatalog();
@@ -170,7 +152,7 @@ export default function Shopping() {
 
   async function add(e: FormEvent) {
     e.preventDefault();
-    const p = parseLine(text);
+    const p = parseRegel(text);
     if (!p) return;
     setText('');
     const m = matchItem(p.name, known, categories);
