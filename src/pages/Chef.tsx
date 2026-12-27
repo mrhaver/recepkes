@@ -6,6 +6,9 @@ import { addMeal, addShoppingItem, getAiQuota, listShopping, setRecipeImage, typ
 import { loadChat, pagePath, reportChat, saveChat, sendChat, type ChatAction, type ChatMessage, type ChatRecipe } from '../lib/chat';
 import type { RecipeDraft } from '../import';
 import { photoImporter } from '../import/photo';
+import { useAsync } from '../lib/useAsync';
+import Aanbiedingen from '../components/Aanbiedingen';
+import { leesAanbiedingInstellingen } from '../lib/aanbiedingen';
 import { isPdf, toJpegBase64 } from '../import/aiPhoto';
 import { urlImporter } from '../import/url';
 import { ownLinkRoute } from '../lib/links';
@@ -35,6 +38,7 @@ export default function Chef() {
   const veld = useRef<HTMLTextAreaElement>(null);
   // Gekozen foto's waarvan nog niet bekend is wat ermee moet
   const [fotos, setFotos] = useState<File[]>([]);
+  const { data: aanbod } = useAsync(() => leesAanbiedingInstellingen(householdId));
   // Invoerveld groeit mee met de regels; browsers zonder field-sizing (oudere iPhones) doen dat niet zelf
   useEffect(() => {
     const el = veld.current;
@@ -57,6 +61,7 @@ export default function Chef() {
     t('Wat zullen we vandaag eten?'),
     t('Geef me een idee voor iets nieuws'),
     t('Wat kan ik maken met wat ik in huis heb?'),
+    ...(aanbod?.aan ? [t('Wat is er in de aanbieding van mijn lijst?')] : []),
   ];
 
   /** Recept inlezen van een foto of link en als kaartje in de chat zetten. */
@@ -339,6 +344,12 @@ function toDraft(r: ChatRecipe): RecipeDraft {
 const dayLabel = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
 
+function OffersCard({ action }: { action: Extract<ChatAction, { type: 'offers' }> }) {
+  const [open, setOpen] = useState<string | null>(action.items[0]?.term ?? null);
+  if (Date.now() - action.opgehaald > 24 * 3600e3) return <p className="muted small">{t('Deze aanbiedingen zijn verlopen; vraag het opnieuw.')}</p>;
+  return <Aanbiedingen items={action.items} open={open} onOpen={setOpen} />;
+}
+
 /** Recepten die (deels) kunnen met wat je in huis hebt; wat mist kan op de boodschappenlijst. */
 function MatchCard({ action }: { action: Extract<ChatAction, { type: 'recipe_matches' }> }) {
   const householdId = useHouseholdId();
@@ -529,6 +540,7 @@ function ActionCard({ action, done, onDone }: { action: ChatAction; done: boolea
   }
 
   if (action.type === 'recipe_matches') return <MatchCard action={action} />;
+  if (action.type === 'offers') return <OffersCard action={action} />;
 
   return (
     <div className="card action-card">

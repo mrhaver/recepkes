@@ -104,7 +104,8 @@ Antwoord de gebruiker in het **Nederlands**.
   eerste, de rest noemt hij. Niets wordt bewaard. Word-bestanden kunnen niet.
 
 - **Aanbiedingen:** Edge Function `aanbiedingen` (bron PrijsProfeet, gratis laag, geen key) voor producten op de lijst en wat
-  vaak gekocht wordt (`household_stats`); koppelen in `_shared/aanbiedingen.ts` (test `src/lib/aanbiedingen.test.ts`), getoond
+  vaak gekocht wordt (`household_stats`); instellingen per huishouden in `offer_settings` (Meer → Aanbiedingen: aan/uit, winkels); ophalen in
+  `_shared/aanbiedingen-ophalen.ts`; Chefke heeft de tool `zoek_aanbiedingen` als het aan staat; koppelen in `_shared/aanbiedingen.ts` (test `src/lib/aanbiedingen.test.ts`), getoond
   op Boodschappen. Voorwaarden: **PrijsProfeet met link vermelden op elk scherm met hun data** (ook gratis commercieel),
   cache hooguit 24 uur (`aanbieding_cache`, 12 uur), niet doorverkopen. Alleen productnamen gaan naar buiten.
 - **Boodschap aanpassen:** potlood/aantal op de regel → `src/components/BoodschapBewerk.tsx`.

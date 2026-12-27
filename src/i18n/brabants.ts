@@ -871,4 +871,13 @@ export const brabants: Record<string, string> = {
   "t/m {datum}": "t/m {datum}",
   "Prijzen kunnen afwijken; kijk bij de winkel.": "Prijzen kunnen afwijken; kijk efkes bij de winkel.",
   "Aanbiedingen via": "Aanbiedingen via",
+  "Deze aanbiedingen zijn verlopen; vraag het opnieuw.": "Deze aanbiedingen zen verlopen; vraog het opnieuw.",
+  "Wat is er in de aanbieding van mijn lijst?": "Wa is er in de aanbieding van mijn lijst?",
+  "Aanbiedingen": "Aanbiedingen",
+  "Aanbiedingen tonen": "Aanbiedingen laote zien",
+  "Op de boodschappenlijst en als je er Chefke naar vraagt. Dit geldt voor je hele huishouden.": "Op de boodschappenlijst en as ge dur Chefke naar vraogt. Dit geldt veur oew hele huishouden.",
+  "Winkels": "Winkels",
+  "Je ziet alleen de aangevinkte winkels.": "Ge ziet alleen de aangevinkte winkels.",
+  "Niets aangevinkt: je ziet alle winkels.": "Niks aangevinkt: ge ziet alle winkels.",
+  "Alle winkels": "Alle winkels",
 };

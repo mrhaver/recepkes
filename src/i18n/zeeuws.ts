@@ -888,4 +888,13 @@ export const zeeuws: Record<string, string> = {
   "t/m {datum}": "t/m {datum}",
   "Prijzen kunnen afwijken; kijk bij de winkel.": "Prieze kunne afwieke; kiek bie de winkel.",
   "Aanbiedingen via": "Anbiedingen via",
+  "Deze aanbiedingen zijn verlopen; vraag het opnieuw.": "Deze anbiedingen bin verlope; vraeg ’t opnieuw.",
+  "Wat is er in de aanbieding van mijn lijst?": "Wa is d’r in de anbieding van m’n lieste?",
+  "Aanbiedingen": "Anbiedingen",
+  "Aanbiedingen tonen": "Anbiedingen laete zieë",
+  "Op de boodschappenlijst en als je er Chefke naar vraagt. Dit geldt voor je hele huishouden.": "Op de boodschappenlieste en as je d’r Chefke nae vraegt. Dit gelt voe je ’ele ’uus’ouwen.",
+  "Winkels": "Winkels",
+  "Je ziet alleen de aangevinkte winkels.": "Je ziet allene de angevinkte winkels.",
+  "Niets aangevinkt: je ziet alle winkels.": "Niks angevinkt: je ziet alle winkels.",
+  "Alle winkels": "Alle winkels",
 };

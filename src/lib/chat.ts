@@ -6,7 +6,7 @@ import type { AiQuota } from './api';
 import { getLang, t } from '../i18n';
 import { gebruik } from './analytics';
 
-export type ChatPage = 'recept_link' | 'recept_foto' | 'recept_zelf' | 'recepten' | 'recept' | 'weekmenu' | 'boodschappen' | 'ingredienten';
+export type ChatPage = 'recept_link' | 'recept_foto' | 'recept_zelf' | 'recepten' | 'recept' | 'weekmenu' | 'boodschappen' | 'ingredienten' | 'aanbiedingen';
 
 export interface ChatRecipe {
   title: string;
@@ -27,6 +27,8 @@ export type ChatAction =
   | { type: 'recipe_image'; recipe_id: string; title: string; photos: ChatPhoto[] }
   /** Eigen recepten die (deels) kunnen met wat je in huis hebt */
   | { type: 'recipe_matches'; have: string[]; matches: { recipe_id: string; title: string; matched: string[]; missing: { name: string; category: string }[] }[] }
+  /** Aanbiedingen (PrijsProfeet) bij een vraag aan Chefke; na 24 uur niet meer tonen */
+  | { type: 'offers'; items: import('./aanbiedingen').AanbiedingItem[]; opgehaald: number }
   /** Alleen in de app: recept ingelezen van een foto of link die je in de chat stuurde */
   | { type: 'draft'; draft: RecipeDraft };
 
@@ -112,5 +114,6 @@ export function pagePath(a: Extract<ChatAction, { type: 'open_page' }>): string 
     case 'weekmenu': return '/weekmenu';
     case 'boodschappen': return '/boodschappen';
     case 'ingredienten': return '/ingredienten';
+    case 'aanbiedingen': return '/aanbiedingen';
   }
 }

@@ -8,6 +8,8 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { kiesTaal, taalVan, vertaalAntwoord } from '../_shared/taal.ts';
 import { laadCatalogus, type Catalogus } from '../_shared/catalogus.ts';
 import { zoekPexels } from '../_shared/plaatjes.ts';
+import { WINKELS } from '../_shared/aanbiedingen.ts';
+import { haalAanbiedingen, leesInstellingen, zoekTermen, type Instellingen } from '../_shared/aanbiedingen-ophalen.ts';
 import { watKanIkMaken, type ReceptMetIngredienten } from '../_shared/watkanik.ts';
 
 const MODEL = 'claude-haiku-5-5';
@@ -36,16 +38,34 @@ class UserError extends Error {
 
 const nullable = (type: string) => ({ anyOf: [{ type }, { type: 'null' }] });
 
-const PAGES = ['recept_link', 'recept_foto', 'recept_zelf', 'recepten', 'recept', 'weekmenu', 'boodschappen', 'ingredienten'];
+const PAGES = ['recept_link', 'recept_foto', 'recept_zelf', 'recepten', 'recept', 'weekmenu', 'boodschappen', 'ingredienten', 'aanbiedingen'];
 
-function tools(c: Catalogus): Anthropic.Tool[] {
+const AANBIEDING_TOOL: Anthropic.Tool = {
+  name: 'zoek_aanbiedingen',
+  description:
+    'Zoek aanbiedingen van deze week bij de supermarkten van het huishouden. Geef producten op als iemand daarnaar vraagt, ' +
+    'of een lege lijst voor wat op hun boodschappenlijst staat en wat ze vaak kopen. De app toont de resultaten als kaart.',
+  strict: true,
+  input_schema: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['producten', 'winkel'],
+    properties: {
+      producten: { type: 'array', items: { type: 'string' }, description: 'Nederlandse productnamen, bv. "koffie"; leeg = eigen boodschappen' },
+      winkel: { anyOf: [{ type: 'string', enum: Object.keys(WINKELS) }, { type: 'null' }], description: 'Alleen als iemand één winkel noemt' },
+    },
+  },
+};
+
+function tools(c: Catalogus, aanbiedingen: boolean): Anthropic.Tool[] {
   return [
+    ...(aanbiedingen ? [AANBIEDING_TOOL] : []),
     {
       name: 'open_page',
       description:
         'Toon een knop naar een pagina in de app. recept_link = recept importeren vanaf een link (geef de url mee als de gebruiker die al noemde), ' +
         'recept_foto = recept van een foto, recept_zelf = zelf intypen, recept = een bestaand recept (geef recipe_id), ' +
-        'recepten / weekmenu / boodschappen / ingredienten = die lijst.',
+        'recepten / weekmenu / boodschappen / ingredienten = die lijst, aanbiedingen = instellingen voor aanbiedingen (aan/uit en winkels).',
       strict: true,
       input_schema: {
         type: 'object',
@@ -331,6 +351,7 @@ async function handle(req: Request): Promise<Response> {
       ...planRows.filter((p) => p.day >= todayIso).map(planLine),
     ].join('\n');
 
+    const inst = await leesInstellingen(userDb, householdId);
     const client = new Anthropic({ apiKey });
     const messages: Anthropic.MessageParam[] = history.map((m) => ({ role: m.role, content: m.text }));
     if (images.length) {
@@ -357,8 +378,9 @@ async function handle(req: Request): Promise<Response> {
           { type: 'text', text: systemPrompt(lang), cache_control: { type: 'ephemeral' } },
           ...(lessons ? [{ type: 'text' as const, text: `Lessen van de beheerder (volg deze altijd op):\n${lessons}` }] : []),
           { type: 'text', text: context },
+          { type: 'text', text: aanbiedingRegels(inst) },
         ],
-        tools: tools(catalogus),
+        tools: tools(catalogus, inst.aan),
         messages,
       });
       inputTokens += res.usage.input_tokens;
@@ -384,6 +406,8 @@ async function handle(req: Request): Promise<Response> {
         }
         const outcome: Outcome = actions.length >= MAX_ACTIONS
           ? { ok: false, msg: 'Genoeg voorstellen voor nu; rond af.' }
+          : block.name === 'zoek_aanbiedingen' && inst.aan
+          ? await offerAction(block.input as Record<string, unknown>, userDb, admin, householdId, inst, catalogus.categories)
           : block.name === 'find_by_ingredients'
           ? await matchAction(block.input as Record<string, unknown>, userDb)
           : block.name === 'propose_recipe_image'
@@ -413,6 +437,28 @@ async function handle(req: Request): Promise<Response> {
 }
 
 type Outcome = { action: Record<string, unknown>; info?: string } | { ok: false; msg: string };
+
+function aanbiedingRegels(inst: Instellingen): string {
+  if (!inst.aan) return 'Aanbiedingen staan voor dit huishouden uit. Vraagt iemand naar aanbiedingen, korting of prijzen: zeg kort dat het aangezet kan worden en geef de knop (open_page aanbiedingen). Noem zelf geen aanbiedingen of prijzen.';
+  const winkels = inst.winkels.map((w) => WINKELS[w]).join(', ') || 'alle winkels';
+  return `Aanbiedingen staan aan (winkels: ${winkels}). Vragen over aanbiedingen of korting beantwoord je met zoek_aanbiedingen. ` +
+    'Noem in je tekst geen prijzen (die staan op de kaart) en verzin er nooit. Vind je niets, zeg dat er nu geen aanbieding gevonden is; dat betekent niet dat die er nergens is. ' +
+    'Gewone prijzen en welke winkel in totaal het goedkoopst is weet je niet.';
+}
+
+// deno-lint-ignore no-explicit-any
+async function offerAction(input: Record<string, unknown>, userDb: any, admin: any, householdId: string, inst: Instellingen, categorieen: string[]): Promise<Outcome> {
+  const producten = (Array.isArray(input.producten) ? input.producten : []).map((p) => String(p).trim()).filter(Boolean);
+  const winkel = typeof input.winkel === 'string' && input.winkel in WINKELS ? input.winkel : null;
+  const termen = await zoekTermen(userDb, householdId, categorieen, producten);
+  if (!termen.length) return { ok: false, msg: 'Er staat niets op de lijst en er is nog geen koopgeschiedenis. Vraag naar welk product.' };
+  const { items, mislukt } = await haalAanbiedingen(admin, termen, winkel ? [winkel] : inst.winkels);
+  if (!items.length) return { ok: false, msg: mislukt ? 'De aanbiedingen zijn nu niet te laden. Zeg dat kort.' : 'Geen aanbiedingen gevonden voor deze producten en winkels.' };
+  return {
+    action: { type: 'offers', items: items.slice(0, 10), opgehaald: Date.now() },
+    info: `Getoond als kaart: ${items.slice(0, 10).map((i) => `${i.term} (${i.aanbiedingen.map((a) => a.winkel).join(', ')})`).join('; ')}. Rond af met een korte zin zonder prijzen.`,
+  };
+}
 
 /** Recepten zoeken bij wat iemand in huis heeft (met de rechten van de gebruiker). */
 // deno-lint-ignore no-explicit-any

@@ -56,6 +56,7 @@ Staat er niets in wat op een recept lijkt, dan zegt de app dat importeren niet l
 
 **Aanbiedingen:** bij Boodschappen zie je aanbiedingen voor wat op je lijst staat en wat je vaak koopt
 (via [PrijsProfeet](https://www.prijsprofeet.nl)). Producten op je lijst met een aanbieding krijgen een label.
+Bij Meer → Aanbiedingen zet je dit aan of uit en kies je je winkels. Staat het aan, dan kun je het ook aan Chefke vragen.
 
 **Feestthema's:** rond feestdagen (o.a. Carnaval, Pasen, Koningsdag, Sinterklaas en Kerst) krijgt de app vanzelf andere
 kleuren en een rustige versiering.

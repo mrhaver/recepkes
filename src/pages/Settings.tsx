@@ -1,4 +1,4 @@
-import { ArrowRightLeft, ChevronRight, CreditCard, Download, Home, Languages, Link2, LayoutGrid, LogOut, Mic, ShieldCheck, Sparkles, UserPlus } from 'lucide-react';
+import { ArrowRightLeft, ChevronRight, CreditCard, Download, Home, Languages, Link2, LayoutGrid, LogOut, Mic, ShieldCheck, Sparkles, Tag, UserPlus } from 'lucide-react';
 import { RONDLEIDING_STARTEN } from '../components/Rondleiding';
 import type { LucideIcon } from 'lucide-react';
 import { Kaart } from '../components/Kaart';
@@ -73,7 +73,7 @@ export default function Settings() {
         <h3>{t('Leden')}</h3>
         <Leden mijnId={session?.user.id} />
         <Link className="button" to="/meedoen"><ArrowRightLeft size={18} /> {t('Overstappen naar een ander huishouden')}</Link>
-        <LinkRijen links={[{ to: '/abonnement', icon: CreditCard, label: t('Abonnement'), extra: quota?.plan_name }]} />
+        <LinkRijen links={[{ to: '/abonnement', icon: CreditCard, label: t('Abonnement'), extra: quota?.plan_name }, { to: '/aanbiedingen', icon: Tag, label: t('Aanbiedingen') }]} />
       </Kaart>
       <Kaart id="taal" titel={<><Languages size={18} /> {t('Taal')}</>} extra={LANGUAGES.find((l) => l.id === getLang())?.label}>
         <label className="field">
