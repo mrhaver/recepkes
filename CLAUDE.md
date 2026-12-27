@@ -92,7 +92,8 @@ Antwoord de gebruiker in het **Nederlands**.
   (jsbarcode/qrcode), scannen `src/components/Scanner.tsx` (BarcodeDetector, anders @zxing/browser). Bibliotheken pas laden
   als ze nodig zijn (dynamische import).
 
-- **Chefke, link van klembord:** knop boven het invoerveld (`leesKlembord` in `Chef.tsx`); voortgangsbalk bij inlezen is een
+- **Chefke, link van klembord:** plak-icoon in de chatbalk (`leesKlembord` in `Chef.tsx`); mag de browser zelf kijken
+  (niet op iPhone), dan alleen een knop als er een link op het klembord staat. voortgangsbalk bij inlezen is een
   schatting (`invokeAi`), de server meldt geen tussenstappen.
 
 - **Chefke, "Wat kan ik maken?":** tool `find_by_ingredients` in `chef-chat`; vergelijken gebeurt zonder AI in

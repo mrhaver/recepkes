@@ -120,6 +120,33 @@ export default function Chef() {
     }
   }
 
+  // Mag de app zelf op het klembord kijken (Android/computer, na toestemming; een iPhone nooit), dan tonen we
+  // de knop alleen als er een link op staat. Anders staat er een klein plak-icoon in de chatbalk.
+  const [klembord, setKlembord] = useState<{ magKijken: boolean; link: string | null }>({ magKijken: false, link: null });
+  const gebruikteLink = useRef<string | null>(null);
+  async function kijkOpKlembord() {
+    try {
+      const status = await navigator.permissions.query({ name: 'clipboard-read' as PermissionName });
+      if (status.state !== 'granted') return setKlembord({ magKijken: false, link: null });
+      const link = findUrl(await navigator.clipboard.readText());
+      setKlembord({ magKijken: true, link: link === gebruikteLink.current ? null : link });
+    } catch {
+      /* niet ondersteund: het icoon blijft */
+    }
+  }
+  useEffect(() => {
+    const kijk = () => {
+      if (document.visibilityState === 'visible') kijkOpKlembord();
+    };
+    kijk();
+    window.addEventListener('focus', kijk);
+    document.addEventListener('visibilitychange', kijk);
+    return () => {
+      window.removeEventListener('focus', kijk);
+      document.removeEventListener('visibilitychange', kijk);
+    };
+  }, []);
+
   /** Link van het klembord lezen. Kan alleen na een tik; een iPhone vraagt dan zelf nog om "Plak". */
   async function leesKlembord() {
     const meld = (text: string) => setMessages((m) => [...m, { id: newId(), role: 'assistant', text, error: true }]);
@@ -132,6 +159,8 @@ export default function Chef() {
     const link = findUrl(tekst);
     if (!link) return meld(t('Op je klembord staat geen link. Kopieer eerst de link van het recept.'));
     gebruik('Gekopieerde link uitlezen');
+    gebruikteLink.current = link;
+    setKlembord((k) => ({ ...k, link: null }));
     send(link);
   }
 
@@ -212,7 +241,8 @@ export default function Chef() {
     );
   }
 
-  const metKlembord = !input && !busy && !fotos.length && typeof navigator.clipboard?.readText === 'function';
+  const kanPlakken = typeof navigator.clipboard?.readText === 'function';
+  const metKlembord = !!klembord.link && !input && !busy && !fotos.length;
 
   return (
     <main className={`page chat-page${metKlembord ? ' met-klembord' : ''}`}>
@@ -302,6 +332,11 @@ export default function Chef() {
           >
             <Camera size={20} />
           </button>
+          {kanPlakken && !klembord.magKijken && (
+            <button type="button" className="icon-btn ghost" disabled={busy} onClick={leesKlembord} aria-label={t('Gekopieerde link uitlezen')} title={t('Gekopieerde link uitlezen')}>
+              <ClipboardPaste size={20} />
+            </button>
+          )}
           <textarea
             ref={veld}
             rows={1}
