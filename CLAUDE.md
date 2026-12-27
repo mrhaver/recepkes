@@ -103,6 +103,12 @@ Antwoord de gebruiker in het **Nederlands**.
   ongeveer 30 bladzijden), dan leest Chefke; zonder recept (`is_recipe`) telt het niet mee. Bij meer recepten alleen het
   eerste, de rest noemt hij. Niets wordt bewaard. Word-bestanden kunnen niet.
 
+- **Aanbiedingen:** Edge Function `aanbiedingen` (bron PrijsProfeet, gratis laag, geen key) voor producten op de lijst en wat
+  vaak gekocht wordt (`household_stats`); koppelen in `_shared/aanbiedingen.ts` (test `src/lib/aanbiedingen.test.ts`), getoond
+  op Boodschappen. Voorwaarden: **PrijsProfeet met link vermelden op elk scherm met hun data** (ook gratis commercieel),
+  cache hooguit 24 uur (`aanbieding_cache`, 12 uur), niet doorverkopen. Alleen productnamen gaan naar buiten.
+- **Boodschap aanpassen:** potlood/aantal op de regel → `src/components/BoodschapBewerk.tsx`.
+
 ## Regels
 - **Vertalingen:** Nederlandse tekst is de sleutel (`t('...')`, `plural(...)`). Elke sleutel moet in
   `src/i18n/brabants.ts` én `src/i18n/zeeuws.ts` (Zeeuws-Vlaams) staan (Brabants is de standaardtaal);

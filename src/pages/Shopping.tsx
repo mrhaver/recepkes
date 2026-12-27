@@ -1,6 +1,6 @@
 import { GroupedListSkeleton } from '../components/Loading';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { Check, Plus, Trash2 } from 'lucide-react';
+import { Check, Plus, Trash2, Pencil, Tag } from 'lucide-react';
 import { addShoppingItem, deleteShoppingItems, listIngredients, listShopping, setChecked } from '../lib/api';
 import { useHouseholdId } from '../lib/auth';
 import { formatAmount } from '../lib/quantity';
@@ -10,6 +10,9 @@ import { categoryOrder, useCatalog } from '../lib/catalog';
 import { useAsync } from '../lib/useAsync';
 import { plural, t } from '../i18n';
 import ShoppingBulk from '../components/ShoppingBulk';
+import BoodschapBewerk from '../components/BoodschapBewerk';
+import Aanbiedingen from '../components/Aanbiedingen';
+import { laadAanbiedingen, type AanbiedingItem } from '../lib/aanbiedingen';
 import { matchItem, type KnownItem } from '../lib/suggest';
 import { raadCategorie } from '../../supabase/functions/_shared/categorie';
 import { parseRegel, type BoodschapItem } from '../../supabase/functions/_shared/boodschappen';
@@ -22,6 +25,21 @@ export default function Shopping() {
   const { data: items, error, reload, setData } = useAsync(listShopping);
   const { data: ingredients } = useAsync(listIngredients);
   const [text, setText] = useState('');
+  const [bewerk, setBewerk] = useState<string | null>(null);
+  const [aanbod, setAanbod] = useState<AanbiedingItem[]>([]);
+  const [aanbodOpen, setAanbodOpen] = useState<string | null>(null);
+  // Opnieuw kijken als er andere producten op de lijst staan
+  const aanbodSleutel = items ? [...new Set(items.filter((i) => !i.checked).map((i) => i.name.toLowerCase()))].sort().join('|') : null;
+  useEffect(() => {
+    if (aanbodSleutel == null) return;
+    let weg = false;
+    const wacht = setTimeout(() => laadAanbiedingen(aanbodSleutel).then((a) => !weg && setAanbod(a)), 800);
+    return () => {
+      weg = true;
+      clearTimeout(wacht);
+    };
+  }, [aanbodSleutel]);
+  const heeftAanbod = useMemo(() => new Set(aanbod.map((a) => a.term)), [aanbod]);
   const [suggestion, setSuggestion] = useState<{ parsed: Parsed; item: KnownItem } | null>(null);
   // Afvinken in stappen: eerst vinkje + doorstrepen, dan dichtschuiven, dan onderaan verschijnen
   const [phase, setPhase] = useState<Record<string, 'checking' | 'leaving'>>({});
@@ -174,6 +192,40 @@ export default function Shopping() {
     else await put(parsed, { id: null, name: parsed.name, category: raadCategorie(parsed.name, categories) ?? 'Overig' });
   }
 
+  // Aantal aantikken (of het potlood) om aan te passen; de rest van de regel vinkt af
+  const rij = (i: ShoppingItem) => (
+    <li key={i.id} className={rowClass(i)}>
+      <div className="li-inner">
+        {bewerk === i.id ? (
+          <BoodschapBewerk item={i} known={known} onClose={() => { setBewerk(null); reload(); }} />
+        ) : (
+          <div className="shop-rij">
+            <label className="check grow">
+              <input type="checkbox" checked={i.checked} onChange={() => toggle(i)} />
+              <span className="grow"><span className="name">{i.name}</span></span>
+            </label>
+            {!i.checked && !filter && heeftAanbod.has(i.name.trim().toLowerCase()) && (
+              <button
+                type="button"
+                className="aanbod-label"
+                onClick={() => {
+                  setAanbodOpen(i.name.trim().toLowerCase());
+                  setTimeout(() => document.getElementById('aanbiedingen')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                }}
+              >
+                <Tag size={12} /> {t('Aanbieding')}
+              </button>
+            )}
+            <button type="button" className="link pas-aan" onClick={() => setBewerk(i.id)} aria-label={t('{naam} aanpassen', { naam: i.name })}>
+              {formatAmount(i.quantity, i.unit) && <span className="muted">{formatAmount(i.quantity, i.unit)}</span>}
+              <Pencil size={15} />
+            </button>
+          </div>
+        )}
+      </div>
+    </li>
+  );
+
   return (
     <main className="page">
       <header className="row between">
@@ -250,17 +302,7 @@ export default function Shopping() {
           <div className="li-inner">
           <h3 className="cat">{cat}</h3>
           <ul className="list">
-            {list.map((i) => (
-              <li key={i.id} className={rowClass(i)}>
-                <div className="li-inner">
-                  <label className="check">
-                    <input type="checkbox" checked={i.checked} onChange={() => toggle(i)} />
-                    <span className="grow"><span className="name">{i.name}</span></span>
-                    <span className="muted">{formatAmount(i.quantity, i.unit)}</span>
-                  </label>
-                </div>
-              </li>
-            ))}
+            {list.map((i) => rij(i))}
           </ul>
           </div>
         </section>
@@ -281,20 +323,11 @@ export default function Shopping() {
             </button>
           </div>
           <ul className="list done">
-            {done.map((i) => (
-              <li key={i.id} className={rowClass(i)}>
-                <div className="li-inner">
-                  <label className="check">
-                    <input type="checkbox" checked onChange={() => toggle(i)} />
-                    <span className="grow"><span className="name">{i.name}</span></span>
-                    <span className="muted">{formatAmount(i.quantity, i.unit)}</span>
-                  </label>
-                </div>
-              </li>
-            ))}
+            {done.map((i) => rij(i))}
           </ul>
         </section>
       )}
+      {!filter && <Aanbiedingen items={aanbod} open={aanbodOpen} onOpen={setAanbodOpen} />}
     </main>
   );
 }

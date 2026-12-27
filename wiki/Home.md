@@ -52,6 +52,11 @@ Hij toont welke van je eigen recepten (bijna) kunnen en zet wat mist op de boods
 **Recept uit PDF:** kies bij Nieuw recept (of via de camera-knop bij Chefke) een PDF van meerdere bladzijden.
 Staat er niets in wat op een recept lijkt, dan zegt de app dat importeren niet lukt.
 
+**Boodschap aanpassen:** tik op het potlood om naam, aantal of eenheid te wijzigen of het product weg te halen.
+
+**Aanbiedingen:** bij Boodschappen zie je aanbiedingen voor wat op je lijst staat en wat je vaak koopt
+(via [PrijsProfeet](https://www.prijsprofeet.nl)). Producten op je lijst met een aanbieding krijgen een label.
+
 **Feestthema's:** rond feestdagen (o.a. Carnaval, Pasen, Koningsdag, Sinterklaas en Kerst) krijgt de app vanzelf andere
 kleuren en een rustige versiering.
 

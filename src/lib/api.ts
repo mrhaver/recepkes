@@ -230,6 +230,11 @@ export async function addRecipeToShopping(householdId: string, recipe: Recipe, s
   }
 }
 
+export async function updateShoppingItem(id: string, patch: Partial<Pick<ShoppingItem, 'name' | 'quantity' | 'unit' | 'category' | 'ingredient_id'>>) {
+  gebruik('Boodschap aangepast');
+  check(await supabase.from('shopping_items').update(patch).eq('id', id));
+}
+
 export async function setChecked(id: string, checked: boolean) {
   check(await supabase.from('shopping_items').update({ checked }).eq('id', id));
 }

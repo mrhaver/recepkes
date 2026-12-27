@@ -879,4 +879,13 @@ export const zeeuws: Record<string, string> = {
   "Maak of kies een foto, screenshot of PDF van een recept. Chefke leest het uit en koppelt de ingrediënten aan je lijst.": "Maek of kies een foto, screenshot of PDF van een recept. Chefke leest ’t uut en koppelt de ingrediënten an je lieste.",
   "Je bestand wordt alleen gelezen, niet bewaard.": "Je bestand wor allene gelezen, nie bewaerd.",
   "Foto of PDF sturen": "Foto of PDF stuure",
+  "Vul bij het aantal een getal in.": "Vul bie ’t aantal een getal in.",
+  "Aantal": "Aantal",
+  "Van de lijst halen": "Van de lieste aele",
+  "{naam} aanpassen": "{naam} anpasse",
+  "Aanbieding": "Anbieding",
+  "Aanbiedingen voor jou": "Anbiedingen voe joe",
+  "t/m {datum}": "t/m {datum}",
+  "Prijzen kunnen afwijken; kijk bij de winkel.": "Prieze kunne afwieke; kiek bie de winkel.",
+  "Aanbiedingen via": "Anbiedingen via",
 };

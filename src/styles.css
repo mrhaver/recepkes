@@ -1030,3 +1030,24 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 .match-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; }
 .match-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; list-style: none; }
 .match-list a { font-weight: 600; }
+
+/* Boodschap aanpassen */
+.shop-rij { display: flex; align-items: center; }
+.shop-rij .check { min-width: 0; }
+.shop-rij .pas-aan { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; flex-shrink: 0; }
+.boodschap-bewerk { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+.boodschap-bewerk input, .boodschap-bewerk select { min-width: 0; }
+.boodschap-bewerk .aantal { flex: 1; width: 0; }
+.boodschap-bewerk select { flex: 0 0 130px; width: 130px; }
+.aanbiedingen { scroll-margin-top: 12px; margin-top: 16px; }
+.is-checked .shop-rij .name { background-size: 100% 1.5px; color: var(--muted); }
+
+/* Aanbiedingen op de boodschappenlijst */
+.aanbiedingen { display: flex; flex-direction: column; gap: 6px; }
+.aanbiedingen h3 { display: flex; align-items: center; gap: 6px; margin: 0; }
+.aanbiedingen ul { margin: 0; padding: 0; list-style: none; }
+.aanbieding-kop { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; text-align: left; }
+.aanbieding-lijst { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 8px 24px !important; }
+.aanbieding-lijst li { display: flex; flex-direction: column; gap: 1px; overflow-wrap: anywhere; }
+.aanbiedingen .actie, .aanbod-label { background: #fdecc8; color: #7a4a00; border-radius: 999px; padding: 2px 8px; font-size: 0.75rem; }
+.aanbod-label { display: inline-flex; align-items: center; gap: 4px; border: 0; min-height: 26px; flex-shrink: 0; }

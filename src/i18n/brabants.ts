@@ -862,4 +862,13 @@ export const brabants: Record<string, string> = {
   "Maak of kies een foto, screenshot of PDF van een recept. Chefke leest het uit en koppelt de ingrediënten aan je lijst.": "Maok of kies een foto, screenshot of PDF van een recepke. Chefke leest het uit en koppelt de ingrediënten aan oew lijst.",
   "Je bestand wordt alleen gelezen, niet bewaard.": "Oew bestand wordt alleen gelezen, nie bewaard.",
   "Foto of PDF sturen": "Foto of PDF sturen",
+  "Vul bij het aantal een getal in.": "Vul bij het aantal 'n getal in.",
+  "Aantal": "Aantal",
+  "Van de lijst halen": "Van de lijst haole",
+  "{naam} aanpassen": "{naam} aanpassen",
+  "Aanbieding": "Aanbieding",
+  "Aanbiedingen voor jou": "Aanbiedingen veur oe",
+  "t/m {datum}": "t/m {datum}",
+  "Prijzen kunnen afwijken; kijk bij de winkel.": "Prijzen kunnen afwijken; kijk efkes bij de winkel.",
+  "Aanbiedingen via": "Aanbiedingen via",
 };
