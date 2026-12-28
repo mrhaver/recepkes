@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Gift, CalendarPlus, Camera, Check, ChefHat, ClipboardPaste, Flag, ImageIcon, RotateCcw, Send, ShoppingCart, Utensils } from 'lucide-react';
+import { Gift, CalendarPlus, Camera, Check, ClipboardPaste, Flag, ImageIcon, RotateCcw, Send, ShoppingCart, Utensils } from 'lucide-react';
 import { useAuth, useHouseholdId } from '../lib/auth';
 import { addMeal, addShoppingItem, getAiQuota, listShopping, setRecipeImage, type AiQuota } from '../lib/api';
 import { loadChat, pagePath, reportChat, saveChat, sendChat, type ChatAction, type ChatMessage, type ChatRecipe } from '../lib/chat';
@@ -226,7 +226,7 @@ export default function Chef() {
   if (quota?.chat_limit === 0) {
     return (
       <main className="page chat-page">
-        <h1 className="row"><ChefHat size={26} /> <span>{t('Chef')}</span></h1>
+        <h1>{t('Chef')}</h1>
         <div className="chat-log">
           <div className="bubble assistant">
             {displayName ? t('Hoi {name}!', { name: displayName }) : t('Hoi!')}{' '}
@@ -249,7 +249,7 @@ export default function Chef() {
   return (
     <main className={`page chat-page${metKlembord ? ' met-klembord' : ''}`}>
       <header className="row between">
-        <h1 className="row"><ChefHat size={26} /> <span>{t('Chef')}</span></h1>
+        <h1>{t('Chef')}</h1>
         {messages.length > 0 && (
           <button className="link" onClick={() => setMessages([])} disabled={busy}>
             <RotateCcw size={16} /> {t('Nieuw gesprek')}

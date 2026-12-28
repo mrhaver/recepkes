@@ -1,4 +1,4 @@
-import { Gift, Share2 } from 'lucide-react';
+import { Share2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { perGroep, wrappedOpen } from '../../supabase/functions/_shared/uitgaven';
 import { leesBonnen } from '../lib/uitgaven';
@@ -40,7 +40,7 @@ export default function Wrapped() {
   if (!open) {
     return (
       <main className="page">
-        <h1><Gift size={26} /> {t('Recepkes Wrapped')}</h1>
+        <h1>{t('Recepkes Wrapped')}</h1>
         <p>{t('Je jaaroverzicht staat vanaf 25 december klaar.')}</p>
       </main>
     );
@@ -86,7 +86,6 @@ export default function Wrapped() {
   return (
     <main className="page wrapped">
       <header className="wrapped-kop">
-        <Gift size={34} />
         <h1>{t('Recepkes Wrapped')} {jaar}</h1>
         <p>{household?.name}</p>
       </header>

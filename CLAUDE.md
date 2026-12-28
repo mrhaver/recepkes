@@ -120,6 +120,8 @@ Antwoord de gebruiker in het **Nederlands**.
 - **Boodschap aanpassen:** potlood/aantal op de regel → `src/components/BoodschapBewerk.tsx`.
 
 ## Regels
+- **Paginatitels zonder icoon** (afspraak met de eigenaar): een `<h1>` is alleen tekst, ook op nieuwe pagina's. Iconen in het
+  menu, knoppen en kaartkopjes mogen wel.
 - **Vertalingen:** Nederlandse tekst is de sleutel (`t('...')`, `plural(...)`). Elke sleutel moet in
   `src/i18n/brabants.ts` én `src/i18n/zeeuws.ts` (Zeeuws-Vlaams) staan (Brabants is de standaardtaal);
   `src/i18n/i18n.test.ts` controleert dat. Chefke en de Edge Functions kennen ook `zeeuws` (`_shared/taal.ts`).
