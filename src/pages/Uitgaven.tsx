@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Camera, Lightbulb, Receipt, Trash2, X } from 'lucide-react';
+import { Camera, Lightbulb, ReceiptEuro, Trash2, X } from 'lucide-react';
 import {
   laatstePeriodes, perGroep, periodeSleutel, rond, type Bon, type Groep, type Periode, type Tip,
 } from '../../supabase/functions/_shared/uitgaven';
@@ -62,7 +62,7 @@ export default function Uitgaven() {
 
   return (
     <main className="page">
-      <h1><Receipt size={26} /> {t('Uitgaven')}</h1>
+      <h1><ReceiptEuro size={26} /> {t('Uitgaven')}</h1>
       {(error || fout) && <p className="error">{fout ?? error}</p>}
 
       {concept ? (

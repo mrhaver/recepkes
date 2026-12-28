@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { ChevronLeft, Gift, Receipt, Sparkles, Tag } from 'lucide-react';
+import { ChevronLeft, Gift, ReceiptEuro, Sparkles, Tag } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { wrappedOpen } from '../../supabase/functions/_shared/uitgaven';
 import { toISODate } from '../lib/dates';
@@ -19,7 +19,7 @@ export default function Nieuw() {
       </header>
       <h1><Sparkles size={26} /> {t('Wat is er nieuw')}</h1>
 
-      <Kaart icoon={<Receipt size={18} />} titel={t('Uitgaven')} naar="/uitgaven" knop={t('Scan je eerste bon')}
+      <Kaart icoon={<ReceiptEuro size={18} />} titel={t('Uitgaven')} naar="/uitgaven" knop={t('Scan je eerste bon')}
         uitleg={t('Maak een foto van je kassabon en zie per week, maand of jaar wat je uitgeeft, en waaraan. Chefke denkt mee over besparen.')}>
         <div className="nieuw-staven">{[35, 60, 45, 80, 55, 100].map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}</div>
       </Kaart>
