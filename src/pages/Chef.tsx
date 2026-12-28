@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CalendarPlus, Camera, Check, ChefHat, ClipboardPaste, Flag, ImageIcon, RotateCcw, Send, ShoppingCart, Utensils } from 'lucide-react';
+import { Gift, CalendarPlus, Camera, Check, ChefHat, ClipboardPaste, Flag, ImageIcon, RotateCcw, Send, ShoppingCart, Utensils } from 'lucide-react';
 import { useAuth, useHouseholdId } from '../lib/auth';
 import { addMeal, addShoppingItem, getAiQuota, listShopping, setRecipeImage, type AiQuota } from '../lib/api';
 import { loadChat, pagePath, reportChat, saveChat, sendChat, type ChatAction, type ChatMessage, type ChatRecipe } from '../lib/chat';
 import type { RecipeDraft } from '../import';
 import { photoImporter } from '../import/photo';
+import { toISODate } from '../lib/dates';
 import { useAsync } from '../lib/useAsync';
+import { wrappedOpen } from '../../supabase/functions/_shared/uitgaven';
 import Aanbiedingen from '../components/Aanbiedingen';
 import { leesAanbiedingInstellingen } from '../lib/aanbiedingen';
 import { isPdf, toJpegBase64 } from '../import/aiPhoto';
@@ -261,6 +263,9 @@ export default function Chef() {
           <div className="muted small">{t('Ik kan je helpen met recepten toevoegen, een weekmenu maken, ideeën en de boodschappenlijst.')}</div>
           <div className="muted small">{t('Stuur me een foto of link (bv. Instagram) van een recept, dan zet ik het voor je klaar.')}</div>
         </div>
+        {messages.length === 0 && wrappedOpen(toISODate(new Date())) && (
+          <Link className="button wrapped-knop" to="/wrapped"><Gift size={18} /> {t('Jullie Recepkes Wrapped staat klaar')}</Link>
+        )}
         {messages.length === 0 && (
           <div className="chips">
             {suggestions.map((s) => (

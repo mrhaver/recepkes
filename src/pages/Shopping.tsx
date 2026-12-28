@@ -12,7 +12,7 @@ import { plural, t } from '../i18n';
 import ShoppingBulk from '../components/ShoppingBulk';
 import BoodschapBewerk from '../components/BoodschapBewerk';
 import Aanbiedingen from '../components/Aanbiedingen';
-import { laadAanbiedingen, type AanbiedingItem } from '../lib/aanbiedingen';
+import { laadAanbiedingen, leesAanbiedingInstellingen, type AanbiedingItem } from '../lib/aanbiedingen';
 import { matchItem, type KnownItem } from '../lib/suggest';
 import { raadCategorie } from '../../supabase/functions/_shared/categorie';
 import { parseRegel, type BoodschapItem } from '../../supabase/functions/_shared/boodschappen';
@@ -28,18 +28,31 @@ export default function Shopping() {
   const [bewerk, setBewerk] = useState<string | null>(null);
   const [aanbod, setAanbod] = useState<AanbiedingItem[]>([]);
   const [aanbodOpen, setAanbodOpen] = useState<string | null>(null);
+  const [aanbodLaadt, setAanbodLaadt] = useState(true);
+  // Staat de functie uit, dan ook geen laadblok laten zien
+  const { data: aanbodInst } = useAsync(() => leesAanbiedingInstellingen(householdId), [householdId]);
   // Opnieuw kijken als er andere producten op de lijst staan
   const aanbodSleutel = items ? [...new Set(items.filter((i) => !i.checked).map((i) => i.name.toLowerCase()))].sort().join('|') : null;
   useEffect(() => {
     if (aanbodSleutel == null) return;
     let weg = false;
-    const wacht = setTimeout(() => laadAanbiedingen(aanbodSleutel).then((a) => !weg && setAanbod(a)), 800);
+    setAanbodLaadt(true);
+    const wacht = setTimeout(() => laadAanbiedingen(aanbodSleutel).then((a) => {
+      if (weg) return;
+      setAanbod(a);
+      setAanbodLaadt(false);
+    }), 800);
     return () => {
       weg = true;
       clearTimeout(wacht);
     };
   }, [aanbodSleutel]);
-  const heeftAanbod = useMemo(() => new Set(aanbod.map((a) => a.term)), [aanbod]);
+  // Meteen bijwerken: wat van de lijst af is valt weg, ook als de nieuwe aanbiedingen nog onderweg zijn
+  const actueel = useMemo(() => {
+    const opLijst = new Set((aanbodSleutel ?? '').split('|'));
+    return aanbod.filter((a) => !a.opLijst || opLijst.has(a.term.trim()));
+  }, [aanbod, aanbodSleutel]);
+  const heeftAanbod = useMemo(() => new Set(actueel.map((a) => a.term)), [actueel]);
   const [suggestion, setSuggestion] = useState<{ parsed: Parsed; item: KnownItem } | null>(null);
   // Afvinken in stappen: eerst vinkje + doorstrepen, dan dichtschuiven, dan onderaan verschijnen
   const [phase, setPhase] = useState<Record<string, 'checking' | 'leaving'>>({});
@@ -327,7 +340,7 @@ export default function Shopping() {
           </ul>
         </section>
       )}
-      {!filter && <Aanbiedingen items={aanbod} open={aanbodOpen} onOpen={setAanbodOpen} />}
+      {!filter && <Aanbiedingen items={actueel} laadt={aanbodLaadt && !!aanbodInst?.aan} groepen open={aanbodOpen} onOpen={setAanbodOpen} />}
     </main>
   );
 }

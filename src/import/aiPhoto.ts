@@ -5,10 +5,10 @@ import { t } from '../i18n';
 
 export { AiImportError } from './aiInvoke';
 
-/** Foto verkleinen naar max 1568px (meer helpt de AI niet) en als JPEG base64 teruggeven. */
-export async function toJpegBase64(file: File): Promise<string> {
+/** Foto verkleinen naar max 1568px (voor recepten helpt meer niet) en als JPEG base64 teruggeven. */
+export async function toJpegBase64(file: File, max = 1568): Promise<string> {
   const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const scale = Math.min(1, 1568 / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
@@ -20,7 +20,7 @@ export async function toJpegBase64(file: File): Promise<string> {
 export const isPdf = (f: File) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
 export const MAX_PDF_BYTES = 8 * 1024 * 1024;
 
-const toBase64 = (file: File) =>
+export const toBase64 = (file: File) =>
   new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');

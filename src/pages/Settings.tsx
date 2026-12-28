@@ -1,8 +1,10 @@
-import { ArrowRightLeft, ChevronRight, CreditCard, Download, Home, Languages, Link2, LayoutGrid, LogOut, Mic, ShieldCheck, Sparkles, Tag, UserPlus } from 'lucide-react';
+import { ArrowRightLeft, ChevronRight, CreditCard, Download, Home, Languages, Link2, LayoutGrid, Gift, LogOut, Mic, ShieldCheck, Sparkles, Tag, UserPlus } from 'lucide-react';
 import { RONDLEIDING_STARTEN } from '../components/Rondleiding';
 import type { LucideIcon } from 'lucide-react';
 import { Kaart } from '../components/Kaart';
 import { Link } from 'react-router-dom';
+import { wrappedOpen } from '../../supabase/functions/_shared/uitgaven';
+import { toISODate } from '../lib/dates';
 import { useCatalog } from '../lib/catalog';
 import { MAX_NAV, NAV_ITEMS, setNav, useNav } from '../lib/nav';
 import { useAuth } from '../lib/auth';
@@ -42,6 +44,9 @@ export default function Settings() {
   return (
     <main className="page">
       <h1>{t('Meer')}</h1>
+      {wrappedOpen(toISODate(new Date())) && (
+        <Link className="button wrapped-knop" to="/wrapped"><Gift size={18} /> {t('Jullie Recepkes Wrapped staat klaar')}</Link>
+      )}
       <Kaart id="menu" standaardOpen titel={<><LayoutGrid size={18} /> {t('Menu')}</>}>
         {NAV_ITEMS.some((i) => !inNav(i.id)) && (
           <LinkRijen links={NAV_ITEMS.filter((i) => !inNav(i.id)).map((i) => ({ to: i.path, icon: i.icon, label: i.label() }))} />

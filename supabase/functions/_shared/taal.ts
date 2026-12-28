@@ -67,6 +67,10 @@ const VAST: Record<string, string> = {
   'Stripe gaf een fout. Probeer het later nog eens.': 'Stripe deed moeilijk. Probeer het straks nog ’s.',
   'Plak een lijstje of kies een foto.': 'Plak unne lijst of kies unne foto.',
   'Ik vond er geen boodschappen in.': 'Ik vond er gin boodschappen in.',
+  'Kies een foto of PDF van de bon.': 'Kies unne foto of PDF van de bon.',
+  'Ik zie hier geen kassabon in. Probeer een scherpere foto.': 'Ik zie hier gin kassabon in. Probeer unne scherpere foto.',
+  'Deze PDF is te lang voor een kassabon.': 'Deze PDF is te lang vur unne kassabon.',
+  'Scan eerst minstens 3 bonnen, dan kan ik zinnige tips geven.': 'Scan irst minstens 3 bonnen, dan kan ik zinnige tips geven.',
   'Er ging iets mis bij het lezen. Probeer het nog eens.': 'Er ging iets mis bij ’t lezen. Probeer het nog ’s.',
   'Meldingen zijn nog niet ingesteld.': 'Meldingen staan nog nie aan.',
 };
@@ -101,6 +105,10 @@ const ZEEUWS: Record<string, string> = {
   'Stripe gaf een fout. Probeer het later nog eens.': 'Stripe deed moeilijk. Probeer ’t straks nog ’s.',
   'Plak een lijstje of kies een foto.': 'Plak e lijstje of kies e foto.',
   'Ik vond er geen boodschappen in.': '’k Vond er gin commissies in.',
+  'Kies een foto of PDF van de bon.': 'Kies e foto of PDF van de bon.',
+  'Ik zie hier geen kassabon in. Probeer een scherpere foto.': '’k Zie ’ier gin kassabon in. Probeer e scherpere foto.',
+  'Deze PDF is te lang voor een kassabon.': 'Deze PDF is te lank voe een kassabon.',
+  'Scan eerst minstens 3 bonnen, dan kan ik zinnige tips geven.': 'Scan eest minstens 3 bonnen, dan kan ’k zinnige tips geven.',
   'Er ging iets mis bij het lezen. Probeer het nog eens.': 'Er gieng iets mis bie ’t lezen. Probeer ’t nog ’s.',
   'Meldingen zijn nog niet ingesteld.': 'Meldingen staon nog nie aan.',
 };

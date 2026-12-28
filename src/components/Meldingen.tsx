@@ -20,8 +20,9 @@ const LABELS: Record<Soort, () => string> = {
   vandaag: () => t('Wat jullie vanavond eten: het diner uit het weekmenu (rond 15:00)'),
   herinnering: () => t('Een seintje als je een tijdje niet in de app bent geweest'),
   aanvraag: () => t('Iemand vraagt om mee te doen (als je beheerder bent)'),
+  uitgaven: () => t('Wat jullie aan boodschappen uitgaven (eind van de week en de maand)'),
 };
-const ORDE: Soort[] = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'aanvraag', 'vandaag', 'herinnering'];
+const ORDE: Soort[] = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'aanvraag', 'vandaag', 'uitgaven', 'herinnering'];
 const DAGEN = [2, 3, 5, 7, 14];
 
 /** Instellingen → Meldingen: aan/uit op dit toestel en welke soorten je wilt krijgen. */

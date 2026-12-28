@@ -8,6 +8,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { kiesTaal, melding, type Lang } from '../_shared/taal.ts';
 import { maakMelding, type Item, type Melding, type Soort } from '../_shared/meldingteksten.ts';
+import { seintjeVanaf, uitgavenSeintjes } from '../_shared/uitgaven.ts';
 import { verstuur, type Vapid } from '../_shared/webpush.ts';
 
 const cors = {
@@ -76,6 +77,13 @@ async function dagelijks(admin: Db, v: Vapid) {
     const { data: doelen } = await admin.rpc('push_targets', { p_household: h.household_id, p_actor: null, p_kind: 'herinnering' });
     const eigen = ((doelen ?? []) as Doel[]).filter((d) => d.user_id === h.user_id);
     if (eigen.length) n += await stuur(admin, v, eigen, (lang) => maakMelding('herinnering', lang, { suggestie: h.suggestion }), 'herinnering');
+  }
+  // Zondag en de laatste dag van de maand: wat er volgens de gescande bonnen is uitgegeven
+  const dag = vandaag();
+  const { data: bonnen } = await admin.from('receipts').select('household_id,datum,totaal').gte('datum', seintjeVanaf(dag)).lte('datum', dag).limit(10000);
+  for (const u of uitgavenSeintjes(bonnen ?? [], dag)) {
+    const { data: doelen } = await admin.rpc('push_targets', { p_household: u.household_id, p_actor: null, p_kind: 'uitgaven' });
+    if (doelen?.length) n += await stuur(admin, v, doelen, (lang) => maakMelding('uitgaven', lang, { week: u.week, maand: u.maand }), 'uitgaven');
   }
   return n;
 }

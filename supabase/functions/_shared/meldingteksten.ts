@@ -2,7 +2,7 @@
 // Elke soort kan de gebruiker apart uitzetten (push_prefs.off). Zie de Edge Function 'meldingen'.
 import type { Lang } from './taal.ts';
 
-export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering', 'aanvraag'] as const;
+export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering', 'aanvraag', 'uitgaven'] as const;
 export type Soort = (typeof SOORTEN)[number] | 'test';
 
 export interface Item {
@@ -101,6 +101,18 @@ const T = {
     nl: 'Weet je al wat je de komende dagen wilt eten? Vraag Chefke om een idee.',
   },
 
+  uitgavenTitel: { brabants: 'Boodschappen in cijfers', zeeuws: 'Commissies in ciefers', nl: 'Boodschappen in cijfers' },
+  uitgavenWeek: {
+    brabants: 'Deze week hedde {bedrag} aan boodschappen uitgegeven.',
+    zeeuws: 'Deze weke è je {bedrag} an commissies uutgegeve.',
+    nl: 'Deze week hebben jullie {bedrag} aan boodschappen uitgegeven.',
+  },
+  uitgavenMaand: {
+    brabants: 'Deze maand hedde {bedrag} aan boodschappen uitgegeven.',
+    zeeuws: 'Deze maend è je {bedrag} an commissies uutgegeve.',
+    nl: 'Deze maand hebben jullie {bedrag} aan boodschappen uitgegeven.',
+  },
+
   testTitel: { brabants: 'Recepkes', zeeuws: 'Recepkes', nl: 'Recepkes' },
   test: {
     brabants: 'Zo ziet unne melding eruit. Het werkt!',
@@ -150,7 +162,7 @@ export function dagNaam(day: string, lang: Lang, vandaag: string): string {
 export function maakMelding(
   soort: Soort,
   lang: Lang,
-  data: { naam?: string | null; huishouden?: string | null; items?: Item[]; vandaag?: string; suggestie?: string | null; titels?: string[] },
+  data: { naam?: string | null; huishouden?: string | null; items?: Item[]; vandaag?: string; suggestie?: string | null; titels?: string[]; week?: number; maand?: number },
 ): Melding {
   const naam = data.naam?.trim() || vul(T.iemand, lang);
   const items = data.items ?? [];
@@ -221,6 +233,18 @@ export function maakMelding(
         url: data.suggestie ? '#/weekmenu' : '#/chef',
         tag: 'herinnering',
       };
+    case 'uitgaven': {
+      const euro = (n: number) => `€ ${n.toFixed(2).replace('.', ',')}`;
+      return {
+        title: vul(T.uitgavenTitel, lang),
+        body: [
+          data.week ? vul(T.uitgavenWeek, lang, { bedrag: euro(data.week) }) : '',
+          data.maand ? vul(T.uitgavenMaand, lang, { bedrag: euro(data.maand) }) : '',
+        ].filter(Boolean).join(' '),
+        url: '#/uitgaven',
+        tag: 'uitgaven',
+      };
+    }
     case 'test':
       return { title: vul(T.testTitel, lang), body: vul(T.test, lang), url: '#/instellingen', tag: 'test' };
   }

@@ -69,3 +69,11 @@ van je recepten of boodschappen). Die gegevens zijn alleen voor de beheerders en
 Code en technische uitleg staan in de [README](https://github.com/mrhaver/recepkes#readme).
 Een nieuw project op dezelfde manier opzetten? Zie [Standaard projectopzet](Standaard-opzet).
 Elke uitrol naar productie krijgt een tag (`vJJJJ.MM.DD.N`) en een regel in de [Release notes](Release-notes).
+
+## Uitgaven
+Onder Meer → Uitgaven scan je kassabonnen (foto of PDF). Je kijkt de regels na en slaat de bon op; de foto wordt niet bewaard.
+Je ziet per week, maand of jaar wat je uitgaf, waaraan en waar, en kunt om bespaartips vragen (schattingen).
+Aan het eind van de week en de maand kun je een melding met het bedrag krijgen.
+
+## Recepkes Wrapped
+Van 25 tot en met 31 december staat jullie jaaroverzicht klaar, via Chefke of Meer.

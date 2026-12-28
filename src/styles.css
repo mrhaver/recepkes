@@ -1051,3 +1051,32 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 .aanbieding-lijst li { display: flex; flex-direction: column; gap: 1px; overflow-wrap: anywhere; }
 .aanbiedingen .actie, .aanbod-label { background: #fdecc8; color: #7a4a00; border-radius: 999px; padding: 2px 8px; font-size: 0.75rem; }
 .aanbod-label { display: inline-flex; align-items: center; gap: 4px; border: 0; min-height: 26px; flex-shrink: 0; }
+
+/* Uitgaven: staven per periode (één reeks, dus één kleur) en de lijsten eronder */
+.uitgave-totaal { font-size: 2.2rem; font-weight: 700; margin: 0; }
+.staven { display: flex; gap: 2px; align-items: stretch; }
+.staven button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: none; background: none; box-shadow: none; }
+.staaf-vak { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 110px; border-bottom: 1px solid var(--border); }
+.staaf { width: min(24px, 80%); background: var(--green); opacity: 0.45; border-radius: 4px 4px 0 0; }
+.staven button[aria-pressed='true'] .staaf { opacity: 1; }
+.staaf-naam { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+.staven button[aria-pressed='true'] .staaf-naam { color: var(--text); font-weight: 700; }
+.uitgave-lijst { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.uitgave-lijst li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 8px; row-gap: 4px; }
+.uitgave-naam { overflow-wrap: anywhere; }
+.uitgave-balk { grid-column: 1 / -1; height: 6px; background: var(--green); border-radius: 0 4px 4px 0; }
+.check-row.tip { align-items: flex-start; }
+
+/* Recepkes Wrapped */
+.wrapped-knop { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+.wrapped-kop { text-align: center; background: var(--green); color: #fff; border-radius: var(--radius); padding: 24px 16px; margin-bottom: 12px; }
+.wrapped-kop h1 { margin: 8px 0 4px; }
+.wrapped-kop p { margin: 0; }
+.wrapped-tegels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.wrapped-tegel { background: var(--green-soft); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; }
+.wrapped-tegel strong { font-size: 2rem; color: var(--green-dark); line-height: 1.1; }
+.wrapped-tegel.breed { margin-bottom: 12px; }
+.wrapped-top { margin: 0; padding-left: 20px; }
+.wrapped-top li span:first-child { margin-right: 8px; overflow-wrap: anywhere; }
+.aanbieding-groep { margin: 8px 0 2px; font-weight: 600; }
+.aanbiedingen .sk-line { height: 14px; margin: 14px 0; }

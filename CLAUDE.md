@@ -92,6 +92,10 @@ Antwoord de gebruiker in het **Nederlands**.
   (jsbarcode/qrcode), scannen `src/components/Scanner.tsx` (BarcodeDetector, anders @zxing/browser). Bibliotheken pas laden
   als ze nodig zijn (dynamische import).
 
+- **Uitgaven:** `pages/Uitgaven.tsx` (route `/uitgaven`, ook als menu-item). Edge Function `bonnetjes` leest een bon (foto's/PDF,
+  niet bewaard; AI-soort `receipt`, 10 per dag in elk abonnement) en geeft bespaartips; bedragen rekent `_shared/uitgaven.ts` zelf uit.
+  Tabel `receipts`. Zondag en laatste dag van de maand: melding `uitgaven` (Edge Function `meldingen`, dagelijks).
+- **Recepkes Wrapped:** `pages/Wrapped.tsx` + RPC `wrapped(jaar)`, alleen 25–31 december.
 - **Chefke, link van klembord:** plak-icoon in de chatbalk (`leesKlembord` in `Chef.tsx`); mag de browser zelf kijken
   (niet op iPhone), dan alleen een knop als er een link op het klembord staat. voortgangsbalk bij inlezen is een
   schatting (`invokeAi`), de server meldt geen tussenstappen.

@@ -19,6 +19,8 @@ import Ingredients from './pages/Ingredients';
 import Shopping from './pages/Shopping';
 import WeekMenu from './pages/WeekMenu';
 import Settings from './pages/Settings';
+import Uitgaven from './pages/Uitgaven';
+import Wrapped from './pages/Wrapped';
 import AanbiedingenInstellingen from './pages/AanbiedingenInstellingen';
 import SharedRecipe from './pages/SharedRecipe';
 import JoinInvite from './pages/JoinInvite';
@@ -174,6 +176,8 @@ function Shell() {
           <Route path="/boodschappen" element={<Shopping />} />
           <Route path="/weekmenu" element={<WeekMenu />} />
           <Route path="/instellingen" element={<Settings />} />
+          <Route path="/uitgaven" element={<Uitgaven />} />
+          <Route path="/wrapped" element={<Wrapped />} />
           <Route path="/aanbiedingen" element={<AanbiedingenInstellingen />} />
           <Route path="/beheer" element={<Admin />} />
           <Route path="/beheer/:deel" element={<Admin />} />
