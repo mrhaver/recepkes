@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { teMelden } from '../../supabase/functions/_shared/nieuws';
 import { maakMelding } from '../../supabase/functions/_shared/meldingteksten';
 import { laatstePeriodes, maakTips, perGroep, periodeSleutel, schoonBon, seintjeVanaf, uitgavenSeintjes, verbruik, wrappedOpen, type Bon } from '../../supabase/functions/_shared/uitgaven';
 
@@ -52,5 +53,13 @@ describe('seintje en wrapped', () => {
   });
   it('wrapped staat in de laatste week van het jaar klaar', () => {
     expect([wrappedOpen('2026-12-24'), wrappedOpen('2026-12-25'), wrappedOpen('2027-01-01')]).toEqual([false, true, false]);
+  });
+});
+
+describe('aankondigingen', () => {
+  it('worden alleen de eerste week verstuurd', () => {
+    const lijst = [{ id: 'a', datum: '2026-12-28', melding: { brabants: 'b', zeeuws: 'z', nl: 'n' } }];
+    expect([teMelden('2026-12-27', lijst), teMelden('2026-12-28', lijst), teMelden('2027-01-04', lijst), teMelden('2027-01-05', lijst)].map((x) => x.length)).toEqual([0, 1, 1, 0]);
+    expect(maakMelding('nieuw', 'zeeuws', { tekst: 'z' })).toMatchObject({ body: 'z', url: '#/nieuw' });
   });
 });

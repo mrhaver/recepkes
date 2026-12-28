@@ -950,4 +950,13 @@ export const zeeuws: Record<string, string> = {
   "Voor je lijst": "Voe je lieste",
   "Vaak gekocht": "Vaek gekocht",
   "Aanbiedingen laden…": "Anbiedingen laeje…",
+  "Wat is er nieuw": "Wa is d’r nieuw",
+  "Nieuwe functies in Recepkes": "Nieuwe functies in Recepkes",
+  "Scan je eerste bon": "Scan je eeste bon",
+  "Maak een foto van je kassabon en zie per week, maand of jaar wat je uitgeeft, en waaraan. Chefke denkt mee over besparen.": "Maek een foto van je kassabon en zie per weke, maend of jaer wa je uutgeeft, en waeran. Chefke denkt mee over bespaeren.",
+  "Bekijk jullie jaar": "Bekiek julder jaer",
+  "Jullie jaar in cijfers: favoriete gerechten, boodschappen en meer. Alleen deze week.": "Julder jaer in ciefers: favoriete gerechten, commissies en meer. Allene deze weke.",
+  "Kies je winkels": "Kies je winkels",
+  "Onder je boodschappenlijst zie je wat in de aanbieding is. Je kunt het ook aan Chefke vragen.": "Onder je boodschappenlieste zie je wa in de anbieding is. Je kan ’t ok an Chefke vraegen.",
+  "Geen melding meer bij nieuwe functies? Zet hem uit bij Meer → Meldingen.": "Gin melding meer bie nieuwe functies? Zet ’m uut bie Meer → Meldingen.",
 };

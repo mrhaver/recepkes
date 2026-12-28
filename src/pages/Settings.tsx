@@ -104,6 +104,7 @@ export default function Settings() {
         </ul>
       )}
       <section className="card stack">
+        <Link className="button" to="/nieuw"><Gift size={18} /> {t('Wat is er nieuw')}</Link>
         <button onClick={() => window.dispatchEvent(new Event(RONDLEIDING_STARTEN))}><Sparkles size={18} /> {t('Rondleiding')}</button>
       </section>
       <section className="card stack">

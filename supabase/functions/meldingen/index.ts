@@ -8,6 +8,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { kiesTaal, melding, type Lang } from '../_shared/taal.ts';
 import { maakMelding, type Item, type Melding, type Soort } from '../_shared/meldingteksten.ts';
+import { teMelden } from '../_shared/nieuws.ts';
 import { seintjeVanaf, uitgavenSeintjes } from '../_shared/uitgaven.ts';
 import { verstuur, type Vapid } from '../_shared/webpush.ts';
 
@@ -84,6 +85,24 @@ async function dagelijks(admin: Db, v: Vapid) {
   for (const u of uitgavenSeintjes(bonnen ?? [], dag)) {
     const { data: doelen } = await admin.rpc('push_targets', { p_household: u.household_id, p_actor: null, p_kind: 'uitgaven' });
     if (doelen?.length) n += await stuur(admin, v, doelen, (lang) => maakMelding('uitgaven', lang, { week: u.week, maand: u.maand }), 'uitgaven');
+  }
+  return n + (await nieuws(admin, v));
+}
+
+/** Aankondiging van een nieuwe functie: aan iedereen met meldingen, per aankondiging één keer. */
+async function nieuws(admin: Db, v: Vapid): Promise<number> {
+  let n = 0;
+  for (const item of teMelden(vandaag())) {
+    // Eerst vastleggen: bij een dubbele aanroep of storing liever niet dan twee keer
+    const { error } = await admin.from('news_sent').insert({ id: item.id });
+    if (error) continue;
+    const { data: subs } = await admin.from('push_subscriptions').select('user_id').limit(10000);
+    const { data: leden } = await admin.from('household_members').select('household_id')
+      .in('user_id', [...new Set((subs ?? []).map((s: { user_id: string }) => s.user_id))]);
+    for (const household of new Set((leden ?? []).map((l: { household_id: string }) => l.household_id))) {
+      const { data: doelen } = await admin.rpc('push_targets', { p_household: household, p_actor: null, p_kind: 'nieuw' });
+      if (doelen?.length) n += await stuur(admin, v, doelen, (lang) => maakMelding('nieuw', lang, { tekst: item.melding[lang] }), 'nieuw');
+    }
   }
   return n;
 }

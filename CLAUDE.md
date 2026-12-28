@@ -95,6 +95,10 @@ Antwoord de gebruiker in het **Nederlands**.
 - **Uitgaven:** `pages/Uitgaven.tsx` (route `/uitgaven`, ook als menu-item). Edge Function `bonnetjes` leest een bon (foto's/PDF,
   niet bewaard; AI-soort `receipt`, 10 per dag in elk abonnement) en geeft bespaartips; bedragen rekent `_shared/uitgaven.ts` zelf uit.
   Tabel `receipts`. Zondag en laatste dag van de maand: melding `uitgaven` (Edge Function `meldingen`, dagelijks).
+- **Aankondigingen (afspraak met de eigenaar):** bij een grote nieuwe functie (nieuwe pagina of mogelijkheid) mag je zonder
+  te vragen een melding sturen: zet bovenaan `_shared/nieuws.ts` een regel (nieuwe `id`, datum van uitrol) en een kaart met
+  korte visuele uitleg bovenaan `pages/Nieuw.tsx` (`#/nieuw`). Kleine wijzigingen en reparaties: geen melding. Verstuurd
+  met de dagelijkse ronde (14:00 UTC), één keer (`news_sent`), uit te zetten (meldingsoort `nieuw`).
 - **Recepkes Wrapped:** `pages/Wrapped.tsx` + RPC `wrapped(jaar)`, alleen 25–31 december.
 - **Chefke, link van klembord:** plak-icoon in de chatbalk (`leesKlembord` in `Chef.tsx`); mag de browser zelf kijken
   (niet op iPhone), dan alleen een knop als er een link op het klembord staat. voortgangsbalk bij inlezen is een

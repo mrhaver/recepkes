@@ -933,4 +933,13 @@ export const brabants: Record<string, string> = {
   "Voor je lijst": "Vur oew lijst",
   "Vaak gekocht": "Vaok gekocht",
   "Aanbiedingen laden…": "Aanbiedingen laoien…",
+  "Wat is er nieuw": "Wa is er nieuw",
+  "Nieuwe functies in Recepkes": "Nieuwe functies in Recepkes",
+  "Scan je eerste bon": "Scan oew irste bon",
+  "Maak een foto van je kassabon en zie per week, maand of jaar wat je uitgeeft, en waaraan. Chefke denkt mee over besparen.": "Maok unne foto van oew kassabon en zie per week, maand of jaor wa ge uitgeeft, en waoraan. Chefke denkt mee over besparen.",
+  "Bekijk jullie jaar": "Bekijk oew jaor",
+  "Jullie jaar in cijfers: favoriete gerechten, boodschappen en meer. Alleen deze week.": "Oew jaor in cijfers: favoriete gerechten, boodschappen en meer. Alleen deze week.",
+  "Kies je winkels": "Kies oew winkels",
+  "Onder je boodschappenlijst zie je wat in de aanbieding is. Je kunt het ook aan Chefke vragen.": "Onder oew boodschappenlijst ziede wa in de aanbieding is. Ge kunt ’t ok aan Chefke vraogen.",
+  "Geen melding meer bij nieuwe functies? Zet hem uit bij Meer → Meldingen.": "Gin melding meer bij nieuwe functies? Zet ’m uit bij Meer → Meldingen.",
 };

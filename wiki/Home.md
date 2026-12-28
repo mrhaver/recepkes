@@ -75,5 +75,9 @@ Onder Meer → Uitgaven scan je kassabonnen (foto of PDF). Je kijkt de regels na
 Je ziet per week, maand of jaar wat je uitgaf, waaraan en waar, en kunt om bespaartips vragen (schattingen).
 Aan het eind van de week en de maand kun je een melding met het bedrag krijgen.
 
+## Wat is er nieuw
+Bij een grote nieuwe functie krijg je een melding met een korte uitleg in de app (ook via Meer → Wat is er nieuw).
+Uitzetten kan bij Meer → Meldingen.
+
 ## Recepkes Wrapped
 Van 25 tot en met 31 december staat jullie jaaroverzicht klaar, via Chefke of Meer.

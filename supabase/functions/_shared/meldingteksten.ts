@@ -2,7 +2,7 @@
 // Elke soort kan de gebruiker apart uitzetten (push_prefs.off). Zie de Edge Function 'meldingen'.
 import type { Lang } from './taal.ts';
 
-export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering', 'aanvraag', 'uitgaven'] as const;
+export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering', 'aanvraag', 'uitgaven', 'nieuw'] as const;
 export type Soort = (typeof SOORTEN)[number] | 'test';
 
 export interface Item {
@@ -113,6 +113,8 @@ const T = {
     nl: 'Deze maand hebben jullie {bedrag} aan boodschappen uitgegeven.',
   },
 
+  nieuwTitel: { brabants: 'Nieuw in Recepkes', zeeuws: 'Nieuw in Recepkes', nl: 'Nieuw in Recepkes' },
+
   testTitel: { brabants: 'Recepkes', zeeuws: 'Recepkes', nl: 'Recepkes' },
   test: {
     brabants: 'Zo ziet unne melding eruit. Het werkt!',
@@ -162,7 +164,7 @@ export function dagNaam(day: string, lang: Lang, vandaag: string): string {
 export function maakMelding(
   soort: Soort,
   lang: Lang,
-  data: { naam?: string | null; huishouden?: string | null; items?: Item[]; vandaag?: string; suggestie?: string | null; titels?: string[]; week?: number; maand?: number },
+  data: { naam?: string | null; huishouden?: string | null; items?: Item[]; vandaag?: string; suggestie?: string | null; titels?: string[]; week?: number; maand?: number; tekst?: string },
 ): Melding {
   const naam = data.naam?.trim() || vul(T.iemand, lang);
   const items = data.items ?? [];
@@ -245,6 +247,8 @@ export function maakMelding(
         tag: 'uitgaven',
       };
     }
+    case 'nieuw':
+      return { title: vul(T.nieuwTitel, lang), body: data.tekst ?? '', url: '#/nieuw', tag: 'nieuw' };
     case 'test':
       return { title: vul(T.testTitel, lang), body: vul(T.test, lang), url: '#/instellingen', tag: 'test' };
   }

@@ -5,7 +5,7 @@ import { supabase } from './supabase';
 import { getLang } from '../i18n';
 import { gebruik } from './analytics';
 
-export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering', 'aanvraag', 'uitgaven'] as const;
+export const SOORTEN = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'vandaag', 'herinnering', 'aanvraag', 'uitgaven', 'nieuw'] as const;
 export type Soort = (typeof SOORTEN)[number];
 
 export interface Voorkeuren {
