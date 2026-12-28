@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { ChevronLeft, Gift, ReceiptEuro, Tag } from 'lucide-react';
+import { ChevronLeft, Gift, LayoutList, ReceiptEuro, Tag } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { wrappedOpen } from '../../supabase/functions/_shared/uitgaven';
 import { toISODate } from '../lib/dates';
@@ -18,6 +18,11 @@ export default function Nieuw() {
         </button>
       </header>
       <h1>{t('Wat is er nieuw')}</h1>
+
+      <Kaart icoon={<LayoutList size={18} />} titel={t('Afdelingen')} naar="/afdelingen" knop={t('Stel je afdelingen in')}
+        uitleg={t('Kies de afdelingen van Recepkes of maak je eigen lijst, in de volgorde waarin je door de winkel loopt.')}>
+        <div className="nieuw-rijen"><span>1. 🥦</span><span>2. 🧀</span><span>3. 🥖</span></div>
+      </Kaart>
 
       <Kaart icoon={<ReceiptEuro size={18} />} titel={t('Uitgaven')} naar="/uitgaven" knop={t('Scan je eerste bon')}
         uitleg={t('Maak een foto van je kassabon en zie per week, maand of jaar wat je uitgeeft, en waaraan. Chefke denkt mee over besparen.')}>

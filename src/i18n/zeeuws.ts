@@ -969,4 +969,6 @@ export const zeeuws: Record<string, string> = {
   "\"{naam}\" weghalen? Wat erin zat staat dan onder Overig.": "\"{naam}\" wegaelen? Wa d’rin zat stae dan onder Overig.",
   "Nieuwe afdeling": "Nieuwe ofdelienge",
   "Zet een product in een andere afdeling met het potlood op je boodschappenlijst.": "Zet een product in een aore ofdelienge mie ’t potlood op je boodschappenlieste.",
+  "Stel je afdelingen in": "Stel je ofdeliengen in",
+  "Kies de afdelingen van Recepkes of maak je eigen lijst, in de volgorde waarin je door de winkel loopt.": "Kies de ofdeliengen van Recepkes of maek je eigen lieste, in de volgorde waerin je deur de winkel loopt.",
 };

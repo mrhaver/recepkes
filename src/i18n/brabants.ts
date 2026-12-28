@@ -952,4 +952,6 @@ export const brabants: Record<string, string> = {
   "\"{naam}\" weghalen? Wat erin zat staat dan onder Overig.": "\"{naam}\" weghaolen? Wa erin zat stao dan onder Overig.",
   "Nieuwe afdeling": "Nieuwe afdeling",
   "Zet een product in een andere afdeling met het potlood op je boodschappenlijst.": "Zet un product in een andere afdeling mee ’t potlood op oew boodschappenlijst.",
+  "Stel je afdelingen in": "Stel oew afdelingen in",
+  "Kies de afdelingen van Recepkes of maak je eigen lijst, in de volgorde waarin je door de winkel loopt.": "Kies de afdelingen van Recepkes of maok oew eigen lijst, in de volgorde waorin ge door de winkel loopt.",
 };

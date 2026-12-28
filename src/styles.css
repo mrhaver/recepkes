@@ -1097,3 +1097,5 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 .afdeling-rij input { min-width: 0; }
 .afdeling-rij button { flex-shrink: 0; }
 .boodschap-bewerk > select { width: 100%; flex: none; height: auto; }
+.nieuw-rijen { display: flex; flex-direction: column; gap: 4px; }
+.nieuw-rijen span { background: var(--card); border-radius: 6px; padding: 0 28px; }

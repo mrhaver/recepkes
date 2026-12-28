@@ -12,6 +12,15 @@ export interface Nieuws {
 
 export const NIEUWS: Nieuws[] = [
   {
+    id: 'eigen-afdelingen',
+    datum: '2026-12-28',
+    melding: {
+      brabants: 'Nieuw: deel oew boodschappenlijst in mee oew eigen afdelingen en volgorde. Tik om te kijken.',
+      zeeuws: 'Nieuw: deel je boodschappenlieste in mie je eigen ofdeliengen en volgorde. Tik om te kieken.',
+      nl: 'Nieuw: deel je boodschappenlijst in met je eigen afdelingen en volgorde. Tik om te kijken.',
+    },
+  },
+  {
     id: 'uitgaven-wrapped',
     datum: '2026-12-28',
     melding: {
