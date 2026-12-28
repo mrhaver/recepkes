@@ -185,7 +185,7 @@ async function handle(req: Request): Promise<Response> {
       .join('\n');
 
     const client = new Anthropic({ apiKey });
-    const catalogus = await laadCatalogus(admin);
+    const catalogus = await laadCatalogus(admin, member.household_id);
 
     const document = pdf === null ? null : { type: 'document' as const, source: { type: 'base64' as const, media_type: 'application/pdf' as const, data: pdf } };
     if (document) {

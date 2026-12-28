@@ -103,7 +103,7 @@ async function handle(req: Request): Promise<Response> {
       return json({ tips: maakTips(antwoord.tips, cijfers.producten), bonnen: cijfers.bonnen, dagen: cijfers.dagen });
     }
 
-    const catalogus = await laadCatalogus(admin);
+    const catalogus = await laadCatalogus(admin, member.household_id);
     const bekend = [...new Set(bonnen.flatMap((b) => b.regels.map((r) => r.product)))].slice(0, 300);
     const schema = object({
       winkel: { type: 'string' },

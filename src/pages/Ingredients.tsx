@@ -9,7 +9,7 @@ import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
 
 export default function Ingredients() {
-  const { categories, units } = useCatalog();
+  const { categories, units, toon } = useCatalog();
   const householdId = useHouseholdId();
   const { data, error, reload } = useAsync(listIngredients);
   const [query, setQuery] = useState('');
@@ -21,10 +21,10 @@ export default function Ingredients() {
     const map = new Map<string, Ingredient[]>();
     for (const i of data ?? []) {
       if (q && !i.name.toLowerCase().includes(q)) continue;
-      map.set(i.category, [...(map.get(i.category) ?? []), i]);
+      map.set(toon(i.category), [...(map.get(toon(i.category)) ?? []), i]);
     }
     return [...map.entries()].sort(([a], [b]) => categoryOrder(categories, a) - categoryOrder(categories, b));
-  }, [data, query, categories]);
+  }, [data, query, categories, toon]);
 
   async function save(e: FormEvent) {
     e.preventDefault();
@@ -69,7 +69,7 @@ export default function Ingredients() {
           </label>
           <label>
             {t('Categorie / afdeling')}
-            <select value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })}>
+            <select value={toon(editing.category ?? 'Overig')} onChange={(e) => setEditing({ ...editing, category: e.target.value })}>
               {categories.map((c) => <option key={c}>{c}</option>)}
             </select>
           </label>

@@ -17,7 +17,7 @@ import { HuishoudenDetail } from './beheer/HuishoudenDetail';
 
 /** Beheer van systeembrede zaken, opgedeeld in losse onderdelen. Alleen voor beheerders; de database controleert het nogmaals. */
 export default function Admin() {
-  const { categories, units, isAdmin, loaded } = useCatalog();
+  const { standaard: categories, units, isAdmin, loaded } = useCatalog();
   const { deel, id } = useParams();
   if (!loaded) return <main className="page center">{t('Laden…')}</main>;
   if (!isAdmin) return <Navigate to="/instellingen" replace />;

@@ -6,7 +6,7 @@ import { useHouseholdId } from '../lib/auth';
 import { formatAmount } from '../lib/quantity';
 import { supabase } from '../lib/supabase';
 import { type ShoppingItem } from '../lib/types';
-import { categoryOrder, useCatalog } from '../lib/catalog';
+import { categoryOrder, loadCatalog, useCatalog } from '../lib/catalog';
 import { useAsync } from '../lib/useAsync';
 import { plural, t } from '../i18n';
 import ShoppingBulk from '../components/ShoppingBulk';
@@ -20,7 +20,10 @@ import { parseRegel, type BoodschapItem } from '../../supabase/functions/_shared
 type Parsed = BoodschapItem;
 
 export default function Shopping() {
-  const { categories } = useCatalog();
+  const { categories, standaard, toon } = useCatalog();
+  useEffect(() => {
+    loadCatalog().catch(() => {}); // een huisgenoot kan de afdelingen veranderd hebben
+  }, []);
   const householdId = useHouseholdId();
   const { data: items, error, reload, setData } = useAsync(listShopping);
   const { data: ingredients } = useAsync(listIngredients);
@@ -102,9 +105,9 @@ export default function Shopping() {
   const groups = useMemo(() => {
     const open = (items ?? []).filter((i) => (!i.checked || phase[i.id]) && zichtbaar(i));
     const map = new Map<string, ShoppingItem[]>();
-    for (const i of open) map.set(i.category, [...(map.get(i.category) ?? []), i]);
+    for (const i of open) map.set(toon(i.category), [...(map.get(toon(i.category)) ?? []), i]);
     return [...map.entries()].sort(([a], [b]) => categoryOrder(categories, a) - categoryOrder(categories, b));
-  }, [items, phase, categories, filter]);
+  }, [items, phase, categories, toon, filter]);
   const done = (items ?? []).filter((i) => i.checked && !phase[i.id] && zichtbaar(i));
 
   const reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -186,7 +189,7 @@ export default function Shopping() {
     const p = parseRegel(text);
     if (!p) return;
     setText('');
-    const m = matchItem(p.name, known, categories);
+    const m = matchItem(p.name, known, standaard);
     if (m.kind === 'near') {
       setSuggestion({ parsed: p, item: m.item });
       return;
@@ -202,7 +205,7 @@ export default function Shopping() {
     const { parsed, item } = suggestion;
     setSuggestion(null);
     if (yes) await put(parsed, item);
-    else await put(parsed, { id: null, name: parsed.name, category: raadCategorie(parsed.name, categories) ?? 'Overig' });
+    else await put(parsed, { id: null, name: parsed.name, category: raadCategorie(parsed.name, standaard) ?? 'Overig' });
   }
 
   // Aantal aantikken (of het potlood) om aan te passen; de rest van de regel vinkt af

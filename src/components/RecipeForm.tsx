@@ -27,7 +27,7 @@ export default function RecipeForm({ initial, recipeId, onSaved }: Props) {
   const householdId = useHouseholdId();
   const navigate = useNavigate();
   const { data: allIngredients } = useAsync(listIngredients);
-  const { categories, units } = useCatalog();
+  const { categories, units, toon } = useCatalog();
   const [draft, setDraft] = useState<RecipeDraft>(initial);
   const { data: allTags } = useAsync(listTags);
   const [lines, setLines] = useState<Line[]>(initial.ingredients.length ? initial.ingredients.map(toLine) : [emptyLine()]);
@@ -165,7 +165,7 @@ export default function RecipeForm({ initial, recipeId, onSaved }: Props) {
               {l.name.trim() && !known(l.name) && (
                 <label className="new-ing">
                   {t('Nieuw ingrediënt, afdeling:')}
-                  <select className="small" value={l.category ?? 'Overig'} onChange={(e) => setLine(l.key, { category: e.target.value })}>
+                  <select className="small" value={toon(l.category ?? 'Overig')} onChange={(e) => setLine(l.key, { category: e.target.value })}>
                     {categories.map((c) => <option key={c}>{c}</option>)}
                   </select>
                 </label>

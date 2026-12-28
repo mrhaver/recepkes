@@ -320,7 +320,7 @@ async function handle(req: Request): Promise<Response> {
     const [{ data: recipes }, { data: plan }, catalogus] = await Promise.all([
       userDb.from('recipes').select('id,title,tags,servings,prep_minutes,image_url').order('title').limit(MAX_RECIPES_IN_CONTEXT),
       userDb.from('meal_plan').select('day,moment,recipe_id,servings,recipe:recipes(title)').gte('day', isoDay(since)).lte('day', isoDay(until)).order('day'),
-      laadCatalogus(admin),
+      laadCatalogus(admin, householdId),
     ]);
     const { data: quotaBefore } = await userDb.rpc('ai_quota');
     const imageLimit = (quotaBefore as { image_limit?: number | null } | null)?.image_limit;

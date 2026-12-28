@@ -99,6 +99,8 @@ Antwoord de gebruiker in het **Nederlands**.
   te vragen een melding sturen: zet bovenaan `_shared/nieuws.ts` een regel (nieuwe `id`, datum van uitrol) en een kaart met
   korte visuele uitleg bovenaan `pages/Nieuw.tsx` (`#/nieuw`). Kleine wijzigingen en reparaties: geen melding. Verstuurd
   met de dagelijkse ronde (14:00 UTC), één keer (`news_sent`), uit te zetten (meldingsoort `nieuw`).
+- **Afdelingen per huishouden:** `household_categories` (Meer → Afdelingen, `pages/Afdelingen.tsx`): van Recepkes of eigen
+  lijst. Producten houden hun categorie; tonen via `useCatalog().toon` / `_shared/afdelingen.ts`, raden met `standaard`.
 - **Recepkes Wrapped:** `pages/Wrapped.tsx` + RPC `wrapped(jaar)`, alleen 25–31 december.
 - **Chefke, link van klembord:** plak-icoon in de chatbalk (`leesKlembord` in `Chef.tsx`); mag de browser zelf kijken
   (niet op iPhone), dan alleen een knop als er een link op het klembord staat. voortgangsbalk bij inlezen is een

@@ -235,6 +235,11 @@ export async function updateShoppingItem(id: string, patch: Partial<Pick<Shoppin
   check(await supabase.from('shopping_items').update(patch).eq('id', id));
 }
 
+/** De afdeling van een ingrediënt onthouden voor de volgende keer. */
+export async function zetAfdeling(ingredientId: string, category: string) {
+  check(await supabase.from('ingredients').update({ category }).eq('id', ingredientId));
+}
+
 export async function setChecked(id: string, checked: boolean) {
   check(await supabase.from('shopping_items').update({ checked }).eq('id', id));
 }

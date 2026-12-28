@@ -3,6 +3,7 @@
 // deno-lint-ignore-file no-explicit-any
 import { kiesAanbiedingen, vaakDrempel, WINKELS, type Aanbieding } from './aanbiedingen.ts';
 import { raadCategorie } from './categorie.ts';
+import { bronAfdeling, GEEN_INDELING } from './afdelingen.ts';
 
 const API = 'https://www.prijsprofeet.nl/api/v1/search';
 const MAX_TERMEN = 30;
@@ -27,6 +28,8 @@ export async function zoekTermen(userDb: any, householdId: string, categorieen: 
       .order('created_at', { ascending: false }).limit(2000),
     userDb.from('ingredients').select('name,category'),
   ]);
+  // Eigen afdelingsnamen terug naar die van Recepkes: daarop filteren we de producten van PrijsProfeet
+  const { data: indeling } = await userDb.from('household_categories').select('eigen,lijst').eq('household_id', householdId).maybeSingle();
   const afdeling = new Map<string, string>((ingredienten ?? []).map((i: any) => [i.name.toLowerCase(), i.category]));
   const termen = new Map<string, Term>();
   const zet = (naam: string, categorie: string | null) => {
@@ -35,7 +38,7 @@ export async function zoekTermen(userDb: any, householdId: string, categorieen: 
     let t = termen.get(sleutel);
     if (!t) {
       const c = categorie && categorie !== 'Overig' ? categorie : afdeling.get(sleutel) ?? raadCategorie(sleutel, categorieen);
-      termen.set(sleutel, (t = { naam: sleutel, afdeling: c ?? null, opLijst: false, vaak: 0 }));
+      termen.set(sleutel, (t = { naam: sleutel, afdeling: c ? bronAfdeling(indeling ?? GEEN_INDELING, c) : null, opLijst: false, vaak: 0 }));
     }
     return t;
   };

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Trash2 } from 'lucide-react';
-import { deleteShoppingItems, updateShoppingItem } from '../lib/api';
+import { deleteShoppingItems, updateShoppingItem, zetAfdeling } from '../lib/api';
 import { useCatalog } from '../lib/catalog';
 import { formatQuantity, parseQuantity } from '../lib/quantity';
 import { raadCategorie } from '../../supabase/functions/_shared/categorie';
@@ -10,7 +10,8 @@ import type { ShoppingItem } from '../lib/types';
 
 /** Een boodschap die al op de lijst staat aanpassen (naam, hoeveelheid, eenheid) of weghalen. */
 export default function BoodschapBewerk({ item, known, onClose }: { item: ShoppingItem; known: KnownItem[]; onClose: () => void }) {
-  const { categories, units } = useCatalog();
+  const { categories, standaard, units, toon } = useCatalog();
+  const [afdeling, setAfdeling] = useState<string | null>(null);
   const [name, setName] = useState(item.name);
   const [aantal, setAantal] = useState(formatQuantity(item.quantity));
   const [unit, setUnit] = useState(item.unit ?? '');
@@ -38,12 +39,18 @@ export default function BoodschapBewerk({ item, known, onClose }: { item: Shoppi
     const patch: Partial<ShoppingItem> = { quantity: quantity || null, unit: unit || null };
     if (nieuw.toLowerCase() !== item.name.toLowerCase()) {
       // Ander product: opnieuw koppelen aan een ingrediënt en afdeling
-      const m = matchItem(nieuw, known, categories);
+      const m = matchItem(nieuw, known, standaard);
       patch.name = nieuw.charAt(0).toLocaleUpperCase('nl') + nieuw.slice(1);
       patch.ingredient_id = m.kind === 'exact' ? m.item.id : null;
-      patch.category = m.kind === 'exact' ? m.item.category : raadCategorie(nieuw, categories) ?? item.category;
+      patch.category = m.kind === 'exact' ? m.item.category : raadCategorie(nieuw, standaard) ?? item.category;
     } else if (nieuw !== item.name) patch.name = nieuw;
-    run(() => updateShoppingItem(item.id, patch));
+    // Zelf een afdeling gekozen: die gaat voor, en het ingrediënt onthoudt hem
+    if (afdeling) patch.category = afdeling;
+    const ingredient = patch.ingredient_id !== undefined ? patch.ingredient_id : item.ingredient_id;
+    run(async () => {
+      await updateShoppingItem(item.id, patch);
+      if (afdeling && ingredient) await zetAfdeling(ingredient, afdeling);
+    });
   }
 
   return (
@@ -55,6 +62,9 @@ export default function BoodschapBewerk({ item, known, onClose }: { item: Shoppi
           {(units.includes(unit) ? units : [...units, unit]).map((u) => <option key={u} value={u}>{u || '—'}</option>)}
         </select>
       </div>
+      <select value={afdeling ?? toon(item.category)} onChange={(e) => setAfdeling(e.target.value)} aria-label={t('Categorie / afdeling')}>
+        {categories.map((c) => <option key={c}>{c}</option>)}
+      </select>
       {error && <p className="error">{error}</p>}
       <div className="row">
         <button className="primary grow" disabled={busy || !name.trim()}>{t('Opslaan')}</button>

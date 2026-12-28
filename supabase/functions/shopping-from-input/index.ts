@@ -61,7 +61,7 @@ async function handle(req: Request): Promise<Response> {
 
   try {
     const [catalogus, { data: ingredients }] = await Promise.all([
-      laadCatalogus(admin),
+      laadCatalogus(admin, member.household_id),
       userDb.from('ingredients').select('id,name,category').order('name'),
     ]);
     const known = (ingredients ?? []) as { id: string; name: string; category: string }[];

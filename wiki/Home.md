@@ -75,6 +75,10 @@ Onder Meer → Uitgaven scan je kassabonnen (foto of PDF). Je kijkt de regels na
 Je ziet per week, maand of jaar wat je uitgaf, waaraan en waar, en kunt om bespaartips vragen (schattingen).
 Aan het eind van de week en de maand kun je een melding met het bedrag krijgen.
 
+## Afdelingen
+Bij Meer → Afdelingen kies je de indeling van Recepkes of een eigen lijst: toevoegen, hernoemen, weghalen en de volgorde
+bepalen. Een product zet je met het potlood op de boodschappenlijst in een andere afdeling.
+
 ## Wat is er nieuw
 Bij een grote nieuwe functie krijg je een melding met een korte uitleg in de app (ook via Meer → Wat is er nieuw).
 Uitzetten kan bij Meer → Meldingen.

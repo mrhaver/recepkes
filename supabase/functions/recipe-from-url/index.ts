@@ -426,7 +426,7 @@ async function leesLink(rawUrl: string, lezer: Lezer, apiKey: string, admin: Db)
       : `Paginatekst:\n${pageText.slice(0, MAX_TEXT_CHARS)}`;
 
     const client = new Anthropic({ apiKey });
-    const catalogus = await laadCatalogus(admin);
+    const catalogus = await laadCatalogus(admin, householdId);
     const message = await client.messages.create({
       model: MODEL,
       max_tokens: 8000,

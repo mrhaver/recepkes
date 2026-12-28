@@ -1091,3 +1091,9 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 .nieuw-prijs s { color: var(--muted); font-size: 1.1rem; margin-right: 8px; }
 .wrapped-acties { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .wrapped-acties > * { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 0; }
+
+/* Afdelingen instellen */
+.afdeling-rij { display: flex; align-items: center; gap: 6px; padding: 8px 12px; }
+.afdeling-rij input { min-width: 0; }
+.afdeling-rij button { flex-shrink: 0; }
+.boodschap-bewerk > select { width: 100%; flex: none; height: auto; }
