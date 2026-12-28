@@ -1089,3 +1089,5 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 .nieuw-tegels span { background: var(--card); border-radius: 10px; padding: 6px 12px; }
 .nieuw-prijs { font-size: 1.6rem; color: var(--green-dark); }
 .nieuw-prijs s { color: var(--muted); font-size: 1.1rem; margin-right: 8px; }
+.wrapped-acties { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.wrapped-acties > * { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 0; }

@@ -75,3 +75,13 @@ export function kiesAanbiedingen(raw: unknown, term: string, afdeling: string | 
   const winkels = new Set<string>();
   return goed.filter((a) => !winkels.has(a.winkel) && winkels.add(a.winkel)).slice(0, 4);
 }
+
+/**
+ * Vanaf hoe vaak iets op de lijst zetten het "vaak gekocht" is: minstens 3 keer (5 als het lijstje veel gebruikt
+ * wordt) én minstens twee keer zo vaak als een gemiddeld product. `aantallen` = per product hoe vaak toegevoegd.
+ */
+export function vaakDrempel(aantallen: number[]): number {
+  const totaal = aantallen.reduce((n, a) => n + a, 0);
+  const minimum = totaal >= 200 ? 5 : 3;
+  return Math.max(minimum, Math.ceil((2 * totaal) / Math.max(1, aantallen.length)));
+}

@@ -1,7 +1,7 @@
 // Ophalen bij PrijsProfeet (gratis laag, geen key), gebruikt door "aanbiedingen" en "chef-chat".
 // Alleen productnamen gaan naar buiten. Antwoorden 12 uur bewaard in aanbieding_cache (hooguit 24 uur toegestaan).
 // deno-lint-ignore-file no-explicit-any
-import { kiesAanbiedingen, WINKELS, type Aanbieding } from './aanbiedingen.ts';
+import { kiesAanbiedingen, vaakDrempel, WINKELS, type Aanbieding } from './aanbiedingen.ts';
 import { raadCategorie } from './categorie.ts';
 
 const API = 'https://www.prijsprofeet.nl/api/v1/search';
@@ -23,8 +23,8 @@ export async function zoekTermen(userDb: any, householdId: string, categorieen: 
   const [{ data: lijst }, { data: historie }, { data: ingredienten }] = await Promise.all([
     userDb.from('shopping_items').select('name,category').eq('checked', false),
     userDb.from('household_stats').select('naam').eq('household_id', householdId)
-      .in('soort', ['boodschap_toegevoegd', 'boodschap_gekocht']).gte('created_at', sinds)
-      .order('created_at', { ascending: false }).limit(1000),
+      .eq('soort', 'boodschap_toegevoegd').gte('created_at', sinds)
+      .order('created_at', { ascending: false }).limit(2000),
     userDb.from('ingredients').select('name,category'),
   ]);
   const afdeling = new Map<string, string>((ingredienten ?? []).map((i: any) => [i.name.toLowerCase(), i.category]));
@@ -50,8 +50,9 @@ export async function zoekTermen(userDb: any, householdId: string, categorieen: 
   if (alleen.length) {
     return alleen.slice(0, 10).map((n) => zet(n, null)).filter((t): t is Term => !!t);
   }
-  // Eerst wat nu op de lijst staat, dan wat minstens 3 keer voorkwam (toegevoegd en gekocht tellen allebei)
-  return [...termen.values()].filter((t) => t.opLijst || t.vaak >= 3)
+  // Eerst wat nu op de lijst staat, dan wat echt vaker dan de rest op de lijst is gezet
+  const drempel = vaakDrempel([...termen.values()].map((t) => t.vaak).filter((n) => n > 0));
+  return [...termen.values()].filter((t) => t.opLijst || t.vaak >= drempel)
     .sort((a, b) => Number(b.opLijst) - Number(a.opLijst) || b.vaak - a.vaak).slice(0, MAX_TERMEN);
 }
 

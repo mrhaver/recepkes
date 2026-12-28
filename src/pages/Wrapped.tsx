@@ -116,8 +116,10 @@ export default function Wrapped() {
           </ol>
         </section>
       ))}
-      {c && cijfers.length > 0 && <button type="button" className="primary" onClick={deel}><Share2 size={18} /> {t('Deel jullie jaar')}</button>}
-      <Link className="button" to="/chef">{t('Klaar')}</Link>
+      <div className="wrapped-acties">
+        {c && cijfers.length > 0 && <button type="button" className="primary" onClick={deel}><Share2 size={18} /> {t('Deel jullie jaar')}</button>}
+        <Link className="button" to="/chef">{t('Klaar')}</Link>
+      </div>
     </main>
   );
 }
