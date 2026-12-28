@@ -96,7 +96,7 @@ export default function Afdelingen() {
               </li>
             ))}
           </ul>
-          <form className="row" onSubmit={voegToe}>
+          <form className="row afdeling-nieuw" onSubmit={voegToe}>
             <input className="grow" value={nieuw} onChange={(e) => setNieuw(e.target.value)} placeholder={t('Nieuwe afdeling')} maxLength={40} />
             <button className="primary" disabled={bezig || !nieuw.trim()} aria-label={t('Toevoegen')}><Plus size={18} /></button>
           </form>
