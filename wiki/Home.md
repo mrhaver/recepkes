@@ -19,7 +19,7 @@ Zeeuws-Vlaams en gewoon Nederlands kunnen ook (Meer → Taal).
 | **Weekmenu** | Recepten per dag inplannen: ontbijt, tussendoor, lunch, diner, snack en toetje. De melding rond 15:00 vertelt wat jullie vanavond eten (het diner). |
 | **Ingrediënten** | Vaste lijst met categorieën (afdeling in de winkel), wordt vanzelf aangevuld. |
 | **Huishouden** | Samen dezelfde recepten, lijst en menu. Iemand uitnodigen met een code of link. Wie het huishouden aanmaakt is beheerder; een beheerder kan anderen beheerder maken of iemand uit het huishouden halen. De laatste beheerder kan niet weg. Je hoort bij één huishouden: word je uitgenodigd terwijl je al ergens in zit, dan kies je zelf of je overstapt (en wie er beheerder wordt; ben je de laatste, dan wordt je oude huishouden verwijderd). Beheerders kunnen instellen dat nieuwe leden eerst goedgekeurd moeten worden. Ben je uit een huishouden gehaald, toegelaten of geweigerd, dan zie je dat bij het openen van de app. |
-| **Meldingen** | Pushmeldingen als een huisgenoot een recept toevoegt, iets op de lijst of het weekmenu zet of boodschappen afvinkt, als er iemand bij het huishouden komt of (voor beheerders) om toegang vraagt, wat er vandaag op het menu staat, en een seintje als je een paar dagen niet geweest bent. Elke soort apart aan of uit onder *Meer → Meldingen*, in je eigen taal. Uitloggen = geen meldingen meer. Op de iPhone: eerst op het beginscherm zetten. |
+| **Meldingen** | Pushmeldingen als een huisgenoot een recept toevoegt, iets op de lijst of het weekmenu zet of boodschappen afvinkt, als er iemand bij het huishouden komt of (voor beheerders) om toegang vraagt, wat er vandaag op het menu staat, en een seintje als je 5 dagen niet geweest bent (afgestemd op wat je het meest gebruikt). Elke soort apart aan of uit onder *Meer → Meldingen*, in je eigen taal. Uitloggen = geen meldingen meer. Op de iPhone: eerst op het beginscherm zetten. |
 | **Delen vanuit andere apps** | Zie je een recept op Instagram of een website? Tik op *Delen* en kies Recepkes. Op Android staat de app vanzelf in het deelmenu; op de iPhone maak je een opdracht "Naar Recepkes" met een koppelcode (*Meer → Koppelingen*, Hulpkok en Chef-kok). Het recept wordt meteen ingelezen. |
 | **Kaarten** | Klantenkaarten (Bonuskaart, Jumbo Extra's, Lidl Plus, Kruidvat, IKEA Family, …) en cadeaukaarten (VVV, bol, Bioscoopbon, …) bij de hand. Scan de streepjescode met de camera of een foto, of typ het nummer. Tik op de code om hem groot op een wit scherm te tonen; je scherm blijft dan aan. Cadeaukaarten met tegoed (afschrijven na gebruik), pincode en vervaldatum; in de app zie je welke bijna verlopen. Delen met je huishouden of alleen voor jezelf. |
 | **Siri** (iPhone) | "Hé Siri, zet op Recepkes" en noem je boodschappen. Instellen onder *Meer → Koppelingen*. |
@@ -62,7 +62,8 @@ Bij Meer → Aanbiedingen zet je dit aan of uit en kies je je winkels. Staat het
 kleuren en een rustige versiering.
 
 **Privacy:** om de app te verbeteren houdt Recepkes bij welke pagina's en functies gebruikt worden (zonder de inhoud
-van je recepten of boodschappen). Die gegevens zijn alleen voor de beheerders en worden na een jaar verwijderd.
+van je recepten of boodschappen). Alleen de beheerders zien die gegevens (als totalen en per huishouden); Recepkes stemt er ook het seintje op af dat je
+krijgt als je een tijdje niet geweest bent. Na een jaar worden ze verwijderd.
 
 ## Voor ontwikkelaars
 

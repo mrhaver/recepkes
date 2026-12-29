@@ -101,5 +101,7 @@ describe('meldingteksten', () => {
       .toBe('Anne zette “Yoghurt” op het weekmenu (morgen, ontbijt).');
     expect(maakMelding('herinnering', 'brabants', { suggestie: 'Lasagne' }).body).toContain('Misschien “Lasagne”?');
     expect(maakMelding('herinnering', 'nl', {}).url).toBe('#/chef');
+    expect(maakMelding('herinnering', 'nl', { focus: 'boodschappen', suggestie: 'Lasagne' })).toMatchObject({ title: 'Staat alles erop?', url: '#/boodschappen' });
+    expect(maakMelding('herinnering', 'nl', { focus: 'recepten', suggestie: 'Lasagne' }).url).toBe('#/weekmenu');
   });
 });

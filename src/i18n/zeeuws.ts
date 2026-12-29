@@ -464,7 +464,6 @@ export const zeeuws: Record<string, string> = {
   "Op de iPhone werken meldingen alleen als Recepkes op je beginscherm staat. Zet hem daar op en open hem vanaf daar.": "Op de iPhone werken meldingen alleen as Recepkes op je beginscherm staot. Zet ’m daor op en open ’m van daor.",
   "Meldingen op dit toestel": "Meldingen op dit toestel",
   "Welke meldingen wil je krijgen? Dit geldt voor al je toestellen. Van wat je zelf doet krijg je geen melding.": "Welke meldingen wil je kriegen? Dit geldt voor al je toestellen. Van wa je zelf doe krieg je gin melding.",
-  "Seintje na": "Seintje nae",
   "{n} dagen": "{n} daegen",
   "Stuur een proefmelding": "Stuur e proefmelding",
   "Log je uit, dan krijg je op dit toestel geen meldingen meer.": "Log je uut, dan krieg je op dit toestel gin meldingen meer.",

@@ -74,10 +74,10 @@ async function dagelijks(admin: Db, v: Vapid) {
     if (doelen?.length) n += await stuur(admin, v, doelen, (lang) => maakMelding('vandaag', lang, { titels: m.titles }), 'vandaag');
   }
   const { data: herinneringen } = await admin.rpc('push_claim_reminders');
-  for (const h of (herinneringen ?? []) as { user_id: string; household_id: string; suggestion: string | null }[]) {
+  for (const h of (herinneringen ?? []) as { user_id: string; household_id: string; suggestion: string | null; focus: string | null }[]) {
     const { data: doelen } = await admin.rpc('push_targets', { p_household: h.household_id, p_actor: null, p_kind: 'herinnering' });
     const eigen = ((doelen ?? []) as Doel[]).filter((d) => d.user_id === h.user_id);
-    if (eigen.length) n += await stuur(admin, v, eigen, (lang) => maakMelding('herinnering', lang, { suggestie: h.suggestion }), 'herinnering');
+    if (eigen.length) n += await stuur(admin, v, eigen, (lang) => maakMelding('herinnering', lang, { suggestie: h.suggestion, focus: h.focus }), 'herinnering');
   }
   // Zondag en de laatste dag van de maand: wat er volgens de gescande bonnen is uitgegeven
   const dag = vandaag();

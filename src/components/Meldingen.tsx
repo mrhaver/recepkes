@@ -24,7 +24,6 @@ const LABELS: Record<Soort, () => string> = {
   nieuw: () => t('Nieuwe functies in Recepkes'),
 };
 const ORDE: Soort[] = ['recept', 'boodschappen', 'afgevinkt', 'weekmenu', 'huisgenoot', 'aanvraag', 'vandaag', 'uitgaven', 'herinnering', 'nieuw'];
-const DAGEN = [2, 3, 5, 7, 14];
 
 /** Instellingen → Meldingen: aan/uit op dit toestel en welke soorten je wilt krijgen. */
 export function Meldingen() {
@@ -122,17 +121,6 @@ export function Meldingen() {
                   {LABELS[s]()}
                 </label>
               ))}
-              {!voorkeuren.off.includes('herinnering') && (
-                <label className="field">
-                  <span className="field-label">{t('Seintje na')}</span>
-                  <select
-                    value={voorkeuren.herinnering_dagen}
-                    onChange={(e) => wijzig({ ...voorkeuren, herinnering_dagen: Number(e.target.value) })}
-                  >
-                    {DAGEN.map((d) => <option key={d} value={d}>{t('{n} dagen', { n: d })}</option>)}
-                  </select>
-                </label>
-              )}
               <button onClick={proef}>{t('Stuur een proefmelding')}</button>
             </>
           )}

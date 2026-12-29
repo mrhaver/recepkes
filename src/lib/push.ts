@@ -10,7 +10,6 @@ export type Soort = (typeof SOORTEN)[number];
 
 export interface Voorkeuren {
   off: Soort[];
-  herinnering_dagen: number;
 }
 
 export const pushOndersteund = () =>
@@ -110,14 +109,14 @@ export async function bijOpstarten(session: Session | null) {
 }
 
 export async function haalVoorkeuren(): Promise<Voorkeuren> {
-  const { data } = await supabase.from('push_prefs').select('off,herinnering_dagen').maybeSingle();
-  return { off: (data?.off ?? []) as Soort[], herinnering_dagen: data?.herinnering_dagen ?? 5 };
+  const { data } = await supabase.from('push_prefs').select('off').maybeSingle();
+  return { off: (data?.off ?? []) as Soort[] };
 }
 
 export async function bewaarVoorkeuren(v: Voorkeuren) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return;
-  const { error } = await supabase.from('push_prefs').upsert({ user_id: user.id, off: v.off, herinnering_dagen: v.herinnering_dagen });
+  const { error } = await supabase.from('push_prefs').upsert({ user_id: user.id, off: v.off });
   if (error) throw error;
 }
 

@@ -101,6 +101,17 @@ const T = {
     nl: 'Weet je al wat je de komende dagen wilt eten? Vraag Chefke om een idee.',
   },
 
+  focus_boodschappenTitel: { brabants: "Stao alles erop?", zeeuws: "Stae alles d’rop?", nl: "Staat alles erop?" },
+  focus_boodschappen: { brabants: "Zet oew boodschappen alvast op de lijst, dan vergeette niks in de winkel.", zeeuws: "Zet je commissies alvast op de lieste, dan vergit je niks in de winkel.", nl: "Zet je boodschappen alvast op de lijst, dan vergeet je niets in de winkel." },
+  focus_weekmenuTitel: { brabants: "Oew weekmenu wacht", zeeuws: "Je weekmenu wacht", nl: "Je weekmenu wacht" },
+  focus_weekmenu: { brabants: "Plan efkes wa ge de komende dagen eet.", zeeuws: "Plan efjes wa je de komende daegen eet.", nl: "Plan even wat je de komende dagen eet." },
+  focus_receptenTitel: { brabants: "Trek in iets lekkers?", zeeuws: "Trek in wat lekkers?", nl: "Trek in iets lekkers?" },
+  focus_recepten: { brabants: "Oew recepkes staon veur oe klaor.", zeeuws: "Je recepkes stae voe je klaer.", nl: "Je recepkes staan voor je klaar." },
+  focus_chefkeTitel: { brabants: "Chefke hee ideeën", zeeuws: "Chefke eit ideeën", nl: "Chefke heeft ideeën" },
+  focus_chefke: { brabants: "Vraog Chefke ’s wa ge vanavond kunt maoken.", zeeuws: "Vraag Chefke ’s wa je vanaevend kan maeken.", nl: "Vraag Chefke wat je vanavond kunt maken." },
+  focus_uitgavenTitel: { brabants: "Nog bonnekes liggen?", zeeuws: "Nog bonnetjes liggen?", nl: "Nog bonnetjes liggen?" },
+  focus_uitgaven: { brabants: "Scan ze efkes, dan zie de wa ge aon boodschappen uitgeeft.", zeeuws: "Scan ze efjes, dan zie je wa je an commissies uutgeeft.", nl: "Scan ze even, dan zie je wat je aan boodschappen uitgeeft." },
+
   uitgavenTitel: { brabants: 'Boodschappen in cijfers', zeeuws: 'Commissies in ciefers', nl: 'Boodschappen in cijfers' },
   uitgavenWeek: {
     brabants: 'Deze week hedde {bedrag} aan boodschappen uitgegeven.',
@@ -123,6 +134,7 @@ const T = {
   },
 } satisfies Record<string, Teksten>;
 
+const FOCUS = ['boodschappen', 'weekmenu', 'recepten', 'chefke', 'uitgaven'] as const;
 const DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 
 function vul(t: Teksten, lang: Lang, params: Record<string, string | number> = {}): string {
@@ -164,7 +176,7 @@ export function dagNaam(day: string, lang: Lang, vandaag: string): string {
 export function maakMelding(
   soort: Soort,
   lang: Lang,
-  data: { naam?: string | null; huishouden?: string | null; items?: Item[]; vandaag?: string; suggestie?: string | null; titels?: string[]; week?: number; maand?: number; tekst?: string },
+  data: { naam?: string | null; huishouden?: string | null; items?: Item[]; vandaag?: string; suggestie?: string | null; focus?: string | null; titels?: string[]; week?: number; maand?: number; tekst?: string },
 ): Melding {
   const naam = data.naam?.trim() || vul(T.iemand, lang);
   const items = data.items ?? [];
@@ -228,13 +240,17 @@ export function maakMelding(
         url: '#/weekmenu',
         tag: 'vandaag',
       };
-    case 'herinnering':
+    case 'herinnering': {
+      // Afgestemd op wat iemand het meest gebruikte; anders de algemene vraag
+      const focus = FOCUS.find((f) => f === data.focus);
+      const idee = data.suggestie && (!focus || focus === 'weekmenu' || focus === 'recepten') ? data.suggestie : null;
       return {
-        title: vul(T.herinneringTitel, lang),
-        body: data.suggestie ? vul(T.herinneringIdee, lang, { titel: data.suggestie }) : vul(T.herinnering, lang),
-        url: data.suggestie ? '#/weekmenu' : '#/chef',
+        title: vul(focus ? T[`focus_${focus}Titel`] : T.herinneringTitel, lang),
+        body: idee ? vul(T.herinneringIdee, lang, { titel: idee }) : vul(focus ? T[`focus_${focus}`] : T.herinnering, lang),
+        url: idee ? '#/weekmenu' : !focus || focus === 'chefke' ? '#/chef' : `#/${focus}`,
         tag: 'herinnering',
       };
+    }
     case 'uitgaven': {
       const euro = (n: number) => `€ ${n.toFixed(2).replace('.', ',')}`;
       return {

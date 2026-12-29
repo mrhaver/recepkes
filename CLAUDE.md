@@ -53,6 +53,7 @@ Antwoord de gebruiker in het **Nederlands**.
   14:00 UTC) via pg_net de Edge Function `meldingen` aan, die bundelt (90 s) en verstuurt. Versleuteling/VAPID zonder
   bibliotheek in `_shared/webpush.ts`, teksten per taal in `_shared/meldingteksten.ts` (taal per toestel).
   Toestellen in `push_subscriptions` (met `session_id`: uitgelogd of sessie verlopen = niets meer), voorkeuren in `push_prefs`.
+  Seintje `herinnering`: vast na 5 dagen weg, tekst naar wat iemand het meest gebruikte (`push_claim_reminders`).
   App: `src/lib/push.ts`, `src/components/Meldingen.tsx`, service worker `public/push-sw.js`. VAPID-sleutels maakt
   `supabase/meldingen-instellen.sh` één keer aan in Supabase (nooit vervangen).
 - **Beheerders van een huishouden:** `household_members.role` (`beheerder`/`lid`); de eerste in een huishouden is beheerder
