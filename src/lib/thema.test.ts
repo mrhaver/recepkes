@@ -10,11 +10,12 @@ describe('thema', () => {
     expect(iso(paaszondag(2027))).toBe('2027-3-28');
     expect(iso(paaszondag(2028))).toBe('2028-4-16');
   });
-  it('Kerst van 6 december t/m 5 januari', () => {
+  it('Kerst van 6 t/m 30 december, daarna oud en nieuw en dan winter', () => {
     expect(themaOp(d(2026, 12, 5))).toBe('sinterklaas');
     expect(themaOp(d(2026, 12, 6))).toBe('kerst');
     expect(themaOp(d(2026, 12, 25))).toBe('kerst');
-    expect(themaOp(d(2027, 1, 5))).toBe('kerst');
+    expect(themaOp(d(2026, 12, 31))).toBe('oudennieuw');
+    expect(themaOp(d(2027, 1, 2))).toBe('winter');
     expect(themaOp(d(2027, 1, 6))).toBe('winter');
   });
   it('Pasen van Palmzondag t/m Tweede Paasdag', () => {

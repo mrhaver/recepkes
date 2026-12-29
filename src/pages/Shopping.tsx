@@ -261,7 +261,13 @@ export default function Shopping() {
         )}
       </header>
       <form className="row" onSubmit={add}>
-        <input className="grow" list="shop-ingredients" placeholder={t('bv. 2 kg aardappels')} value={text} onChange={(e) => setText(e.target.value)} />
+        <input className="grow" list="shop-ingredients" placeholder={t('bv. 2 kg aardappels')} value={text} onChange={(e) => setText(e.target.value)} enterKeyHint="done"
+          // Zelf afvangen: op de iPhone verstuurt Enter het formulier niet altijd bij een veld met suggesties
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
+            e.preventDefault();
+            e.currentTarget.form?.requestSubmit();
+          }} />
         <datalist id="shop-ingredients">
           {ingredients?.map((i) => <option key={i.id} value={i.name} />)}
         </datalist>

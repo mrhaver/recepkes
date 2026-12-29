@@ -46,7 +46,7 @@ export const THEMAS = {
     tekens: [], kleuren: ['#d4a62a', '#c2456b', '#4f7fc4', '#3f9a6a'], vuurwerk: true,
   },
   kerst: {
-    periode: (j) => [[nr(j, 1, 2), nr(j, 1, 5)], [nr(j, 12, 6), nr(j, 12, 30)]],
+    periode: (j) => [[nr(j, 12, 6), nr(j, 12, 30)]],
     bg: '#fbf6ef', rand: '#eadfd2',
     tekens: ['❄', '❅', '❆'], kleuren: ['#9fb6cc', '#9fb6cc', '#c9a24a'],
   },
