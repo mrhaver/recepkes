@@ -1010,7 +1010,7 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 /* Versiering per seizoen (src/lib/decor.ts): heel rustig, achter de kaartjes en boven de menubalk */
 .thema-laag .decor { position: absolute; opacity: 0.7; }
 .thema-laag .decor svg { display: block; width: 100%; height: auto; overflow: visible; }
-.thema-laag .decor.onder { left: 0; right: 0; margin: 0 auto; max-width: 640px; bottom: calc(env(safe-area-inset-bottom) + 68px); }
+.thema-laag .decor.onder { left: 0; right: 0; margin: 0 auto; max-width: 640px; bottom: calc(env(safe-area-inset-bottom) + 76px); }
 /* Bij Chefke staat onderaan de chatbalk: versiering daarboven */
 body:has(.chat-bar) .thema-laag .decor.onder { bottom: calc(env(safe-area-inset-bottom) + 160px); }
 .thema-laag .decor.zon { width: 110px; right: -28px; top: calc(env(safe-area-inset-top) - 22px); opacity: 0.55; }
@@ -1020,12 +1020,33 @@ body:has(.chat-bar) .thema-laag .decor.onder { bottom: calc(env(safe-area-inset-
 .decor .deining { animation: thema-deining 7s ease-in-out infinite alternate; }
 .decor .deining.terug { animation-direction: alternate-reverse; }
 .decor .dobber { animation: thema-dobber 4s ease-in-out infinite alternate; }
+/* Figuurtjes: komen kort voorbij en blijven dan een poosje weg */
+.decor .vlinder { animation: thema-fladder 24s ease-in-out 1s infinite both; }
+.decor .vlinder .flap { transform-box: fill-box; transform-origin: center; animation: thema-flap 0.4s ease-in-out infinite alternate; }
+.decor .vis { animation: thema-spring 9s linear 2s infinite both; }
+.decor .egel { animation: thema-loop 34s linear 1s infinite both; }
+.decor .trippel { animation: thema-hup 0.45s ease-in-out infinite alternate; --hup: -1.5px; }
+.decor .roodborst { animation: thema-terugweg 30s linear 1s infinite both; }
+.decor .hup { animation: thema-hup 0.35s ease-out infinite alternate; --hup: -9px; }
+@keyframes thema-fladder {
+  0% { transform: translate(-40px, 20px); } 10% { transform: translate(70px, -80px); } 20% { transform: translate(150px, -30px); }
+  30% { transform: translate(230px, -130px); } 40% { transform: translate(320px, -60px); } 50%, 100% { transform: translate(440px, -120px); }
+}
+@keyframes thema-flap { to { transform: scaleX(0.35); } }
+@keyframes thema-spring {
+  0% { transform: translate(200px, 62px) rotate(-60deg); opacity: 0; } 3% { opacity: 1; }
+  8% { transform: translate(228px, 16px) rotate(0deg); } 13% { opacity: 1; }
+  16%, 100% { transform: translate(258px, 62px) rotate(60deg); opacity: 0; }
+}
+@keyframes thema-loop { 0% { transform: translateX(-60px); } 55%, 100% { transform: translateX(450px); } }
+@keyframes thema-terugweg { 0% { transform: translateX(430px); } 50%, 100% { transform: translateX(-60px); } }
+@keyframes thema-hup { to { transform: translateY(var(--hup)); } }
 @keyframes thema-draai { to { transform: rotate(360deg); } }
 @keyframes thema-vlieg { to { transform: translate(115vw, -30px); } }
 @keyframes thema-bloei { 0% { transform: scale(0.55); } 25%, 85% { transform: scale(1); } 100% { transform: scale(0.55); } }
 @keyframes thema-deining { to { transform: translateX(30px); } }
 @keyframes thema-dobber { to { transform: translate(8px, 3px); } }
-@media (prefers-reduced-motion: reduce) { .thema-laag .decor, .thema-laag .decor * { animation: none !important; } .thema-laag .meeuw { display: none; } }
+@media (prefers-reduced-motion: reduce) { .thema-laag .decor, .thema-laag .decor * { animation: none !important; } .thema-laag .meeuw, .decor .vlinder, .decor .vis, .decor .egel, .decor .roodborst { display: none; } }
 
 /* Kerstmutsje op de laatste letter van de paginatitel (alleen tijdens Kerst). Neemt geen breedte in. */
 /* Titel met een icoon ervoor (.row, zoals bij Chefke): het mutsje hoort aan de tekst, niet los ernaast */
