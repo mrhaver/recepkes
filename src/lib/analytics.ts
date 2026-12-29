@@ -5,7 +5,12 @@ import { supabase } from './supabase';
 type Gebeurtenis = { soort: 'pagina' | 'functie'; naam: string };
 
 const PAGINAS: [RegExp, string][] = [
-  [/^\/chef$/, 'Chefke'],
+  [/^(\/|\/chef)$/, 'Chefke'],
+  [/^\/uitgaven$/, 'Uitgaven'],
+  [/^\/wrapped$/, 'Wrapped'],
+  [/^\/afdelingen$/, 'Afdelingen'],
+  [/^\/nieuw$/, 'Wat is er nieuw'],
+  [/^\/aanbiedingen$/, 'Aanbiedingen'],
   [/^\/recepten$/, 'Recepten'],
   [/^\/recepten\/nieuw$/, 'Nieuw recept'],
   [/^\/recepten\/[^/]+\/bewerken$/, 'Recept bewerken'],
@@ -25,11 +30,11 @@ const PAGINAS: [RegExp, string][] = [
   [/^\/meedoen(\/.*)?$/, 'Meedoen met huishouden'],
 ];
 
-/** "/recepten/3f2c…" → "Recept bekijken"; onbekende paden zonder id's. */
+/** "/recepten/3f2c…" → "Recept bekijken". Onbekende paden niet bewaren: daar kan van alles in staan (maillinks). */
 export function paginaNaam(pad: string): string {
   const schoon = pad.split('?')[0].replace(/\/+$/, '') || '/';
   for (const [re, naam] of PAGINAS) if (re.test(schoon)) return naam;
-  return schoon.replace(/\/[^/]*\d[^/]*/g, '/:id').slice(0, 80);
+  return 'Onbekende pagina';
 }
 
 let wachtrij: Gebeurtenis[] = [];

@@ -7,6 +7,7 @@ describe('paginaNaam', () => {
     expect(paginaNaam('/recepten/abc/bewerken')).toBe('Recept bewerken');
     expect(paginaNaam('/recepten/nieuw?via=link&url=x')).toBe('Nieuw recept');
     expect(paginaNaam('/beheer/huishoudens')).toBe('Beheer');
-    expect(paginaNaam('/iets/12ab')).toBe('/iets/:id');
+    expect(paginaNaam('/error=access_denied&error_code=otp_expired')).toBe('Onbekende pagina');
+    expect(paginaNaam('/uitgaven')).toBe('Uitgaven');
   });
 });

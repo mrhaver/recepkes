@@ -383,8 +383,6 @@ export const zeeuws: Record<string, string> = {
   'Kopieer link voor de app': 'Kopieer de link voor de app',
 
   // Wachtwoord vergeten
-  'Deze link is verlopen of al gebruikt. Vraag hieronder een nieuwe aan.':
-    'Deze link is verlopen of al gebruukt. Vraag ’ieronder e nieuwe aan.',
   'Deze link werkt niet (meer). Probeer het opnieuw.': 'Deze link doe ’t nie (meer). Probeer ’t nog ’s.',
   'Er zijn net al te veel mails verstuurd. Probeer het over een tijdje nog eens.':
     'Er zin net al te veel mails verstuurd. Probeer ’t seffens nog ’s.',
@@ -971,4 +969,5 @@ export const zeeuws: Record<string, string> = {
   "Zet een product in een andere afdeling met het potlood op je boodschappenlijst.": "Zet een product in een aore ofdelienge mie ’t potlood op je boodschappenlieste.",
   "Stel je afdelingen in": "Stel je ofdeliengen in",
   "Kies de afdelingen van Recepkes of maak je eigen lijst, in de volgorde waarin je door de winkel loopt.": "Kies de ofdeliengen van Recepkes of maek je eigen lieste, in de volgorde waerin je deur de winkel loopt.",
+  "Deze link is verlopen of al gebruikt. Was je je account aan het bevestigen? Probeer gewoon in te loggen. Lukt dat niet, kies dan \"Wachtwoord vergeten?\" voor een nieuwe link.": "Deze link is verlopen of a gebruukt. Was je je account an ’t bevestigen? Probeer gewoon in te loggen. Lukt dat nie, kies dan \"Wachtwoord vergeten?\" voe een nieuwe link.",
 };

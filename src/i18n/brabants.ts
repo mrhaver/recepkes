@@ -368,7 +368,6 @@ export const brabants: Record<string, string> = {
     'Kopieer de link en plak ’m in de app bij Chefke, dan gaat het recepke daar open.',
   'Kopieer link voor de app': 'Kopieer de link voor de app',
   // Wachtwoord vergeten
-  'Deze link is verlopen of al gebruikt. Vraag hieronder een nieuwe aan.': 'Deze link is verlopen of al gebruikt. Vraag hieronder een nieuwe aan.',
   'Deze link werkt niet (meer). Probeer het opnieuw.': 'Deze link doet ’t nie (meer). Probeer het nog ’s.',
   'Er zijn net al te veel mails verstuurd. Probeer het over een tijdje nog eens.': 'Er zijn net al te veul mails verstuurd. Probeer het straks nog ’s.',
   'Als er een account is met dit adres, krijg je zo een mail met een link om een nieuw wachtwoord te kiezen.':
@@ -954,4 +953,5 @@ export const brabants: Record<string, string> = {
   "Zet een product in een andere afdeling met het potlood op je boodschappenlijst.": "Zet un product in een andere afdeling mee ’t potlood op oew boodschappenlijst.",
   "Stel je afdelingen in": "Stel oew afdelingen in",
   "Kies de afdelingen van Recepkes of maak je eigen lijst, in de volgorde waarin je door de winkel loopt.": "Kies de afdelingen van Recepkes of maok oew eigen lijst, in de volgorde waorin ge door de winkel loopt.",
+  "Deze link is verlopen of al gebruikt. Was je je account aan het bevestigen? Probeer gewoon in te loggen. Lukt dat niet, kies dan \"Wachtwoord vergeten?\" voor een nieuwe link.": "Deze link is verlopen of al gebruikt. Waart ge oew account aon ’t bevestigen? Probeer gewoon in te loggen. Lukt dè nie, kies dan \"Wachtwoord vergeten?\" veur un nieuwe link.",
 };

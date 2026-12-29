@@ -22,7 +22,7 @@ export default function Login() {
   const [msg, setMsg] = useState<string | null>(() =>
     authLinkError === "otp_expired"
       ? t(
-          "Deze link is verlopen of al gebruikt. Vraag hieronder een nieuwe aan.",
+          "Deze link is verlopen of al gebruikt. Was je je account aan het bevestigen? Probeer gewoon in te loggen. Lukt dat niet, kies dan \"Wachtwoord vergeten?\" voor een nieuwe link.",
         )
       : authLinkError
         ? t("Deze link werkt niet (meer). Probeer het opnieuw.")
