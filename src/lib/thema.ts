@@ -25,8 +25,8 @@ function nde(jaar: number, maand: number, weekdag: number, n: number): number {
 export interface ThemaDef {
   /** Eerste en laatste dag (dagnummers) in een kalenderjaar. */
   periode: (jaar: number) => [number, number][];
-  /** groen = knoppen en links (witte tekst erop), accent = actief tabblad. */
-  groen: string; donker: string; zacht: string; bg: string; rand: string; accent: string;
+  /** Alleen de achtergrond en randen; knoppen en menu blijven altijd groen. */
+  bg: string; rand: string;
   tekens: string[]; kleuren: string[];
 }
 
@@ -36,29 +36,29 @@ const pasen = (jaar: number) => dagNr(paaszondag(jaar));
 export const THEMAS = {
   oudennieuw: {
     periode: (j) => [[nr(j, 1, 1), nr(j, 1, 1)], [nr(j, 12, 31), nr(j, 12, 31)]],
-    groen: '#27406b', donker: '#1b2d4d', zacht: '#e6ebf5', bg: '#f8f8fb', rand: '#e0e2ec', accent: '#8a6410',
+    bg: '#f8f8fb', rand: '#e0e2ec',
     tekens: ['✦', '✺', '✧'], kleuren: ['#d4a62a', '#c2456b', '#4f7fc4'],
   },
   kerst: {
     periode: (j) => [[nr(j, 1, 2), nr(j, 1, 5)], [nr(j, 12, 6), nr(j, 12, 30)]],
-    groen: '#1f5f3f', donker: '#164530', zacht: '#e4efe6', bg: '#fbf6ef', rand: '#eadfd2', accent: '#a61b29',
+    bg: '#fbf6ef', rand: '#eadfd2',
     tekens: ['❄', '❅', '❆'], kleuren: ['#9fb6cc', '#9fb6cc', '#c9a24a'],
   },
   carnaval: {
     // zaterdag t/m dinsdag voor Aswoensdag
     periode: (j) => [[pasen(j) - 50, pasen(j) - 47]],
-    groen: '#2e6b2e', donker: '#1f4d1f', zacht: '#fdf1c7', bg: '#fdfaf0', rand: '#eee3bd', accent: '#b3261e',
+    bg: '#fdfaf0', rand: '#eee3bd',
     tekens: ['■', '●', '▲'], kleuren: ['#d8342b', '#f2c218', '#2f9a47', '#3b74c9'],
   },
   valentijn: {
     periode: (j) => [[nr(j, 2, 10), nr(j, 2, 14)]],
-    groen: '#9d2f4e', donker: '#75213a', zacht: '#fbe6ec', bg: '#fdf6f7', rand: '#f0dde1', accent: '#b0214a',
+    bg: '#fdf6f7', rand: '#f0dde1',
     tekens: ['♥\uFE0E'], kleuren: ['#e58aa4', '#c9426a'],
   },
   pasen: {
     // Palmzondag t/m Tweede Paasdag
     periode: (j) => [[pasen(j) - 7, pasen(j) + 1]],
-    groen: '#3f7a3a', donker: '#2d5a2a', zacht: '#eef6df', bg: '#fcfaf1', rand: '#ece6cf', accent: '#3f7a3a',
+    bg: '#fcfaf1', rand: '#ece6cf',
     tekens: ['✿', '❀', '•'], kleuren: ['#f2b8c6', '#f5d77a', '#b9d9a6'],
   },
   koningsdag: {
@@ -67,49 +67,49 @@ export const THEMAS = {
       const dag = new Date(j, 3, 27).getDay() === 0 ? nr(j, 4, 26) : nr(j, 4, 27);
       return [[dag - 2, dag]];
     },
-    groen: '#a94f06', donker: '#803b03', zacht: '#ffedda', bg: '#fff9f2', rand: '#f3e2cf', accent: '#a94f06',
+    bg: '#fff9f2', rand: '#f3e2cf',
     tekens: ['▼', '★', '●'], kleuren: ['#f28c28', '#f5a94e', '#e86a10'],
   },
   bevrijding: {
     // alleen 5 mei: 4 mei is Dodenherdenking, dan geen feest
     periode: (j) => [[nr(j, 5, 5), nr(j, 5, 5)]],
-    groen: '#21468b', donker: '#17336a', zacht: '#e5ebf7', bg: '#f9f9fc', rand: '#e1e4ee', accent: '#a81d2c',
+    bg: '#f9f9fc', rand: '#e1e4ee',
     tekens: ['★'], kleuren: ['#c8303c', '#8aa3d0', '#21468b'],
   },
   moederdag: {
     periode: (j) => [[nde(j, 5, 0, 2) - 2, nde(j, 5, 0, 2)]],
-    groen: '#8a3f73', donker: '#672e56', zacht: '#f6e7f2', bg: '#fcf7fa', rand: '#ecdee8', accent: '#8a3f73',
+    bg: '#fcf7fa', rand: '#ecdee8',
     tekens: ['✿', '♥\uFE0E', '❀'], kleuren: ['#e79ac0', '#c77db0', '#f2b8c6'],
   },
   pinksteren: {
     periode: (j) => [[pasen(j) + 49, pasen(j) + 50]],
-    groen: '#a3302a', donker: '#7c221d', zacht: '#fbe8e4', bg: '#fdf8f5', rand: '#f0e0da', accent: '#a3302a',
+    bg: '#fdf8f5', rand: '#f0e0da',
     tekens: ['✿', '•'], kleuren: ['#e8796b', '#f2b661'],
   },
   vaderdag: {
     periode: (j) => [[nde(j, 6, 0, 3) - 2, nde(j, 6, 0, 3)]],
-    groen: '#2b5572', donker: '#1d3d54', zacht: '#e3edf4', bg: '#f7f9fa', rand: '#dce4e9', accent: '#2b5572',
+    bg: '#f7f9fa', rand: '#dce4e9',
     tekens: ['★', '◆'], kleuren: ['#7fa5c0', '#c2a46b'],
   },
   prinsjesdag: {
     // derde dinsdag van september
     periode: (j) => [[nde(j, 9, 2, 3), nde(j, 9, 2, 3)]],
-    groen: '#8f4a0b', donker: '#6b3607', zacht: '#fbecd9', bg: '#fcf8f2', rand: '#eee1cd', accent: '#8f4a0b',
+    bg: '#fcf8f2', rand: '#eee1cd',
     tekens: ['♛\uFE0E', '★'], kleuren: ['#d9972b', '#f28c28'],
   },
   dierendag: {
     periode: (j) => [[nr(j, 10, 4), nr(j, 10, 4)]],
-    groen: '#6d4c2f', donker: '#4f361f', zacht: '#f1e8dc', bg: '#fbf8f3', rand: '#e8dfd2', accent: '#6d4c2f',
+    bg: '#fbf8f3', rand: '#e8dfd2',
     tekens: ['🐾'], kleuren: ['#a98a6a'],
   },
   halloween: {
     periode: (j) => [[nr(j, 10, 25), nr(j, 10, 31)]],
-    groen: '#5b3a7e', donker: '#412959', zacht: '#eee7f5', bg: '#fbf7f2', rand: '#e8dfe6', accent: '#a94f06',
+    bg: '#fbf7f2', rand: '#e8dfe6',
     tekens: ['🎃', '🦇', '✦'], kleuren: ['#7a5a9e'],
   },
   sintmaarten: {
     periode: (j) => [[nr(j, 11, 9), nr(j, 11, 11)]],
-    groen: '#2f4a6d', donker: '#20354f', zacht: '#fdf0cf', bg: '#fbf8f0', rand: '#ece3cb', accent: '#8a5a06',
+    bg: '#fbf8f0', rand: '#ece3cb',
     tekens: ['🏮', '✦'], kleuren: ['#e0a526'],
   },
   sinterklaas: {
@@ -118,7 +118,7 @@ export const THEMAS = {
       const intocht = nr(j, 11, 12) + ((6 - new Date(j, 10, 12).getDay() + 7) % 7);
       return [[intocht, nr(j, 12, 5)]];
     },
-    groen: '#9b1f24', donker: '#74151a', zacht: '#f9e8d8', bg: '#fcf7ef', rand: '#eedfcb', accent: '#9b1f24',
+    bg: '#fcf7ef', rand: '#eedfcb',
     tekens: ['●', '★', '●'], kleuren: ['#b0773c', '#d4a62a', '#8c5a2b'],
   },
 } satisfies Record<string, ThemaDef>;
@@ -137,7 +137,7 @@ export function themaOp(datum: Date): Thema | null {
   return null;
 }
 
-const VARS = { '--green': 'groen', '--green-dark': 'donker', '--green-soft': 'zacht', '--bg': 'bg', '--border': 'rand', '--thema-accent': 'accent' } as const;
+const VARS = { '--bg': 'bg', '--border': 'rand' } as const;
 
 /** Thema op de pagina zetten (of weghalen): kleuren op <html> en een laag met vallende figuurtjes achter de inhoud. */
 /** Af en toe (eerst na een halve minuut, daarna ongeveer elke minuut) vliegt de slee voorbij. Stopt als de laag weg is. */

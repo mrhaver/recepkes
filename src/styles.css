@@ -1004,8 +1004,6 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 }
 
 /* Kleuren per thema staan in src/lib/thema.ts */
-[data-thema] .tab-indicator { background: color-mix(in srgb, var(--thema-accent) 14%, transparent); }
-[data-thema] .tabbar a.active { color: var(--thema-accent); }
 
 /* Kerstmutsje op de laatste letter van de paginatitel (alleen tijdens Kerst). Neemt geen breedte in. */
 /* Titel met een icoon ervoor (.row, zoals bij Chefke): het mutsje hoort aan de tekst, niet los ernaast */

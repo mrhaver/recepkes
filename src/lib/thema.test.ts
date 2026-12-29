@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { THEMAS, paaszondag, themaOp } from './thema';
+import { paaszondag, themaOp } from './thema';
 
 const d = (j: number, m: number, dag: number) => new Date(j, m - 1, dag);
 const iso = (x: Date) => `${x.getFullYear()}-${x.getMonth() + 1}-${x.getDate()}`;
@@ -38,15 +38,5 @@ describe('alle feestthema\'s', () => {
   it('Koningsdag op zaterdag als 27 april een zondag is', () => {
     expect(themaOp(d(2031, 4, 26))).toBe('koningsdag');
     expect(themaOp(d(2031, 4, 27))).toBeNull();
-  });
-  it('witte tekst op de knoppen blijft leesbaar', () => {
-    const licht = (hex: string) => [1, 3, 5].reduce((som, i, k) => {
-      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-      return som + [0.2126, 0.7152, 0.0722][k] * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-    }, 0);
-    for (const [naam, t] of Object.entries(THEMAS)) {
-      expect(1.05 / (licht(t.groen) + 0.05), naam).toBeGreaterThan(4.5);
-      expect(1.05 / (licht(t.accent) + 0.05), naam).toBeGreaterThan(4.5);
-    }
   });
 });
