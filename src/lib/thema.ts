@@ -2,6 +2,7 @@
 // Vooruitkijken kan met ?thema=carnaval (of een andere naam, of uit) in het adres; dat geldt tot de app sluit.
 
 import { SLEE } from './slee';
+import { BLAADJE, BLAD, HERFST, LENTE, WINTER, ZOMER } from './decor';
 
 /** Paaszondag (gregoriaans, "anonieme" rekenregel). */
 export function paaszondag(jaar: number): Date {
@@ -27,7 +28,12 @@ export interface ThemaDef {
   periode: (jaar: number) => [number, number][];
   /** Alleen de achtergrond en randen; knoppen en menu blijven altijd groen. */
   bg: string; rand: string;
+  /** Wat er valt (leeg = niets); een teken of een eigen tekening. */
   tekens: string[]; kleuren: string[];
+  aantal?: number;
+  /** Stilstaande versiering (zon, zee, bloemen…) */
+  decor?: string;
+  vuurwerk?: boolean;
 }
 
 const pasen = (jaar: number) => dagNr(paaszondag(jaar));
@@ -37,7 +43,7 @@ export const THEMAS = {
   oudennieuw: {
     periode: (j) => [[nr(j, 1, 1), nr(j, 1, 1)], [nr(j, 12, 31), nr(j, 12, 31)]],
     bg: '#f8f8fb', rand: '#e0e2ec',
-    tekens: ['✦', '✺', '✧'], kleuren: ['#d4a62a', '#c2456b', '#4f7fc4'],
+    tekens: [], kleuren: ['#d4a62a', '#c2456b', '#4f7fc4', '#3f9a6a'], vuurwerk: true,
   },
   kerst: {
     periode: (j) => [[nr(j, 1, 2), nr(j, 1, 5)], [nr(j, 12, 6), nr(j, 12, 30)]],
@@ -121,6 +127,23 @@ export const THEMAS = {
     bg: '#fcf7ef', rand: '#eedfcb',
     tekens: ['●', '★', '●'], kleuren: ['#b0773c', '#d4a62a', '#8c5a2b'],
   },
+  // De seizoenen staan onderaan: een feestdag gaat altijd voor
+  lente: {
+    periode: (j) => [[nr(j, 3, 1), nr(j, 5, 31)]],
+    bg: '#fbf9f0', rand: '#ebe6d5', tekens: [BLAADJE], kleuren: ['#f2b8c6', '#f6cdd8', '#ffffff'], aantal: 8, decor: LENTE,
+  },
+  zomer: {
+    periode: (j) => [[nr(j, 6, 1), nr(j, 8, 31)]],
+    bg: '#fcf8ec', rand: '#eee4ca', tekens: [], kleuren: [], decor: ZOMER,
+  },
+  herfst: {
+    periode: (j) => [[nr(j, 9, 1), nr(j, 11, 30)]],
+    bg: '#fbf5eb', rand: '#eddfcc', tekens: [BLAD], kleuren: ['#c96a2b', '#d9972b', '#a8432a', '#8a6a2a'], aantal: 10, decor: HERFST,
+  },
+  winter: {
+    periode: (j) => [[nr(j, 1, 1), nr(j, 3, 1) - 1], [nr(j, 12, 1), nr(j, 12, 31)]],
+    bg: '#f7f8fa', rand: '#e2e6ec', tekens: ['❄', '❅', '❆'], kleuren: ['#9fb6cc', '#b9cbdc'], decor: WINTER,
+  },
 } satisfies Record<string, ThemaDef>;
 
 export type Thema = keyof typeof THEMAS;
@@ -138,6 +161,33 @@ export function themaOp(datum: Date): Thema | null {
 }
 
 const VARS = { '--bg': 'bg', '--border': 'rand' } as const;
+
+/** Soms een vuurpijl die uiteenspat, ergens in de bovenste helft. Stopt als de laag weg is. */
+function planVuurwerk(laag: HTMLElement, kleuren: string[], wacht: number) {
+  setTimeout(() => {
+    if (!laag.isConnected) return;
+    if (document.visibilityState === 'visible' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const x = (0.12 + Math.random() * 0.76) * window.innerWidth;
+      const y = (0.08 + Math.random() * 0.55) * window.innerHeight;
+      const kleur = kleuren[Math.floor(Math.random() * kleuren.length)];
+      const straal = 45 + Math.random() * 35;
+      for (let i = 0; i < 28; i++) {
+        const vonk = document.createElement('i');
+        vonk.className = 'vonk';
+        vonk.style.cssText = `left:${x}px;top:${y}px;background:${kleur}`;
+        laag.appendChild(vonk);
+        const hoek = (i / 28) * 2 * Math.PI, ver = i % 2 ? straal : straal * 0.6;
+        const dx = Math.cos(hoek) * ver, dy = Math.sin(hoek) * ver;
+        vonk.animate([
+          { transform: 'translate(0,0) scale(1)', opacity: 0 },
+          { transform: `translate(${dx * 0.75}px,${dy * 0.75}px) scale(1)`, opacity: 0.75, offset: 0.35 },
+          { transform: `translate(${dx}px,${dy + 26}px) scale(0.4)`, opacity: 0 },
+        ], { duration: 1800, easing: 'ease-out' }).onfinish = () => vonk.remove();
+      }
+    }
+    planVuurwerk(laag, kleuren, 3000 + Math.random() * 6000);
+  }, wacht);
+}
 
 /** Thema op de pagina zetten (of weghalen): kleuren op <html> en een laag met vallende figuurtjes achter de inhoud. */
 /** Af en toe (eerst na een halve minuut, daarna ongeveer elke minuut) vliegt de slee voorbij. Stopt als de laag weg is. */
@@ -187,9 +237,12 @@ function pasToe(thema: Thema | null) {
   const laag = document.createElement('div');
   laag.className = 'thema-laag';
   laag.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 14; i++) {
+  laag.innerHTML = def.decor ?? '';
+  for (let i = 0; i < (def.tekens.length ? (def.aantal ?? 14) : 0); i++) {
     const s = document.createElement('span');
-    s.textContent = def.tekens[i % def.tekens.length];
+    const teken = def.tekens[i % def.tekens.length];
+    if (teken.startsWith('<svg')) s.innerHTML = teken;
+    else s.textContent = teken;
     s.style.color = def.kleuren[i % def.kleuren.length];
     // vaste spreiding (geen toeval): elke keer hetzelfde rustige beeld
     s.style.left = `${(i * 37 + 5) % 100}%`;
@@ -200,6 +253,7 @@ function pasToe(thema: Thema | null) {
   }
   document.body.prepend(laag);
   if (thema === 'kerst') planSlee(laag, 30_000);
+  if (def.vuurwerk) planVuurwerk(laag, def.kleuren, 1500);
 }
 
 export function zetThema() {

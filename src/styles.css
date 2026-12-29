@@ -1004,6 +1004,28 @@ textarea.omschrijving { min-height: 7.5em; resize: vertical; }
 }
 
 /* Kleuren per thema staan in src/lib/thema.ts */
+.thema-laag span svg { display: block; width: 1.4em; height: 1.4em; }
+.thema-laag .vonk { position: absolute; width: 5px; height: 5px; border-radius: 50%; opacity: 0; }
+
+/* Versiering per seizoen (src/lib/decor.ts): heel rustig, achter de kaartjes en boven de menubalk */
+.thema-laag .decor { position: absolute; opacity: 0.7; }
+.thema-laag .decor svg { display: block; width: 100%; height: auto; overflow: visible; }
+.thema-laag .decor.onder { left: 0; right: 0; margin: 0 auto; max-width: 640px; bottom: calc(env(safe-area-inset-bottom) + 68px); }
+/* Bij Chefke staat onderaan de chatbalk: versiering daarboven */
+body:has(.chat-bar) .thema-laag .decor.onder { bottom: calc(env(safe-area-inset-bottom) + 160px); }
+.thema-laag .decor.zon { width: 110px; right: -28px; top: calc(env(safe-area-inset-top) - 22px); opacity: 0.55; }
+.thema-laag .decor.meeuw { width: 34px; top: 17%; left: -40px; animation: thema-vlieg 45s linear infinite; }
+.decor .stralen { transform-origin: 50px 50px; animation: thema-draai 60s linear infinite; }
+.decor .bloei { transform-box: fill-box; transform-origin: bottom center; animation: thema-bloei 9s ease-in-out infinite both; }
+.decor .deining { animation: thema-deining 7s ease-in-out infinite alternate; }
+.decor .deining.terug { animation-direction: alternate-reverse; }
+.decor .dobber { animation: thema-dobber 4s ease-in-out infinite alternate; }
+@keyframes thema-draai { to { transform: rotate(360deg); } }
+@keyframes thema-vlieg { to { transform: translate(115vw, -30px); } }
+@keyframes thema-bloei { 0% { transform: scale(0.55); } 25%, 85% { transform: scale(1); } 100% { transform: scale(0.55); } }
+@keyframes thema-deining { to { transform: translateX(30px); } }
+@keyframes thema-dobber { to { transform: translate(8px, 3px); } }
+@media (prefers-reduced-motion: reduce) { .thema-laag .decor, .thema-laag .decor * { animation: none !important; } .thema-laag .meeuw { display: none; } }
 
 /* Kerstmutsje op de laatste letter van de paginatitel (alleen tijdens Kerst). Neemt geen breedte in. */
 /* Titel met een icoon ervoor (.row, zoals bij Chefke): het mutsje hoort aan de tekst, niet los ernaast */

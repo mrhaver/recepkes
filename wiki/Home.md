@@ -59,7 +59,8 @@ Staat er niets in wat op een recept lijkt, dan zegt de app dat importeren niet l
 Bij Meer → Aanbiedingen zet je dit aan of uit en kies je je winkels. Staat het aan, dan kun je het ook aan Chefke vragen.
 
 **Feestthema's:** rond feestdagen (o.a. Carnaval, Pasen, Koningsdag, Sinterklaas en Kerst) krijgt de app vanzelf een andere achtergrond en een
-rustige versiering. Knoppen en menu blijven groen.
+rustige versiering. Knoppen en menu blijven groen. Buiten de
+feestdagen zie je subtiel het seizoen: bloemen, zon en zee, herfstblaadjes of sneeuw; met oud en nieuw soms vuurwerk.
 
 **Privacy:** om de app te verbeteren houdt Recepkes bij welke pagina's en functies gebruikt worden (zonder de inhoud
 van je recepten of boodschappen). Alleen de beheerders zien die gegevens (als totalen en per huishouden); Recepkes stemt er ook het seintje op af dat je
