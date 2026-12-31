@@ -33,7 +33,8 @@ export interface ThemaDef {
   aantal?: number;
   /** Stilstaande versiering (zon, zee, bloemen…) */
   decor?: string;
-  vuurwerk?: boolean;
+  /** Kleuren van het vuurwerk (oud en nieuw) */
+  vuurwerk?: string[];
 }
 
 const pasen = (jaar: number) => dagNr(paaszondag(jaar));
@@ -42,8 +43,10 @@ const pasen = (jaar: number) => dagNr(paaszondag(jaar));
 export const THEMAS = {
   oudennieuw: {
     periode: (j) => [[nr(j, 1, 1), nr(j, 1, 1)], [nr(j, 12, 31), nr(j, 12, 31)]],
-    bg: '#f8f8fb', rand: '#e0e2ec',
-    tekens: [], kleuren: ['#d4a62a', '#c2456b', '#4f7fc4', '#3f9a6a'], vuurwerk: true,
+    bg: '#f7f8fb', rand: '#e0e3ec',
+    // winter met sneeuw, plus vuurwerk
+    tekens: ['❄', '❅', '✦', '❆'], kleuren: ['#9fb6cc', '#b9cbdc', '#e0a81e', '#b9cbdc'], decor: WINTER,
+    vuurwerk: ['#e0a81e', '#d9467a', '#3b7fd9', '#2f9a57', '#8a5ac8', '#e8662f'],
   },
   kerst: {
     periode: (j) => [[nr(j, 12, 6), nr(j, 12, 30)]],
@@ -162,30 +165,50 @@ export function themaOp(datum: Date): Thema | null {
 
 const VARS = { '--bg': 'bg', '--border': 'rand' } as const;
 
-/** Soms een vuurpijl die uiteenspat, ergens in de bovenste helft. Stopt als de laag weg is. */
+const kies = <T>(lijst: T[]) => lijst[Math.floor(Math.random() * lijst.length)];
+
+/** Een vuurpijl: stijgt op en spat uiteen in twee ringen met vallende vonken. */
+function vuurpijl(laag: HTMLElement, kleuren: string[]) {
+  const x = (0.1 + Math.random() * 0.8) * window.innerWidth;
+  const y = (0.08 + Math.random() * 0.55) * window.innerHeight;
+  const kleur = kies(kleuren), tweede = kies(kleuren);
+  const deeltje = (klasse: string, achtergrond: string) => {
+    const el = document.createElement('i');
+    el.className = klasse;
+    el.style.cssText = `left:${x}px;top:${y}px;background:${achtergrond}`;
+    laag.appendChild(el);
+    return el;
+  };
+  const pijl = deeltje('pijl', kleur);
+  pijl.animate([
+    { transform: `translateY(${window.innerHeight - y}px)`, opacity: 0.2 },
+    { transform: 'translateY(0)', opacity: 0.9 },
+  ], { duration: 700, easing: 'ease-out' }).onfinish = () => {
+    pijl.remove();
+    const straal = 60 + Math.random() * 50;
+    for (let i = 0; i < 40; i++) {
+      const buiten = i % 2 === 0;
+      const vonk = deeltje('vonk', buiten ? kleur : tweede);
+      const hoek = (i / 40) * 2 * Math.PI, ver = buiten ? straal : straal * 0.55;
+      const dx = Math.cos(hoek) * ver, dy = Math.sin(hoek) * ver;
+      vonk.animate([
+        { transform: 'translate(0,0) scale(1.4)', opacity: 0 },
+        { transform: `translate(${dx * 0.8}px,${dy * 0.8}px) scale(1.2)`, opacity: 0.95, offset: 0.3 },
+        { transform: `translate(${dx}px,${dy + 45}px) scale(0.3)`, opacity: 0 },
+      ], { duration: 2000, easing: 'ease-out' }).onfinish = () => vonk.remove();
+    }
+  };
+}
+
+/** Geregeld vuurwerk, soms twee pijlen vlak na elkaar. Stopt als de laag weg is. */
 function planVuurwerk(laag: HTMLElement, kleuren: string[], wacht: number) {
   setTimeout(() => {
     if (!laag.isConnected) return;
     if (document.visibilityState === 'visible' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const x = (0.12 + Math.random() * 0.76) * window.innerWidth;
-      const y = (0.08 + Math.random() * 0.55) * window.innerHeight;
-      const kleur = kleuren[Math.floor(Math.random() * kleuren.length)];
-      const straal = 45 + Math.random() * 35;
-      for (let i = 0; i < 28; i++) {
-        const vonk = document.createElement('i');
-        vonk.className = 'vonk';
-        vonk.style.cssText = `left:${x}px;top:${y}px;background:${kleur}`;
-        laag.appendChild(vonk);
-        const hoek = (i / 28) * 2 * Math.PI, ver = i % 2 ? straal : straal * 0.6;
-        const dx = Math.cos(hoek) * ver, dy = Math.sin(hoek) * ver;
-        vonk.animate([
-          { transform: 'translate(0,0) scale(1)', opacity: 0 },
-          { transform: `translate(${dx * 0.75}px,${dy * 0.75}px) scale(1)`, opacity: 0.75, offset: 0.35 },
-          { transform: `translate(${dx}px,${dy + 26}px) scale(0.4)`, opacity: 0 },
-        ], { duration: 1800, easing: 'ease-out' }).onfinish = () => vonk.remove();
-      }
+      vuurpijl(laag, kleuren);
+      if (Math.random() < 0.4) setTimeout(() => laag.isConnected && vuurpijl(laag, kleuren), 350);
     }
-    planVuurwerk(laag, kleuren, 3000 + Math.random() * 6000);
+    planVuurwerk(laag, kleuren, 1200 + Math.random() * 2000);
   }, wacht);
 }
 
@@ -253,7 +276,7 @@ function pasToe(thema: Thema | null) {
   }
   document.body.prepend(laag);
   if (thema === 'kerst') planSlee(laag, 30_000);
-  if (def.vuurwerk) planVuurwerk(laag, def.kleuren, 1500);
+  if (def.vuurwerk) planVuurwerk(laag, def.vuurwerk, 400);
 }
 
 export function zetThema() {
